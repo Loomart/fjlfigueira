@@ -1,11 +1,40 @@
+/* O cartão inteiro é clicável: a ligação do nome estende-se por cima de todo o cartão. */
 .cartao {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   background: var(--superficie);
   border: 1px solid var(--linha);
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.cartao:hover {
+  border-color: var(--linha-forte);
+  box-shadow: var(--sombra-elevada);
+  transform: translateY(-2px);
+}
+
+.cartao:has(.nome:focus-visible) {
+  outline: 2px solid var(--verde-escuro);
+  outline-offset: 2px;
+}
+
+.nome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.nome:focus-visible {
+  outline: none;
 }
 
 .ligacaoImagem {
@@ -40,9 +69,8 @@
   overflow: hidden;
 }
 
-.nome:hover {
+.cartao:hover .nome {
   color: #a0520a;
-  text-decoration: underline;
 }
 
 .categoria {
@@ -75,6 +103,8 @@
 }
 
 .formCarrinho {
+  position: relative;
+  z-index: 2;
   margin-top: auto;
   padding-top: 10px;
 }
@@ -87,7 +117,7 @@
 }
 
 .compacto {
-  border: 0;
+  border-color: transparent;
 }
 
 .compacto .nome {

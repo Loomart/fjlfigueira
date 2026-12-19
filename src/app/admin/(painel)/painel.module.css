@@ -7,7 +7,7 @@
 
 /* ---------- Barra lateral ---------- */
 .lateral {
-  background: var(--grad-bordeaux-vertical);
+  background: var(--grad-antracite);
   color: rgb(255 255 255 / 72%);
   display: flex;
   flex-direction: column;
@@ -34,8 +34,8 @@
   align-self: stretch;
   text-align: center;
   text-transform: uppercase;
-  color: #fff;
-  background: var(--bordeaux);
+  color: var(--escuro);
+  background: rgb(255 255 255 / 70%);
   padding: 2px 7px;
   border-radius: 4px;
 }

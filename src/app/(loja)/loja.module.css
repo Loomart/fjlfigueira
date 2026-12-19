@@ -32,7 +32,7 @@
 .ligacaoMarca:hover,
 .zona:hover,
 .carrinho:hover {
-  border-color: var(--bordeaux);
+  border-color: var(--escuro);
 }
 
 .zona {
@@ -76,7 +76,7 @@
 }
 
 .pesquisa:focus-within {
-  box-shadow: 0 0 0 3px var(--bordeaux);
+  box-shadow: 0 0 0 3px var(--verde-escuro);
 }
 
 .pesquisaCategoria {
@@ -111,14 +111,14 @@
   width: 52px;
   border: 0;
   border-radius: 0;
-  background: var(--grad-bordeaux);
+  background: linear-gradient(180deg, #3f7d49 0%, #2f6b3a 100%);
   color: #fff;
   box-shadow: none;
   padding: 0;
 }
 
 .pesquisa button:hover {
-  background: var(--bordeaux-escuro);
+  background: #224f2a;
   color: #fff;
 }
 
@@ -160,9 +160,10 @@
 
 /* Barra de categorias */
 .barraCategorias {
-  background: var(--grad-bordeaux);
+  background: #fff;
   border-bottom: 3px solid transparent;
   border-image: var(--grad-logotipo) 1;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -185,7 +186,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 9px;
-  color: #fff;
+  color: var(--texto);
   text-decoration: none;
   white-space: nowrap;
   border: 1px solid transparent;
@@ -193,8 +194,8 @@
 }
 
 .barraCategorias a:hover {
-  border-color: #fff;
-  color: #fff;
+  border-color: var(--texto);
+  color: var(--texto);
 }
 
 .todas {
@@ -204,14 +205,14 @@
 .avisoBarra {
   flex: none;
   font-weight: 600;
-  color: var(--realce);
+  color: var(--verde-escuro);
   white-space: nowrap;
 }
 
 /* ---------- Rodapé ---------- */
 .rodape {
   margin-top: 40px;
-  background: var(--grad-bordeaux-vertical);
+  background: var(--grad-antracite);
   color: rgb(255 255 255 / 82%);
   font-size: 0.86rem;
 }
@@ -220,14 +221,14 @@
   display: block;
   text-align: center;
   padding: 14px;
-  background: #8a3445;
+  background: #4a4244;
   color: #fff;
   text-decoration: none;
   font-size: 0.82rem;
 }
 
 .voltarTopo:hover {
-  background: #974052;
+  background: #554d4f;
   color: #fff;
 }
 
@@ -283,7 +284,7 @@
   padding: 24px 16px 28px;
   border-top: 4px solid transparent;
   border-image: var(--grad-logotipo) 1;
-  background: #3a0f17;
+  background: #231d1f;
   font-size: 0.78rem;
   color: rgb(255 255 255 / 60%);
   text-align: center;
