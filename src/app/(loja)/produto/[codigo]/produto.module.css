@@ -1,0 +1,55 @@
+.migalhas {
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
+.produto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.principal {
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  border: 1px solid var(--linha);
+}
+
+.miniaturas {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 80px);
+  gap: 8px;
+}
+
+.miniaturas img {
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+
+.info h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+}
+
+.preco {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 12px 0 0;
+}
+
+.aviso {
+  color: var(--aviso);
+}
+
+.descricao {
+  white-space: pre-line;
+  margin-top: 24px;
+}
+
+@media (max-width: 720px) {
+  .produto {
+    grid-template-columns: 1fr;
+  }
+}

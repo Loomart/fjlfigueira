@@ -1,6 +1,6 @@
-import { and, asc, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
 import type { Db } from "@/db";
-import { artigos, categorias } from "@/db/schema";
+import { artigos, categorias, fotos } from "@/db/schema";
 
 export const ORDENACOES = {
   relevancia: "Nome (A-Z)",
@@ -39,9 +39,22 @@ export async function listarCategoriasPrincipais(db: Db) {
     .orderBy(asc(categorias.ordem), asc(categorias.nome));
 }
 
-/** Artigos visíveis no site, filtrados por categoria (inclui as subcategorias). */
-export async function listarArtigos(db: Db, opcoes: { categoria?: string; ordenacao: Ordenacao }) {
-  const condicoes = [eq(artigos.visivelOnline, true), eq(artigos.ativo, true)];
+export const ARTIGOS_POR_PAGINA = 48;
+
+/** Primeira foto do artigo (a principal), ou null. */
+export const fotoPrincipal = sql<string | null>`(select ${fotos.ficheiro} from ${fotos} where ${fotos.artigoId} = ${artigos.id} order by ${fotos.ordem}, ${fotos.id} limit 1)`;
+
+/** Termo de pesquisa para ILIKE, sem caracteres especiais. */
+function termo(q: string): string {
+  return `%${q.replace(/[%_\\]/g, "").trim()}%`;
+}
+
+/** Artigos visíveis no site, filtrados por categoria (inclui as subcategorias) e pesquisa, por páginas. */
+export async function listarArtigos(
+  db: Db,
+  opcoes: { categoria?: string; ordenacao: Ordenacao; q?: string; pagina?: number },
+) {
+  const condicoes: SQL[] = [eq(artigos.visivelOnline, true), eq(artigos.ativo, true)];
 
   if (opcoes.categoria) {
     const [principal] = await db
@@ -49,7 +62,7 @@ export async function listarArtigos(db: Db, opcoes: { categoria?: string; ordena
       .from(categorias)
       .where(eq(categorias.slug, opcoes.categoria))
       .limit(1);
-    if (!principal) return [];
+    if (!principal) return { artigos: [], total: 0 };
     const filhas = await db
       .select({ id: categorias.id })
       .from(categorias)
@@ -62,18 +75,36 @@ export async function listarArtigos(db: Db, opcoes: { categoria?: string; ordena
     );
   }
 
-  return db
-    .select({
-      codigo: artigos.codigo,
-      nome: artigos.nome,
-      marca: artigos.marca,
-      precoSemIvaCentimos: artigos.precoSemIvaCentimos,
-      taxaIva: artigos.taxaIva,
-      stock: artigos.stock,
-      categoria: categorias.nome,
-    })
-    .from(artigos)
-    .leftJoin(categorias, eq(artigos.categoriaId, categorias.id))
-    .where(and(...condicoes))
-    .orderBy(...ordem(opcoes.ordenacao));
+  const q = opcoes.q?.trim();
+  if (q) {
+    // Cada palavra tem de aparecer no nome, na marca, no código ou na descrição.
+    for (const palavra of q.split(/\s+/).slice(0, 6)) {
+      const t = termo(palavra);
+      condicoes.push(or(ilike(artigos.nome, t), ilike(artigos.marca, t), ilike(artigos.codigo, t), ilike(artigos.descricao, t))!);
+    }
+  }
+
+  const pagina = Math.max(1, opcoes.pagina ?? 1);
+  const onde = and(...condicoes);
+  const [lista, [{ total }]] = await Promise.all([
+    db
+      .select({
+        codigo: artigos.codigo,
+        nome: artigos.nome,
+        marca: artigos.marca,
+        precoSemIvaCentimos: artigos.precoSemIvaCentimos,
+        taxaIva: artigos.taxaIva,
+        stock: artigos.stock,
+        categoria: categorias.nome,
+        foto: fotoPrincipal,
+      })
+      .from(artigos)
+      .leftJoin(categorias, eq(artigos.categoriaId, categorias.id))
+      .where(onde)
+      .orderBy(...ordem(opcoes.ordenacao))
+      .limit(ARTIGOS_POR_PAGINA)
+      .offset((pagina - 1) * ARTIGOS_POR_PAGINA),
+    db.select({ total: sql<number>`count(*)::int` }).from(artigos).where(onde),
+  ]);
+  return { artigos: lista, total };
 }

@@ -106,3 +106,20 @@
 .vazio {
   color: var(--discreto);
 }
+
+.ligacao {
+  color: var(--texto);
+  text-decoration: none;
+  display: grid;
+  gap: 6px;
+}
+
+.ligacao:hover .nome {
+  color: var(--destaque);
+}
+
+.paginacao {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}

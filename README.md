@@ -18,8 +18,37 @@ cp .env.example .env              # ajustar DATABASE_URL se for preciso
 docker compose up -d              # base de dados PostgreSQL local
 npm run db:migrar                 # cria as tabelas
 npm run importar -- dados-exemplo/exportacao-exemplo.csv --curadoria dados-exemplo/curadoria-exemplo.csv
-npm run dev                       # http://localhost:3000
+ADMIN_PALAVRA_PASSE='uma-palavra-passe-longa' npm run admin:criar -- admin@exemplo.pt "Administrador"
+npm run dev                       # http://localhost:3000 (painel em /admin)
 ```
+
+O `admin:criar` mostra um segredo e um endereço `otpauth://`: adicione-o numa app de autenticação (Google Authenticator, Microsoft Authenticator, …). Para entrar no painel são precisos o email, a palavra-passe (12 caracteres ou mais) e o código de 6 dígitos da app. Voltar a correr o comando com o mesmo email repõe a palavra-passe e o segredo.
+
+## Como funciona
+
+**Loja (público):** catálogo com categorias, pesquisa e ordenação; página de produto; carrinho; checkout sem conta (nome, email, telemóvel, NIF opcional, morada); escolha da entrega com os portes já calculados; página da encomenda (link secreto enviado por email) onde o cliente paga e acompanha o estado.
+
+**Pagamentos:** MB WAY (em destaque), cartão e referência Multibanco, através de um só prestador. A encomenda só fica paga quando o prestador confirma (notificação assinada em `/api/pagamentos/notificacao`). A confirmação é idempotente e só nessa altura se desconta o stock e a venda entra na lista *por faturar*. O prestador `simulado` serve para testes: cria referências fictícias e uma página onde se confirma o pagamento à mão. Para ligar um prestador real, implementar a interface `PrestadorPagamentos` (`src/lib/pagamentos/tipos.ts`) e registá-la em `src/lib/pagamentos/index.ts`.
+
+**Portes:** levantamento na loja grátis; entrega local nos códigos postais configurados; transportadora no Continente por escalões de valor; mobiliário (categorias marcadas com *orçamento de portes*) e Açores/Madeira pedem orçamento: o responsável indica os portes no painel e o cliente recebe o valor por email para pagar.
+
+**Painel (`/admin`, só administradores com dois passos):**
+
+- **Balcão:** venda presencial com leitor de código de barras (o leitor escreve o código e carrega Enter). Também aceita o código do artigo ou parte do nome. Fecha a venda com numerário, multibanco (terminal) ou MB WAY e desconta o stock.
+- **Por faturar:** todas as vendas pagas (site e balcão) sem fatura, com código, quantidade, preço sem IVA e taxa de IVA de cada linha, para passar a fatura-recibo no programa de faturação. Depois escreve-se o número da fatura. O mesmo número não pode ser usado duas vezes.
+- **Encomendas:** estado, orçamento de portes, pronta para levantar, enviada (com número de seguimento), entregue, cancelar (repõe o stock), notas internas. O cliente recebe email a cada passo.
+- **Artigos e stock:** pesquisa, edição (nome, descrição, marca, categoria, preço sem IVA, IVA, código de barras, vender no site), artigos novos, entradas de mercadoria, acertos após contagem, histórico de movimentos e fotos.
+- **Categorias, Portes e Registo** de todas as alterações feitas no painel.
+
+## Antes de abrir ao público
+
+1. Base de dados PostgreSQL gerida na cloud e `npm run db:migrar`.
+2. Prestador de pagamentos real (contrato com cartão, MB WAY e Multibanco) ligado e `PAGAMENTOS_PRESTADOR` definido. Em produção a loja recusa pagar sem prestador configurado.
+3. `SMTP_URL` e `EMAIL_REMETENTE` para os emails aos clientes.
+4. `URL_SITE` com o domínio final.
+5. Dados da empresa (`EMPRESA_*`) e revisão dos textos legais em `src/app/(loja)/info/[pagina]/page.tsx`.
+6. Zonas de portes configuradas no painel e categorias de mobiliário marcadas com orçamento de portes.
+7. Pasta de fotos (`UPLOADS_DIR`) num disco persistente, com cópias de segurança.
 
 ## Carga inicial de artigos
 
@@ -46,15 +75,26 @@ npm run importar -- <exportacao.csv> [--curadoria <curadoria.csv>]
 | `npm run db:gerar` | Gera uma migração depois de mudar `src/db/schema.ts` |
 | `npm run db:migrar` | Aplica as migrações |
 | `npm run importar` | Carga inicial de artigos |
+| `npm run admin:criar` | Cria ou repõe uma conta de administração |
 
 ## Estrutura
 
 ```
-src/db/schema.ts          tabelas: categorias, artigos, movimentos_stock
-src/lib/importacao/       leitura da exportação, regras do site, curadoria e importação
-src/lib/catalogo.ts       consultas do catálogo (filtro por categoria e ordenação)
-src/app/page.tsx          catálogo público
-scripts/                  linha de comandos (importação)
-dados-exemplo/            ficheiros CSV de exemplo, com dados genéricos
-drizzle/                  migrações da base de dados
+src/db/schema.ts             tabelas (artigos, stock, fotos, encomendas, pagamentos, portes, administração)
+src/lib/vendas.ts            encomendas, pagamentos, vendas ao balcão, faturação e stock
+src/lib/pagamentos/          prestador de pagamentos (interface e simulado)
+src/lib/portes.ts            cálculo de portes
+src/lib/auth/                palavras-passe, códigos de dois passos e sessões
+src/lib/importacao/          leitura da exportação, regras do site, curadoria e importação
+src/app/(loja)/              site público (catálogo, produto, carrinho, checkout, encomenda, páginas legais)
+src/app/admin/               painel de administração
+src/app/api/pagamentos/      notificações do prestador de pagamentos
+scripts/                     linha de comandos (importação, criar administrador)
+dados-exemplo/               ficheiros CSV de exemplo, com dados genéricos
+drizzle/                     migrações da base de dados
 ```
+
+## Para mais tarde
+
+- Contas de cliente (histórico de encomendas). Por agora a compra é sempre sem conta e o cliente acompanha pela página da encomenda.
+- Serviço de impressão online com levantamento na loja (fase 2).

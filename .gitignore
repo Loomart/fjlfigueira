@@ -45,3 +45,6 @@ next-env.d.ts
 *.xlsx
 !/dados-exemplo/
 !/dados-exemplo/**
+
+# Fotos carregadas no painel
+/uploads/

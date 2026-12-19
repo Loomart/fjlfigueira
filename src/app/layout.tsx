@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Informática, material escolar e de escritório, e mobiliário.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-PT">
       <body>{children}</body>
