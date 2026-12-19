@@ -10,6 +10,7 @@
     "test": "vitest run",
     "db:gerar": "drizzle-kit generate",
     "db:migrar": "drizzle-kit migrate",
+    "db:preparar": "tsx --tsconfig tsconfig.json scripts/preparar-base-de-dados.ts",
     "importar": "tsx --tsconfig tsconfig.json scripts/importar-artigos.ts",
     "admin:criar": "tsx --tsconfig tsconfig.json scripts/criar-administrador.ts"
   },

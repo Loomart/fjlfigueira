@@ -5,7 +5,8 @@ import * as schema from "./schema";
 const globalParaDb = globalThis as unknown as { pool?: Pool };
 
 export function urlBaseDeDados(): string | undefined {
-  return process.env.DATABASE_URL;
+  // POSTGRES_URL: nome usado por algumas integrações de alojamento.
+  return process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
 }
 
 function criarPool(): Pool {

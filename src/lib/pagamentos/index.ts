@@ -1,3 +1,4 @@
+import { modoDemo } from "@/lib/demo";
 import { prestadorSimulado } from "./simulado";
 import type { PrestadorPagamentos } from "./tipos";
 
@@ -7,11 +8,13 @@ const prestadores: Record<string, PrestadorPagamentos> = {
 
 /**
  * Prestador escolhido pela variável PAGAMENTOS_PRESTADOR. Em produção o
- * simulado só é aceite se for pedido de forma explícita, para nunca se
- * abrir a loja ao público sem pagamentos reais por engano.
+ * simulado só é aceite se for pedido de forma explícita (ou em modo
+ * demonstração), para nunca se abrir a loja ao público sem pagamentos reais
+ * por engano.
  */
 export function prestadorAtual(): PrestadorPagamentos {
-  const nome = process.env.PAGAMENTOS_PRESTADOR ?? (process.env.NODE_ENV === "production" ? "" : "simulado");
+  const omissao = process.env.NODE_ENV !== "production" || modoDemo() ? "simulado" : "";
+  const nome = process.env.PAGAMENTOS_PRESTADOR ?? omissao;
   const prestador = prestadores[nome];
   if (!prestador) {
     throw new Error(

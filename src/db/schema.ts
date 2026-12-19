@@ -8,8 +8,13 @@ import {
   serial,
   text,
   timestamp,
+  customType,
   type AnyPgColumn,
 } from "drizzle-orm/pg-core";
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType: () => "bytea",
+});
 
 /** Árvore de categorias da loja (categoria e subcategoria). */
 export const categorias = pgTable("categorias", {
@@ -81,6 +86,17 @@ export const fotos = pgTable("fotos", {
   /** Nome do ficheiro no armazenamento de imagens. */
   ficheiro: text("ficheiro").notNull(),
   ordem: integer("ordem").notNull().default(0),
+  criadoEm: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * Conteúdo das fotos, quando ficam guardadas na base de dados em vez de numa
+ * pasta do servidor (alojamentos sem disco persistente, ver ARMAZENAMENTO_FOTOS).
+ */
+export const imagens = pgTable("imagens", {
+  nome: text("nome").primaryKey(),
+  tipo: text("tipo").notNull(),
+  dados: bytea("dados").notNull(),
   criadoEm: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
 });
 

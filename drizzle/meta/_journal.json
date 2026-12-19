@@ -15,6 +15,13 @@
       "when": 1797714955837,
       "tag": "0001_vendas_admin_portes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797719396649,
+      "tag": "0002_fotos_na_base_de_dados",
+      "breakpoints": true
     }
   ]
 }

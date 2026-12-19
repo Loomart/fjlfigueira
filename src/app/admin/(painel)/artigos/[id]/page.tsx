@@ -5,6 +5,7 @@ import { obterDb } from "@/db";
 import { artigos, fotos, movimentosStock } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
 import { opcoesCategorias } from "@/lib/admin";
+import { TAMANHO_MAXIMO_MB } from "@/lib/armazenamento";
 import { exigirAdministrador } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { formatarEuros, precoComIvaCentimos } from "@/lib/precos";
@@ -123,7 +124,7 @@ export default async function EditarArtigo({
           <input type="file" name="fotos" accept="image/jpeg,image/png,image/webp" multiple required />
           <button type="submit">Carregar</button>
         </form>
-        <p className="discreto">JPG, PNG ou WebP, até 8 MB cada. Pode tirar a foto com o telemóvel e carregar aqui.</p>
+        <p className="discreto">JPG, PNG ou WebP, até {TAMANHO_MAXIMO_MB} MB cada. Pode tirar a foto com o telemóvel e carregar aqui.</p>
       </section>
 
       <section className="caixa">
