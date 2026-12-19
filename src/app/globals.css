@@ -169,3 +169,20 @@ textarea {
   border-color: var(--destaque);
   color: var(--destaque);
 }
+
+/* ---------- Modo demonstração ---------- */
+.faixa-demo {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--aviso);
+  color: #ffffff;
+}
+
+.caixa-demo {
+  border: 1px dashed var(--aviso);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}

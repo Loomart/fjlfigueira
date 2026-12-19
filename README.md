@@ -24,6 +24,30 @@ npm run dev                       # http://localhost:3000 (painel em /admin)
 
 O `admin:criar` mostra um segredo e um endereço `otpauth://`: adicione-o numa app de autenticação (Google Authenticator, Microsoft Authenticator, …). Para entrar no painel são precisos o email, a palavra-passe (12 caracteres ou mais) e o código de 6 dígitos da app. Voltar a correr o comando com o mesmo email repõe a palavra-passe e o segredo.
 
+## Demonstração online (Vercel + Neon)
+
+Para ver a loja a funcionar com dados fictícios, sem pagamentos reais. Tudo nos planos gratuitos.
+
+1. Em [vercel.com/new](https://vercel.com/new), importar este repositório do GitHub (não é preciso mudar as opções de compilação: estão em `vercel.json`).
+2. Antes de carregar em *Deploy*, em *Environment Variables*, juntar:
+   - `LOJA_DEMO` = `1`
+   - `ADMIN_PALAVRA_PASSE` = uma palavra-passe com 12 caracteres ou mais, para o painel
+3. Carregar em *Deploy*. A primeira compilação falha por faltar a base de dados: é normal.
+4. No projeto, separador *Storage* → *Create Database* → **Neon** (Postgres) → plano gratuito → ligar ao projeto. Isto cria a variável `DATABASE_URL`.
+5. Separador *Deployments* → no último, *⋯* → *Redeploy*.
+
+Em cada publicação, `npm run db:preparar` aplica as migrações. Em modo demonstração, se a loja ainda não tiver artigos, carrega os artigos de `dados-exemplo/demo-*.csv`, duas zonas de portes de exemplo e marca as categorias de mobiliário com orçamento de portes, e cria a conta do painel `admin@exemplo.pt`.
+
+No modo demonstração (`LOJA_DEMO=1`):
+
+- todas as páginas mostram um aviso de que a loja é fictícia, e os motores de pesquisa não a indexam;
+- os pagamentos usam o prestador simulado (confirma-se o pagamento à mão, nada é cobrado);
+- sem `SMTP_URL`, os emails não são enviados, só ficam no registo do Vercel (*Logs*);
+- a página de entrada do painel (`/admin`) já traz o email e o código de dois passos da conta de demonstração: só é preciso a palavra-passe;
+- no Vercel as fotos ficam na base de dados (até 4 MB cada).
+
+Para abrir ao público, retirar `LOJA_DEMO` e seguir a lista abaixo.
+
 ## Como funciona
 
 **Loja (público):** catálogo com categorias, pesquisa e ordenação; página de produto; carrinho; checkout sem conta (nome, email, telemóvel, NIF opcional, morada); escolha da entrega com os portes já calculados; página da encomenda (link secreto enviado por email) onde o cliente paga e acompanha o estado.
@@ -48,7 +72,8 @@ O `admin:criar` mostra um segredo e um endereço `otpauth://`: adicione-o numa a
 4. `URL_SITE` com o domínio final.
 5. Dados da empresa (`EMPRESA_*`) e revisão dos textos legais em `src/app/(loja)/info/[pagina]/page.tsx`.
 6. Zonas de portes configuradas no painel e categorias de mobiliário marcadas com orçamento de portes.
-7. Pasta de fotos (`UPLOADS_DIR`) num disco persistente, com cópias de segurança.
+7. Fotos: numa pasta (`UPLOADS_DIR`) num disco persistente, com cópias de segurança, ou na base de dados (`ARMAZENAMENTO_FOTOS=basedados`, a opção por omissão no Vercel).
+8. `LOJA_DEMO` retirado.
 
 ## Carga inicial de artigos
 
@@ -74,6 +99,7 @@ npm run importar -- <exportacao.csv> [--curadoria <curadoria.csv>]
 | `npm run lint` | Verificação do código |
 | `npm run db:gerar` | Gera uma migração depois de mudar `src/db/schema.ts` |
 | `npm run db:migrar` | Aplica as migrações |
+| `npm run db:preparar` | Aplica as migrações e, em modo demonstração, carrega os dados de exemplo (corre ao publicar) |
 | `npm run importar` | Carga inicial de artigos |
 | `npm run admin:criar` | Cria ou repõe uma conta de administração |
 

@@ -1,0 +1,70 @@
+Código,Estado,Tipo,Descrição,Preço,Unidade,IVA,Isenção de IVA,Código de Barras,Observações,Controlo de Existências,Categoria de Inventário,Existências,Custo Unitário,Estabelecimento,Data de Criação,Criado Por,Data de Estado,Estado Alterado Por
+DEMO-PORT-14,Ativo,P,PORTATIL 14 I5 16GB 512SSD,569.11,UN,NOR,,2000000000015,,Sim,M,4.0,313.01,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-PORT-15,Ativo,P,PORTATIL 15.6 I7 16GB 1TB,772.36,UN,NOR,,2000000000022,,Sim,M,2.0,424.80,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-DESK-01,Ativo,P,COMPUTADOR SECRETARIA I5 8GB,446.34,UN,NOR,,2000000000039,,Sim,M,3.0,245.49,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MON-24,Ativo,P,MONITOR 24 FULL HD IPS,113.01,UN,NOR,,2000000000046,,Sim,M,7.0,62.16,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MON-27,Ativo,P,MONITOR 27 QHD IPS,210.57,UN,NOR,,2000000000053,,Sim,M,0.0,115.81,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-RATO-SF,Ativo,P,RATO SEM FIOS,12.19,UN,NOR,,2000000000060,,Sim,M,25.0,6.70,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-TEC-PT,Ativo,P,TECLADO USB PT,14.63,UN,NOR,,2000000000077,,Sim,M,18.0,8.05,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-KIT-SF,Ativo,P,KIT TECLADO+RATO SEM FIOS,28.46,UN,NOR,,2000000000084,,Sim,M,9.0,15.65,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-WEBCAM,Ativo,P,WEBCAM FULL HD C/ MICROFONE,32.52,UN,NOR,,2000000000091,,Sim,M,6.0,17.89,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-AUSC,Ativo,P,AUSCULTADORES C/ MICROFONE USB,24.39,UN,NOR,,2000000000107,,Sim,M,11.0,13.41,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-PEN-64,Ativo,P,PEN USB 64GB,8.94,UN,NOR,,2000000000114,,Sim,M,40.0,4.92,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-DISCO-1T,Ativo,P,DISCO EXTERNO 1TB USB3,52.03,UN,NOR,,2000000000121,,Sim,M,5.0,28.62,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-SSD-500,Ativo,P,SSD 500GB SATA,40.65,UN,NOR,,2000000000138,,Sim,M,8.0,22.36,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-IMP-LAS,Ativo,P,IMPRESSORA LASER MONOCROMATICA,121.14,UN,NOR,,2000000000145,,Sim,M,3.0,66.63,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-IMP-MULT,Ativo,P,MULTIFUNCOES JATO TINTA WIFI,77.24,UN,NOR,,2000000000152,,Sim,M,4.0,42.48,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-TINT-PT,Ativo,P,TINTEIRO PRETO COMPATIVEL,13.01,UN,NOR,,2000000000169,,Sim,M,22.0,7.16,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-TINT-COR,Ativo,P,TINTEIRO CORES COMPATIVEL,16.26,UN,NOR,,2000000000176,,Sim,M,15.0,8.94,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-TONER,Ativo,P,TONER PRETO COMPATIVEL,36.59,UN,NOR,,2000000000183,,Sim,M,6.0,20.12,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-ROUTER,Ativo,P,ROUTER WIFI 6,64.23,UN,NOR,,2000000000190,,Sim,M,3.0,35.33,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CABO-HDMI,Ativo,P,CABO HDMI 2M,6.50,UN,NOR,,2000000000206,,Sim,M,30.0,3.58,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-HUB-USBC,Ativo,P,ADAPTADOR USB-C MULTIPORTAS,26.83,UN,NOR,,2000000000213,,Sim,M,7.0,14.76,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MOCHILA,Ativo,P,MOCHILA PORTATIL 15.6,24.39,UN,NOR,,2000000000220,,Sim,M,10.0,13.41,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-ESF-AZ,Ativo,P,ESFEROGRAFICA AZUL,0.41,UN,NOR,,2000000000237,,Sim,M,300.0,0.23,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-ESF-PT,Ativo,P,ESFEROGRAFICA PRETA,0.41,UN,NOR,,2000000000244,,Sim,M,250.0,0.23,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MARC-4,Ativo,P,MARCADORES FLUORESCENTES 4 CORES,3.25,UN,NOR,,2000000000251,,Sim,M,40.0,1.79,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CORR,Ativo,P,FITA CORRETORA,1.63,UN,NOR,,2000000000268,,Sim,M,60.0,0.90,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-RESMA,Ativo,P,RESMA PAPEL A4 80G 500F,4.07,UN,NOR,,2000000000275,,Sim,M,120.0,2.24,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-BLOCO-A5,Ativo,P,BLOCO NOTAS A5 QUADRICULADO,1.95,UN,NOR,,2000000000282,,Sim,M,50.0,1.07,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-POSTIT,Ativo,P,BLOCO NOTAS ADESIVAS 76X76,1.22,UN,NOR,,2000000000299,,Sim,M,80.0,0.67,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-PASTA-AZ,Ativo,P,PASTA ARQUIVO LOMBADA LARGA,2.85,UN,NOR,,2000000000305,,Sim,M,70.0,1.57,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CAPAS,Ativo,P,CAPAS PLASTICAS A4 100UN,3.66,UN,NOR,,2000000000312,,Sim,M,35.0,2.01,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-AGRAF,Ativo,P,AGRAFADOR METALICO,6.10,UN,NOR,,2000000000329,,Sim,M,20.0,3.35,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-AGRAFOS,Ativo,P,AGRAFOS 26/6 CX1000,0.81,UN,NOR,,2000000000336,,Sim,M,90.0,0.45,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-FURAD,Ativo,P,FURADOR 2 FUROS,5.69,UN,NOR,,2000000000343,,Sim,M,15.0,3.13,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CALC,Ativo,P,CALCULADORA SECRETARIA 12 DIGITOS,9.76,UN,NOR,,2000000000350,,Sim,M,12.0,5.37,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-TESOURA,Ativo,P,TESOURA ESCRITORIO 21CM,2.44,UN,NOR,,2000000000367,,Sim,M,25.0,1.34,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CAD-A4,Ativo,P,CADERNO A4 PAUTADO 80F,2.03,UN,NOR,,2000000000374,,Sim,M,60.0,1.12,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CAD-A5,Ativo,P,CADERNO A5 QUADRICULADO 60F,1.38,UN,NOR,,2000000000381,,Sim,M,75.0,0.76,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-LAPIS-HB,Ativo,P,LAPIS GRAFITE HB,0.33,UN,NOR,,2000000000398,,Sim,M,200.0,0.18,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-LAPCOR-12,Ativo,P,LAPIS DE COR 12 CORES,2.85,UN,NOR,,2000000000404,,Sim,M,45.0,1.57,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MARC-12,Ativo,P,MARCADORES 12 CORES,3.66,UN,NOR,,2000000000411,,Sim,M,30.0,2.01,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-BORRACHA,Ativo,P,BORRACHA BRANCA,0.41,UN,NOR,,2000000000428,,Sim,M,150.0,0.23,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-AFIA,Ativo,P,AFIA COM DEPOSITO,0.81,UN,NOR,,2000000000435,,Sim,M,90.0,0.45,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-ESTOJO,Ativo,P,ESTOJO ESCOLAR 2 FECHOS,6.50,UN,NOR,,2000000000442,,Sim,M,14.0,3.58,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MOCH-ESC,Ativo,P,MOCHILA ESCOLAR ERGONOMICA,28.46,UN,NOR,,2000000000459,,Sim,M,8.0,15.65,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-REGUA,Ativo,P,REGUA 30CM,0.81,UN,NOR,,2000000000466,,Sim,M,70.0,0.45,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-COMPASSO,Ativo,P,COMPASSO ESCOLAR,3.25,UN,NOR,,2000000000473,,Sim,M,20.0,1.79,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CALC-CIE,Ativo,P,CALCULADORA CIENTIFICA,15.45,UN,NOR,,2000000000480,,Sim,M,10.0,8.50,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-COLA,Ativo,P,COLA BASTAO 20G,1.14,UN,NOR,,2000000000497,,Sim,M,80.0,0.63,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CART-A4,Ativo,P,CARTOLINAS A4 CORES 50F,4.47,UN,NOR,,2000000000503,,Sim,M,25.0,2.46,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CADEIRA-ERG,Ativo,P,CADEIRA ESCRITORIO ERGONOMICA MALHA,162.60,UN,NOR,,,,Sim,M,5.0,89.43,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CADEIRA-DIR,Ativo,P,CADEIRAO DIRECAO PELE SINTETICA,243.09,UN,NOR,,,,Sim,M,2.0,133.70,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CADEIRA-VIS,Ativo,P,CADEIRA VISITANTE EMPILHAVEL,48.78,UN,NOR,,,,Sim,M,16.0,26.83,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-SEC-140,Ativo,P,SECRETARIA 1400X700 CARVALHO,186.18,UN,NOR,,,,Sim,M,3.0,102.40,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-SEC-160,Ativo,P,SECRETARIA 1600X800 BRANCO,227.64,UN,NOR,,,,Sim,M,0.0,125.20,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MESA-REU,Ativo,P,MESA REUNIAO 2000X1000,364.23,UN,NOR,,,,Sim,M,1.0,200.33,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-ARM-ALTO,Ativo,P,ARMARIO ALTO 2 PORTAS C/ FECHADURA,292.68,UN,NOR,,,,Sim,M,2.0,160.97,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-BLOCO-GAV,Ativo,P,BLOCO 3 GAVETAS C/ RODIZIOS,121.95,UN,NOR,,,,Sim,M,4.0,67.07,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-ESTANTE,Ativo,P,ESTANTE 5 PRATELEIRAS,97.56,UN,NOR,,,,Sim,M,3.0,53.66,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-SOFA-CAB,Ativo,P,SOFA CABINE ACUSTICA 2 LUGARES,1056.91,UN,NOR,,,,Sim,M,0.0,581.30,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MESA-ALU,Ativo,P,MESA ALUNO INDIVIDUAL,56.10,UN,NOR,,,,Sim,M,20.0,30.86,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MESA-DUPLA,Ativo,P,MESA ALUNO DUPLA,81.30,UN,NOR,,,,Sim,M,12.0,44.72,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CAD-ALU,Ativo,P,CADEIRA ALUNO TAMANHO 6,30.89,UN,NOR,,,,Sim,M,40.0,16.99,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-QUADRO,Ativo,P,QUADRO BRANCO MAGNETICO 120X90,73.17,UN,NOR,,2000000000640,,Sim,M,6.0,40.24,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-CACIF,Ativo,P,CACIFO 4 PORTAS,178.86,UN,NOR,,,,Sim,M,2.0,98.37,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-MESA-PROF,Ativo,P,MESA PROFESSOR 1200X600,138.21,UN,NOR,,,,Sim,M,0.0,76.02,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-SERV,Ativo,S,ASSISTENCIA TECNICA (HORA),30.00,UN,NOR,,,,Não,,0.0,0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-INATIVO,Inativo,P,ARTIGO DESCONTINUADO,5.00,UN,NOR,,,,Sim,M,0.0,0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+DEMO-SEM-PRECO,Ativo,P,AMOSTRA SEM PRECO,0.00,UN,NOR,,,,Sim,M,0.0,0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
