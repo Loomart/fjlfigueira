@@ -3,6 +3,10 @@
  * PREENCHER antes de abrir a loja ao público (valores de exemplo).
  */
 export const EMPRESA = {
+  /** Nome comercial mostrado no topo da loja e no painel. */
+  marca: process.env.EMPRESA_MARCA ?? "Loja online",
+  /** Linha curta por baixo do nome comercial. */
+  slogan: process.env.EMPRESA_SLOGAN ?? "Informática · Escritório · Mobiliário",
   nome: process.env.EMPRESA_NOME ?? "Nome da Empresa, Lda.",
   nif: process.env.EMPRESA_NIF ?? "500 000 000",
   morada: process.env.EMPRESA_MORADA ?? "Rua de Exemplo, 1, 1000-000 Localidade",

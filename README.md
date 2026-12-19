@@ -70,7 +70,7 @@ Para abrir ao público, retirar `LOJA_DEMO` e seguir a lista abaixo.
 2. Prestador de pagamentos real (contrato com cartão, MB WAY e Multibanco) ligado e `PAGAMENTOS_PRESTADOR` definido. Em produção a loja recusa pagar sem prestador configurado.
 3. `SMTP_URL` e `EMAIL_REMETENTE` para os emails aos clientes.
 4. `URL_SITE` com o domínio final.
-5. Dados da empresa (`EMPRESA_*`) e revisão dos textos legais em `src/app/(loja)/info/[pagina]/page.tsx`.
+5. Dados da empresa (`EMPRESA_*`, incluindo o nome comercial `EMPRESA_MARCA` que aparece no topo da loja e no painel) e revisão dos textos legais em `src/app/(loja)/info/[pagina]/page.tsx`.
 6. Zonas de portes configuradas no painel e categorias de mobiliário marcadas com orçamento de portes.
 7. Fotos: numa pasta (`UPLOADS_DIR`) num disco persistente, com cópias de segurança, ou na base de dados (`ARMAZENAMENTO_FOTOS=basedados`, a opção por omissão no Vercel).
 8. `LOJA_DEMO` retirado.

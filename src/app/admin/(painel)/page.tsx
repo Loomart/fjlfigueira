@@ -2,50 +2,109 @@ import Link from "next/link";
 import { and, eq, isNotNull, isNull, lt, sql } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { artigos, encomendas } from "@/db/schema";
+import { Icone, type NomeIcone } from "@/components/Icone";
 import { exigirAdministrador } from "@/lib/auth/sessao";
 import styles from "./painel.module.css";
 
 async function contar(condicao: ReturnType<typeof and>, tabela: "encomendas" | "artigos" = "encomendas") {
   const db = obterDb();
   const alvo = tabela === "encomendas" ? encomendas : artigos;
-  const [linha] = await db.select({ n: sql<number>`count(*)::int` }).from(alvo).where(condicao);
+  const [linha] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(alvo)
+    .where(condicao);
   return linha.n;
 }
 
 export default async function Inicio() {
   await exigirAdministrador();
   const [porFaturar, porPreparar, orcamentos, aPagar, aEncomendar] = await Promise.all([
-    contar(and(isNotNull(encomendas.pagaEm), isNull(encomendas.numeroFatura), sql`${encomendas.estado} <> 'cancelada'`)),
+    contar(
+      and(isNotNull(encomendas.pagaEm), isNull(encomendas.numeroFatura), sql`${encomendas.estado} <> 'cancelada'`),
+    ),
     contar(and(eq(encomendas.canal, "online"), eq(encomendas.estado, "paga"))),
     contar(eq(encomendas.estado, "aguarda_orcamento")),
     contar(eq(encomendas.estado, "aguarda_pagamento")),
     contar(and(lt(artigos.stock, "0"), eq(artigos.ativo, true)), "artigos"),
   ]);
 
-  const cartoes = [
-    { href: "/admin/por-faturar", n: porFaturar, texto: "Vendas por faturar no programa de faturação" },
-    { href: "/admin/encomendas?estado=paga", n: porPreparar, texto: "Encomendas pagas por preparar" },
-    { href: "/admin/encomendas?estado=aguarda_orcamento", n: orcamentos, texto: "Encomendas a aguardar orçamento de portes" },
-    { href: "/admin/encomendas?estado=aguarda_pagamento", n: aPagar, texto: "Encomendas a aguardar pagamento" },
-    { href: "/admin/artigos?filtro=encomendar", n: aEncomendar, texto: "Artigos vendidos sem stock (encomendar ao fornecedor)" },
+  const cartoes: { href: string; n: number; titulo: string; texto: string; icone: NomeIcone; urgente?: boolean }[] = [
+    {
+      href: "/admin/por-faturar",
+      n: porFaturar,
+      titulo: "Por faturar",
+      texto: "Vendas pagas sem fatura-recibo",
+      icone: "recibo",
+      urgente: true,
+    },
+    {
+      href: "/admin/encomendas?estado=paga",
+      n: porPreparar,
+      titulo: "Por preparar",
+      texto: "Encomendas pagas do site",
+      icone: "caixa",
+      urgente: true,
+    },
+    {
+      href: "/admin/encomendas?estado=aguarda_orcamento",
+      n: orcamentos,
+      titulo: "Orçamentos de portes",
+      texto: "Encomendas à espera de orçamento",
+      icone: "camiao",
+      urgente: true,
+    },
+    {
+      href: "/admin/encomendas?estado=aguarda_pagamento",
+      n: aPagar,
+      titulo: "A aguardar pagamento",
+      texto: "Encomendas ainda não pagas",
+      icone: "relogio",
+    },
+    {
+      href: "/admin/artigos?filtro=encomendar",
+      n: aEncomendar,
+      titulo: "Encomendar ao fornecedor",
+      texto: "Artigos vendidos sem stock",
+      icone: "alerta",
+      urgente: true,
+    },
   ];
+  const pendentes = cartoes.filter((c) => c.urgente && c.n > 0).length;
 
   return (
     <>
-      <h1>Início</h1>
+      <header className={styles.cabecalho}>
+        <div>
+          <h1>Início</h1>
+          <p className="discreto">
+            {pendentes === 0
+              ? "Está tudo em dia."
+              : `Há ${pendentes} ${pendentes === 1 ? "assunto" : "assuntos"} a precisar de atenção.`}
+          </p>
+        </div>
+        <div className="em-linha">
+          <Link className="botao" href="/admin/artigos/novo">
+            Novo artigo
+          </Link>
+          <Link className="botao principal" href="/admin/balcao">
+            <Icone nome="caixaRegistadora" tamanho={18} /> Nova venda ao balcão
+          </Link>
+        </div>
+      </header>
       <div className={styles.cartoes}>
         {cartoes.map((c) => (
-          <Link key={c.href} href={c.href}>
+          <Link key={c.href} href={c.href} className={c.urgente && c.n > 0 ? styles.cartaoAtencao : undefined}>
+            <span className={styles.cartaoTopo}>
+              <span className={styles.cartaoIcone}>
+                <Icone nome={c.icone} tamanho={18} />
+              </span>
+              {c.titulo}
+            </span>
             <strong>{c.n}</strong>
-            {c.texto}
+            <span className={styles.cartaoTexto}>{c.texto}</span>
           </Link>
         ))}
       </div>
-      <p>
-        <Link className="botao principal" href="/admin/balcao">
-          Nova venda ao balcão
-        </Link>
-      </p>
     </>
   );
 }

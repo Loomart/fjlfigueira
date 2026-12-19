@@ -1,54 +1,331 @@
+.loja {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+}
+
+.corpo {
+  flex: 1;
+}
+
+.interior {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Faixa de informação no topo */
+.faixaInfo {
+  background: var(--marca-escura);
+  color: rgb(255 255 255 / 88%);
+  font-size: 0.8rem;
+}
+
+.faixaInfo .interior {
+  display: flex;
+  gap: 8px 28px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.faixaInfo span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Cabeçalho */
 .topo {
+  background: var(--superficie);
   border-bottom: 1px solid var(--linha);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .topoInterior {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 12px 16px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 16px 32px;
   align-items: center;
-  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
-.marca {
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--texto);
+.ligacaoMarca {
   text-decoration: none;
+  flex: none;
 }
 
 .pesquisa {
-  display: flex;
-  gap: 6px;
   flex: 1;
-  max-width: 480px;
+  display: flex;
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.pesquisaIcone {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--discreto);
+  pointer-events: none;
 }
 
 .pesquisa input {
   flex: 1;
+  min-width: 0;
+  padding: 11px 14px 11px 40px;
+  border-radius: var(--raio-pequeno) 0 0 var(--raio-pequeno);
+  border-right: 0;
+  background: var(--fundo-suave);
+}
+
+.pesquisa input:focus {
+  background: var(--superficie);
+}
+
+.pesquisa button {
+  border-radius: 0 var(--raio-pequeno) var(--raio-pequeno) 0;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 .carrinho {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--texto);
+  padding: 8px 12px;
+  border-radius: var(--raio-pequeno);
+  flex: none;
+}
+
+.carrinho:hover {
+  background: var(--fundo-suave);
+  color: var(--marca);
+}
+
+.carrinhoIcone {
+  position: relative;
+  display: inline-flex;
+}
+
+.contador {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--realce);
+  color: #3b2a00;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Barra de categorias */
+.categorias {
+  border-top: 1px solid var(--linha);
+}
+
+.categorias ul {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.categorias a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  font-size: 0.88rem;
+  font-weight: 550;
+  color: var(--texto);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+
+.categorias a svg {
+  color: var(--discreto);
+}
+
+.categorias a:hover {
+  color: var(--marca);
+  border-bottom-color: var(--realce);
+}
+
+.categorias a:hover svg {
+  color: var(--marca);
+}
+
+/* Vantagens antes do rodapé */
+.vantagens {
+  margin-top: 64px;
+  border-top: 1px solid var(--linha);
+  background: var(--fundo-suave);
+}
+
+.vantagens .interior {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.vantagens .interior > div {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.vantagens svg {
+  color: var(--marca);
+  flex: none;
+}
+
+.vantagens p {
+  margin: 0;
+  display: grid;
+  font-size: 0.85rem;
+  color: var(--discreto);
+}
+
+.vantagens strong {
+  color: var(--texto);
+  font-size: 0.92rem;
+}
+
+/* Rodapé */
+.rodape {
+  background: #1f1a1c;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.88rem;
+}
+
+.rodapeColunas {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 36px;
+}
+
+.rodapeTexto {
+  margin: 14px 0 0;
+  max-width: 280px;
+}
+
+.rodape h2 {
+  color: #fff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 6px 0 14px;
+}
+
+.rodape ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rodape a {
+  color: rgb(255 255 255 / 70%);
   text-decoration: none;
 }
 
-.rodape {
-  border-top: 1px solid var(--linha);
-  color: var(--discreto);
-  font-size: 0.88rem;
-  margin-top: 48px;
+.rodape a:hover {
+  color: var(--realce);
 }
 
-.rodape nav {
+.contactos li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.contactos svg {
+  margin-top: 3px;
+  flex: none;
+}
+
+.rodapeFim::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.rodapeFim {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  padding-top: 18px;
+  padding-bottom: 22px;
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 50%);
 }
 
-.rodape p {
-  margin: 0;
+@media (max-width: 860px) {
+  .topo {
+    position: static;
+  }
+
+  .topoInterior {
+    flex-wrap: wrap;
+  }
+
+  .pesquisa {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .ligacaoMarca {
+    margin-right: auto;
+  }
+
+  .rodapeColunas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .faixaInfo span + span {
+    display: none;
+  }
+
+  .topoInterior {
+    gap: 12px;
+  }
+
+  .soLargo {
+    display: none !important;
+  }
+
+  .rodapeColunas {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import { modoDemo } from "@/lib/demo";
 import "./globals.css";
+
+const letra = Inter({ subsets: ["latin"], display: "swap", variable: "--letra" });
 
 export function generateMetadata(): Metadata {
   return {
@@ -13,8 +16,8 @@ export function generateMetadata(): Metadata {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-PT">
-      <body>
+    <html lang="pt-PT" className={letra.variable}>
+      <body className={modoDemo() ? "com-faixa-demo" : undefined}>
         {modoDemo() && (
           <p className="faixa-demo" role="note">
             Loja de demonstração: artigos, preços e encomendas fictícios. Nada é vendido nem cobrado.

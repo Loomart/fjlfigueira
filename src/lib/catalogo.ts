@@ -39,6 +39,33 @@ export async function listarCategoriasPrincipais(db: Db) {
     .orderBy(asc(categorias.ordem), asc(categorias.nome));
 }
 
+/** Categoria escolhida no catálogo, com a categoria-mãe e as subcategorias (para navegar). */
+export async function obterCategoria(db: Db, slug: string) {
+  const [categoria] = await db
+    .select({ id: categorias.id, nome: categorias.nome, slug: categorias.slug, paiId: categorias.paiId })
+    .from(categorias)
+    .where(eq(categorias.slug, slug))
+    .limit(1);
+  if (!categoria) return null;
+  const idPrincipal = categoria.paiId ?? categoria.id;
+  const [pai, filhas] = await Promise.all([
+    categoria.paiId
+      ? db
+          .select({ nome: categorias.nome, slug: categorias.slug })
+          .from(categorias)
+          .where(eq(categorias.id, categoria.paiId))
+          .limit(1)
+          .then((l) => l[0] ?? null)
+      : Promise.resolve(null),
+    db
+      .select({ nome: categorias.nome, slug: categorias.slug })
+      .from(categorias)
+      .where(eq(categorias.paiId, idPrincipal))
+      .orderBy(asc(categorias.ordem), asc(categorias.nome)),
+  ]);
+  return { nome: categoria.nome, slug: categoria.slug, pai, filhas };
+}
+
 export const ARTIGOS_POR_PAGINA = 48;
 
 /** Primeira foto do artigo (a principal), ou null. */

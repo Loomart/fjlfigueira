@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icone } from "@/components/Icone";
 import { notFound } from "next/navigation";
 import { and, asc, eq } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
@@ -40,7 +41,11 @@ async function obterArtigo(codigo: string) {
     .where(and(eq(artigos.codigo, codigo), eq(artigos.visivelOnline, true), eq(artigos.ativo, true)))
     .limit(1);
   if (!artigo) return null;
-  const listaFotos = await db.select().from(fotos).where(eq(fotos.artigoId, artigo.id)).orderBy(asc(fotos.ordem), asc(fotos.id));
+  const listaFotos = await db
+    .select()
+    .from(fotos)
+    .where(eq(fotos.artigoId, artigo.id))
+    .orderBy(asc(fotos.ordem), asc(fotos.id));
   return { ...artigo, fotos: listaFotos };
 }
 
@@ -61,13 +66,13 @@ export default async function Produto({ params }: Props) {
         <Link href="/">Início</Link>
         {artigo.categoriaPai ? (
           <>
-            {" › "}
+            <span aria-hidden="true">/</span>
             <Link href={`/?categoria=${artigo.categoriaPaiSlug}`}>{artigo.categoriaPai}</Link>
           </>
         ) : null}
         {artigo.categoria ? (
           <>
-            {" › "}
+            <span aria-hidden="true">/</span>
             <Link href={`/?categoria=${artigo.categoriaSlug}`}>{artigo.categoria}</Link>
           </>
         ) : null}
@@ -88,29 +93,51 @@ export default async function Produto({ params }: Props) {
           ) : null}
         </div>
         <div className={styles.info}>
+          <p className={styles.sobretitulo}>{artigo.categoria ?? artigo.categoriaPai ?? "\u00a0"}</p>
           <h1>{artigo.nome}</h1>
           <p className="discreto">
             {artigo.marca ? `${artigo.marca} · ` : ""}Ref. {artigo.codigo}
           </p>
-          <p className={styles.preco}>{formatarEuros(preco)}</p>
-          <p className="discreto">IVA incluído ({artigo.taxaIva}%)</p>
-          <p className={estado === "sob_encomenda" ? styles.aviso : undefined}>
-            <strong>{textoEstadoStock[estado]}</strong>
-            {estado === "sob_encomenda" ? ". Encomendamos ao fornecedor e avisamos quando chegar." : null}
-          </p>
-          {artigo.orcamento || artigo.orcamentoPai ? (
-            <p className="discreto">
-              Artigo de grande volume: o envio tem orçamento de portes. Pode levantar na loja sem custos.
+          <div className={styles.compra}>
+            <p className={styles.preco}>{formatarEuros(preco)}</p>
+            <p className={styles.iva}>IVA incluído ({artigo.taxaIva}%)</p>
+            <p className={`${styles.stock} ${styles[`stock_${estado}`]}`}>
+              <strong>{textoEstadoStock[estado]}</strong>
+              {estado === "sob_encomenda" ? <span>Encomendamos ao fornecedor e avisamos quando chegar.</span> : null}
             </p>
+            <form action={adicionarAoCarrinho.bind(null, artigo.codigo)} className={styles.adicionar}>
+              <label htmlFor="quantidade" className={styles.escondido}>
+                Quantidade
+              </label>
+              <input id="quantidade" name="quantidade" type="number" min={1} max={999} defaultValue={1} />
+              <button type="submit" className="principal">
+                <Icone nome="carrinho" tamanho={18} /> Adicionar ao carrinho
+              </button>
+            </form>
+            <ul className={styles.garantias}>
+              <li>
+                <Icone nome="camiao" tamanho={17} /> Envio para todo o país
+              </li>
+              <li>
+                <Icone nome="loja" tamanho={17} /> Levantamento grátis na loja
+              </li>
+              <li>
+                <Icone nome="telemovel" tamanho={17} /> MB WAY, cartão ou Multibanco
+              </li>
+            </ul>
+            {artigo.orcamento || artigo.orcamentoPai ? (
+              <p className={styles.nota}>
+                <Icone nome="alerta" tamanho={16} /> Artigo de grande volume: o envio tem orçamento de portes. Pode
+                levantar na loja sem custos.
+              </p>
+            ) : null}
+          </div>
+          {artigo.descricao ? (
+            <section className={styles.descricao}>
+              <h2>Descrição</h2>
+              <div>{artigo.descricao}</div>
+            </section>
           ) : null}
-          <form action={adicionarAoCarrinho.bind(null, artigo.codigo)} className="em-linha">
-            <label htmlFor="quantidade">Quantidade</label>
-            <input id="quantidade" name="quantidade" type="number" min={1} max={999} defaultValue={1} style={{ width: 80 }} />
-            <button type="submit" className="principal">
-              Adicionar ao carrinho
-            </button>
-          </form>
-          {artigo.descricao ? <div className={styles.descricao}>{artigo.descricao}</div> : null}
         </div>
       </div>
     </main>

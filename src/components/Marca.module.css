@@ -1,0 +1,47 @@
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--marca);
+}
+
+.simbolo {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+.textos {
+  display: grid;
+  line-height: 1.15;
+}
+
+.nome {
+  white-space: nowrap;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.slogan {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--discreto);
+}
+
+.claro {
+  color: #fff;
+}
+
+.claro .slogan {
+  color: rgb(255 255 255 / 65%);
+}
+
+@media (max-width: 560px) {
+  .slogan {
+    display: none;
+  }
+}
