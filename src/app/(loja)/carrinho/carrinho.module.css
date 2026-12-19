@@ -1,0 +1,234 @@
+.pagina {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.confirmacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--superficie);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+  color: var(--sucesso);
+}
+
+.vistoGrande {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sucesso);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex: none;
+}
+
+.grelha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.lista {
+  background: var(--superficie);
+  padding: 20px 24px;
+}
+
+.lista h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.lista > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linha);
+}
+
+.cabecalhoPreco {
+  margin: 0;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--discreto);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.itemImagem {
+  text-decoration: none;
+}
+
+.imagem {
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+
+.itemNome {
+  color: var(--texto);
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.itemNome:hover {
+  color: #a0520a;
+  text-decoration: underline;
+}
+
+.emStock {
+  color: var(--sucesso);
+  font-size: 0.82rem;
+}
+
+.encomenda {
+  color: #b45309;
+  font-size: 0.82rem;
+}
+
+.unitario {
+  color: var(--discreto);
+  font-size: 0.8rem;
+}
+
+.itemAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.quantidade {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--fundo-suave);
+  border: 1px solid var(--linha-forte);
+  border-radius: 8px;
+  padding: 3px 4px 3px 10px;
+  font-size: 0.82rem;
+}
+
+.quantidade input {
+  width: 56px;
+  padding: 3px 6px;
+  font-size: 0.85rem;
+}
+
+.quantidade button {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+}
+
+.separador {
+  color: var(--linha-forte);
+}
+
+.ligacao {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--marca);
+}
+
+.ligacao:hover {
+  background: none;
+  color: #a0520a;
+  text-decoration: underline;
+}
+
+.itemPreco {
+  text-align: right;
+}
+
+.subtotalLista {
+  text-align: right;
+  font-size: 1.1rem;
+  margin: 12px 0 0;
+}
+
+.resumo {
+  background: var(--superficie);
+  padding: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.resumo p {
+  margin: 0;
+}
+
+.portesGratis {
+  font-size: 0.82rem;
+  color: var(--sucesso);
+}
+
+.subtotal {
+  font-size: 1.1rem;
+}
+
+.nota {
+  font-size: 0.78rem;
+  color: var(--discreto);
+}
+
+.finalizar {
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+.continuar {
+  text-align: center;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.vazio {
+  padding: 20px 0 8px;
+}
+
+@media (max-width: 860px) {
+  .grelha {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo {
+    order: -1;
+  }
+
+  .item {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+
+  .itemPreco {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .cabecalhoPreco {
+    display: none;
+  }
+}

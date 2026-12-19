@@ -41,6 +41,19 @@ export async function adicionarAoCarrinho(codigo: string, dados: FormData) {
   voltar("/carrinho", { ok: `${artigo.nome} foi adicionado ao carrinho.` });
 }
 
+/** "Comprar agora": junta o artigo ao carrinho e segue logo para finalizar a compra. */
+export async function comprarAgora(codigo: string, dados: FormData) {
+  const quantidade = Math.min(MAX_QUANTIDADE, Math.max(1, inteiro(dados, "quantidade") ?? 1));
+  const [artigo] = await obterDb()
+    .select({ codigo: artigos.codigo })
+    .from(artigos)
+    .where(and(eq(artigos.codigo, codigo), eq(artigos.visivelOnline, true), eq(artigos.ativo, true)))
+    .limit(1);
+  if (!artigo) voltar("/carrinho", { erro: "Este artigo já não está à venda." });
+  await gravar(adicionar(await atuais(), artigo.codigo, quantidade));
+  voltar("/checkout", {});
+}
+
 export async function mudarQuantidade(codigo: string, dados: FormData) {
   await gravar(alterarQuantidade(await atuais(), codigo, inteiro(dados, "quantidade") ?? 0));
   voltar("/carrinho", {});

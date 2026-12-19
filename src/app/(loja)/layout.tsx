@@ -18,7 +18,7 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
       <header className={styles.topo}>
         <div className={styles.barraPrincipal}>
           <Link href="/" className={styles.ligacaoMarca} aria-label={`${EMPRESA.marca}: página inicial`}>
-            <Marca placa />
+            <Marca />
           </Link>
 
           <Link href="/info/envios-e-devolucoes" className={`${styles.zona} ${styles.soLargo}`}>
@@ -68,7 +68,7 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
         <nav className={styles.barraCategorias} aria-label="Categorias">
           <ul>
             <li>
-              <Link href="/" className={styles.todas}>
+              <Link href="/?todos=1" className={styles.todas}>
                 <Icone nome="lista" tamanho={18} /> Todos os artigos
               </Link>
             </li>
@@ -146,9 +146,6 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
           </div>
         </div>
         <div className={styles.rodapeFim}>
-          <Link href="/" aria-label={`${EMPRESA.marca}: página inicial`}>
-            <Marca variante="nome" placa />
-          </Link>
           <span>
             © {new Date().getFullYear()} {EMPRESA.nome} · NIF {EMPRESA.nif} · Preços com IVA incluído
           </span>

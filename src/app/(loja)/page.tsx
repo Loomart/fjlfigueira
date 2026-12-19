@@ -1,21 +1,23 @@
 import Link from "next/link";
 import { obterDb, urlBaseDeDados } from "@/db";
 import { Icone, iconeCategoria } from "@/components/Icone";
-import { ImagemArtigo } from "@/components/ImagemArtigo";
-import { Preco } from "@/components/Preco";
 import {
   ARTIGOS_POR_PAGINA,
+  FAIXAS_PRECO,
+  lerFaixaPreco,
   listarArtigos,
   listarArvoreCategorias,
+  listarMarcas,
   lerOrdenacao,
   obterCategoria,
   ORDENACOES,
 } from "@/lib/catalogo";
 import { primeiro, type Parametros } from "@/lib/formularios";
-import { precoComIvaCentimos } from "@/lib/precos";
-import { estadoStock, textoEstadoStock } from "@/lib/stock";
-import { adicionarAoCarrinho } from "./carrinho/acoes";
+import { CartaoArtigo } from "./CartaoArtigo";
 import styles from "./page.module.css";
+
+/** Artigos por montra na página inicial. */
+const POR_MONTRA = 12;
 
 export default async function Catalogo({ searchParams }: { searchParams: Parametros }) {
   if (!urlBaseDeDados()) {
@@ -28,170 +30,144 @@ export default async function Catalogo({ searchParams }: { searchParams: Paramet
 
   const parametros = await searchParams;
   const categoria = primeiro(parametros.categoria) || undefined;
-  const q = primeiro(parametros.q)?.slice(0, 100) || undefined;
+  const q = primeiro(parametros.q)?.slice(0, 100).trim() || undefined;
   const ordenacao = lerOrdenacao(primeiro(parametros.ordem));
   const pagina = Math.max(1, Number(primeiro(parametros.pagina)) || 1);
+  const preco = lerFaixaPreco(primeiro(parametros.preco));
+  const emStock = primeiro(parametros.stock) === "1";
+  const marca = primeiro(parametros.marca)?.slice(0, 80) || undefined;
+  const todos = primeiro(parametros.todos) === "1";
   const db = obterDb();
-  const [{ artigos: lista, total }, arvore, escolhida] = await Promise.all([
-    listarArtigos(db, { categoria, ordenacao, q, pagina }),
-    listarArvoreCategorias(db),
+  const arvore = await listarArvoreCategorias(db);
+
+  if (!categoria && !q && !todos && !preco && !emStock && !marca) {
+    const montras = await Promise.all(
+      arvore.map(async (c) => ({
+        ...c,
+        artigos: (await listarArtigos(db, { categoria: c.slug, ordenacao: "disponibilidade", porPagina: POR_MONTRA }))
+          .artigos,
+      })),
+    );
+    return <PaginaInicial montras={montras} />;
+  }
+
+  const opcoes = { categoria, q, ordenacao, pagina, preco, emStock, marca };
+  const [{ artigos: lista, total }, escolhida, marcas] = await Promise.all([
+    listarArtigos(db, opcoes),
     categoria ? obterCategoria(db, categoria) : Promise.resolve(null),
+    listarMarcas(db, opcoes),
   ]);
   const paginas = Math.max(1, Math.ceil(total / ARTIGOS_POR_PAGINA));
-  const link = (p: number) => {
-    const u = new URLSearchParams();
-    if (categoria) u.set("categoria", categoria);
-    if (q) u.set("q", q);
-    if (ordenacao !== "relevancia") u.set("ordem", ordenacao);
-    if (p > 1) u.set("pagina", String(p));
-    const texto = u.toString();
-    return texto ? `/?${texto}` : "/";
-  };
-  const comPesquisa = (slug: string) => `/?categoria=${slug}${q ? `&q=${encodeURIComponent(q)}` : ""}`;
-  const inicio = !categoria && !q;
   const principal = escolhida?.pai ?? escolhida;
   const primeiroN = total === 0 ? 0 : (pagina - 1) * ARTIGOS_POR_PAGINA + 1;
   const ultimoN = Math.min(total, pagina * ARTIGOS_POR_PAGINA);
 
-  const grelha =
-    lista.length === 0 ? (
-      <div className={styles.vazio}>
+  /** Endereço com os filtros atuais e as alterações indicadas (undefined retira o filtro). */
+  const url = (mudancas: Record<string, string | undefined>) => {
+    const atual: Record<string, string | undefined> = {
+      categoria,
+      q,
+      preco,
+      stock: emStock ? "1" : undefined,
+      marca,
+      ordem: ordenacao !== "relevancia" ? ordenacao : undefined,
+      todos: todos && !categoria && !q ? "1" : undefined,
+      ...mudancas,
+    };
+    if (!("pagina" in mudancas)) delete atual.pagina;
+    const u = new URLSearchParams();
+    for (const [k, v] of Object.entries(atual)) if (v) u.set(k, v);
+    if (![...u.keys()].some((k) => k !== "ordem" && k !== "pagina")) u.set("todos", "1");
+    return `/?${u.toString()}`;
+  };
+  const filtrosAtivos = Boolean(preco || emStock || marca);
+
+  const filtros = (
+    <>
+      {filtrosAtivos ? (
         <p>
-          <strong>{q ? `Não encontrámos resultados para “${q}”.` : "Não há artigos nesta categoria."}</strong>
+          <Link href={url({ preco: undefined, stock: undefined, marca: undefined })} className={styles.limpar}>
+            ‹ Limpar filtros
+          </Link>
         </p>
-        <p>Experimente outras palavras ou procure por categoria.</p>
-        <Link href="/" className="botao">
-          Ver todos os artigos
-        </Link>
-      </div>
-    ) : (
-      <ul className={styles.grelha}>
-        {lista.map((a) => {
-          const estado = estadoStock(Number(a.stock));
-          const href = `/produto/${encodeURIComponent(a.codigo)}`;
-          return (
-            <li key={a.codigo} className={styles.cartao}>
-              <Link href={href} className={styles.ligacaoImagem} tabIndex={-1} aria-hidden="true">
-                <ImagemArtigo ficheiro={a.foto} nome={a.nome} className={styles.imagem} />
-              </Link>
-              <div className={styles.corpoCartao}>
-                <Link href={href} className={styles.nome}>
-                  {a.nome}
-                </Link>
-                {a.marca || a.categoria ? (
-                  <span className={styles.categoria}>{[a.marca, a.categoria].filter(Boolean).join(" · ")}</span>
-                ) : null}
-                <Preco centimos={precoComIvaCentimos(a.precoSemIvaCentimos, a.taxaIva)} />
-                <span className={styles.iva}>IVA incluído</span>
-                <span className={`${styles.stock} ${styles[`stock_${estado}`]}`}>{textoEstadoStock[estado]}</span>
-                <form action={adicionarAoCarrinho.bind(null, a.codigo)} className={styles.formCarrinho}>
-                  <button type="submit" className={`principal ${styles.botaoCarrinho}`}>
-                    Adicionar ao carrinho
-                  </button>
-                </form>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    );
+      ) : null}
 
-  const paginacao =
-    paginas > 1 ? (
-      <nav className={styles.paginacao} aria-label="Páginas">
-        {pagina > 1 ? (
-          <Link href={link(pagina - 1)}>‹ Anterior</Link>
-        ) : (
-          <span className={styles.desativado}>‹ Anterior</span>
-        )}
-        {Array.from({ length: paginas }, (_, i) => i + 1).map((n) =>
-          n === pagina ? (
-            <span key={n} aria-current="page">
-              {n}
-            </span>
-          ) : (
-            <Link key={n} href={link(n)}>
-              {n}
+      <h2>Categoria</h2>
+      <ul>
+        <li>
+          <Link href={url({ categoria: undefined })} className={!categoria ? styles.ativo : undefined}>
+            Todas as categorias
+          </Link>
+        </li>
+        {arvore.map((c) => (
+          <li key={c.slug}>
+            <Link href={url({ categoria: c.slug })} className={principal?.slug === c.slug ? styles.ativo : undefined}>
+              {c.nome}
             </Link>
-          ),
-        )}
-        {pagina < paginas ? (
-          <Link href={link(pagina + 1)}>Seguinte ›</Link>
-        ) : (
-          <span className={styles.desativado}>Seguinte ›</span>
-        )}
-      </nav>
-    ) : null;
-
-  const ordenar = (
-    <form className={styles.ordenar} action="/">
-      {categoria ? <input type="hidden" name="categoria" value={categoria} /> : null}
-      {q ? <input type="hidden" name="q" value={q} /> : null}
-      <label htmlFor="ordem">Ordenar por:</label>
-      <select id="ordem" name="ordem" defaultValue={ordenacao}>
-        {Object.entries(ORDENACOES).map(([valor, texto]) => (
-          <option key={valor} value={valor}>
-            {texto}
-          </option>
+            {principal?.slug === c.slug && c.filhas.length > 0 ? (
+              <ul>
+                {c.filhas.map((f) => (
+                  <li key={f.slug}>
+                    <Link href={url({ categoria: f.slug })} className={categoria === f.slug ? styles.ativo : undefined}>
+                      {f.nome}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </li>
         ))}
-      </select>
-      <button type="submit">Aplicar</button>
-    </form>
-  );
+      </ul>
 
-  if (inicio) {
-    return (
-      <main>
-        <section className={styles.faixa}>
-          <div className={styles.faixaInterior}>
-            <div>
-              <p className={styles.faixaSobretitulo}>Informática · Escritório · Escola · Mobiliário</p>
-              <h1>Tudo para o escritório e a escola, com os preços da loja</h1>
-              <p>Envio para todo o país ou levantamento grátis na loja. Pague com MB WAY, cartão ou Multibanco.</p>
-            </div>
-            <div className={styles.faixaLogotipo}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logotipo.svg" alt="" />
-            </div>
-          </div>
-        </section>
+      <h2>Disponibilidade</h2>
+      <ul>
+        <li>
+          <Link href={url({ stock: emStock ? undefined : "1" })} className={styles.caixa} aria-pressed={emStock}>
+            <span className={styles.visto} aria-hidden="true">
+              {emStock ? "✓" : ""}
+            </span>
+            Só artigos em stock
+          </Link>
+        </li>
+      </ul>
 
-        <div className={styles.paginaInicio}>
-          <ul className={styles.blocos}>
-            {arvore.map((c) => (
-              <li key={c.slug} className={styles.bloco}>
-                <h2>{c.nome}</h2>
-                <ul className={styles.blocoGrelha}>
-                  {c.filhas.slice(0, 4).map((f) => (
-                    <li key={f.slug}>
-                      <Link href={`/?categoria=${f.slug}`}>
-                        <span className={styles.blocoIcone}>
-                          <Icone nome={iconeCategoria(c.slug)} tamanho={30} />
-                        </span>
-                        <span>{f.nome}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link href={`/?categoria=${c.slug}`} className={styles.verMais}>
-                  Ver tudo em {c.nome}
+      <h2>Preço</h2>
+      <ul>
+        {FAIXAS_PRECO.map((f) => (
+          <li key={f.id}>
+            <Link
+              href={url({ preco: preco === f.id ? undefined : f.id })}
+              className={preco === f.id ? styles.ativo : undefined}
+            >
+              {f.texto}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {marcas.length > 0 ? (
+        <>
+          <h2>Marca</h2>
+          <ul>
+            {marcas.map((m) => (
+              <li key={m.marca}>
+                <Link
+                  href={url({ marca: marca === m.marca ? undefined : m.marca })}
+                  className={styles.caixa}
+                  aria-pressed={marca === m.marca}
+                >
+                  <span className={styles.visto} aria-hidden="true">
+                    {marca === m.marca ? "✓" : ""}
+                  </span>
+                  {m.marca} <span className={styles.contagem}>({m.n})</span>
                 </Link>
               </li>
             ))}
           </ul>
-
-          <section className={styles.painelArtigos}>
-            <div className={styles.cabecalhoInicio}>
-              <h2>Todos os artigos</h2>
-              {ordenar}
-            </div>
-            {grelha}
-            {paginacao}
-          </section>
-        </div>
-      </main>
-    );
-  }
+        </>
+      ) : null}
+    </>
+  );
 
   return (
     <main>
@@ -211,42 +187,34 @@ export default async function Catalogo({ searchParams }: { searchParams: Paramet
             </>
           ) : null}
         </p>
-        {ordenar}
+        <form className={styles.ordenar} action="/">
+          {Object.entries({
+            categoria,
+            q,
+            preco,
+            stock: emStock ? "1" : undefined,
+            marca,
+            todos: todos ? "1" : undefined,
+          })
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
+              <input key={k} type="hidden" name={k} value={v} />
+            ))}
+          <label htmlFor="ordem">Ordenar por:</label>
+          <select id="ordem" name="ordem" defaultValue={ordenacao}>
+            {Object.entries(ORDENACOES).map(([valor, texto]) => (
+              <option key={valor} value={valor}>
+                {texto}
+              </option>
+            ))}
+          </select>
+          <button type="submit">Aplicar</button>
+        </form>
       </div>
 
       <div className={styles.pagina}>
         <aside className={styles.filtros} aria-label="Filtros">
-          <h2>Categoria</h2>
-          <ul>
-            <li>
-              <Link href={q ? `/?q=${encodeURIComponent(q)}` : "/"} className={!categoria ? styles.ativo : undefined}>
-                Todas as categorias
-              </Link>
-            </li>
-            {arvore.map((c) => (
-              <li key={c.slug}>
-                <Link href={comPesquisa(c.slug)} className={principal?.slug === c.slug ? styles.ativo : undefined}>
-                  {c.nome}
-                </Link>
-                {principal?.slug === c.slug && c.filhas.length > 0 ? (
-                  <ul>
-                    {c.filhas.map((f) => (
-                      <li key={f.slug}>
-                        <Link href={comPesquisa(f.slug)} className={categoria === f.slug ? styles.ativo : undefined}>
-                          {f.nome}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-          <h2>Entrega</h2>
-          <ul className={styles.notas}>
-            <li>Envio para todo o país</li>
-            <li>Levantamento grátis na loja</li>
-          </ul>
+          {filtros}
         </aside>
 
         <section className={styles.resultados}>
@@ -263,10 +231,147 @@ export default async function Catalogo({ searchParams }: { searchParams: Paramet
               <span aria-current="page">{escolhida.nome}</span>
             </nav>
           ) : null}
-          <h1 className={styles.tituloResultados}>{q ? "Resultados" : (escolhida?.nome ?? "Artigos")}</h1>
-          {grelha}
-          {paginacao}
+          <details className={styles.filtrosMovel}>
+            <summary>Filtros{filtrosAtivos ? " (ativos)" : ""}</summary>
+            <div className={styles.filtrosMovelConteudo}>{filtros}</div>
+          </details>
+          <h1 className={styles.tituloResultados}>{q ? "Resultados" : (escolhida?.nome ?? "Todos os artigos")}</h1>
+
+          {filtrosAtivos ? (
+            <ul className={styles.chips} aria-label="Filtros aplicados">
+              {emStock ? (
+                <li>
+                  <Link href={url({ stock: undefined })}>Em stock ✕</Link>
+                </li>
+              ) : null}
+              {preco ? (
+                <li>
+                  <Link href={url({ preco: undefined })}>{FAIXAS_PRECO.find((f) => f.id === preco)?.texto} ✕</Link>
+                </li>
+              ) : null}
+              {marca ? (
+                <li>
+                  <Link href={url({ marca: undefined })}>{marca} ✕</Link>
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
+
+          {lista.length === 0 ? (
+            <div className={styles.vazio}>
+              <p>
+                <strong>{q ? `Não encontrámos resultados para “${q}”.` : "Não há artigos com estes filtros."}</strong>
+              </p>
+              <p>Experimente outras palavras, retire filtros ou procure por categoria.</p>
+              <Link href="/?todos=1" className="botao">
+                Ver todos os artigos
+              </Link>
+            </div>
+          ) : (
+            <ul className={styles.grelha}>
+              {lista.map((a) => (
+                <li key={a.codigo}>
+                  <CartaoArtigo artigo={a} />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {paginas > 1 ? (
+            <nav className={styles.paginacao} aria-label="Páginas">
+              {pagina > 1 ? (
+                <Link href={url({ pagina: String(pagina - 1) })}>‹ Anterior</Link>
+              ) : (
+                <span className={styles.desativado}>‹ Anterior</span>
+              )}
+              {Array.from({ length: paginas }, (_, i) => i + 1).map((n) =>
+                n === pagina ? (
+                  <span key={n} aria-current="page">
+                    {n}
+                  </span>
+                ) : (
+                  <Link key={n} href={url({ pagina: n > 1 ? String(n) : undefined })}>
+                    {n}
+                  </Link>
+                ),
+              )}
+              {pagina < paginas ? (
+                <Link href={url({ pagina: String(pagina + 1) })}>Seguinte ›</Link>
+              ) : (
+                <span className={styles.desativado}>Seguinte ›</span>
+              )}
+            </nav>
+          ) : null}
         </section>
+      </div>
+    </main>
+  );
+}
+
+type Montra = Awaited<ReturnType<typeof listarArvoreCategorias>>[number] & {
+  artigos: Awaited<ReturnType<typeof listarArtigos>>["artigos"];
+};
+
+function PaginaInicial({ montras }: { montras: Montra[] }) {
+  return (
+    <main>
+      <section className={styles.faixa}>
+        <div className={styles.faixaInterior}>
+          <div>
+            <p className={styles.faixaSobretitulo}>Informática · Escritório · Escola · Mobiliário</p>
+            <h1>Tudo para o escritório e a escola, com os preços da loja</h1>
+            <p>Envio para todo o país ou levantamento grátis na loja. Pague com MB WAY, cartão ou Multibanco.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.paginaInicio}>
+        <ul className={styles.blocos}>
+          {montras.map((c) => (
+            <li key={c.slug} className={styles.bloco}>
+              <h2>{c.nome}</h2>
+              <ul className={styles.blocoGrelha}>
+                {c.filhas.slice(0, 4).map((f) => (
+                  <li key={f.slug}>
+                    <Link href={`/?categoria=${f.slug}`}>
+                      <span className={styles.blocoIcone}>
+                        <Icone nome={iconeCategoria(c.slug)} tamanho={30} />
+                      </span>
+                      <span>{f.nome}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={`/?categoria=${c.slug}`} className={styles.verMais}>
+                Ver tudo em {c.nome}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {montras
+          .filter((c) => c.artigos.length > 0)
+          .map((c) => (
+            <section key={c.slug} className={styles.montra} aria-labelledby={`montra-${c.slug}`}>
+              <div className={styles.montraCabecalho}>
+                <h2 id={`montra-${c.slug}`}>Em destaque em {c.nome}</h2>
+                <Link href={`/?categoria=${c.slug}`}>Ver mais</Link>
+              </div>
+              <ul className={styles.montraFila}>
+                {c.artigos.map((a) => (
+                  <li key={a.codigo}>
+                    <CartaoArtigo artigo={a} compacto />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+
+        <p className={styles.verTodos}>
+          <Link href="/?todos=1" className="botao principal">
+            Ver todos os artigos
+          </Link>
+        </p>
       </div>
     </main>
   );

@@ -22,6 +22,18 @@
   --verde-escuro: #2f6b3a;
   --verde-suave: #edf5ea;
   --bordeaux: #74202f;
+  --bordeaux-escuro: #4f1520;
+
+  /* Gradientes das cores do logótipo */
+  --grad-logotipo: linear-gradient(100deg, #f2be2c 0%, #f6d57a 48%, #a9cf9f 78%, #86b97b 100%);
+  /* Começa quase branco do lado do logótipo, para o amarelo e o verde do logótipo se lerem bem. */
+  --grad-cabecalho: linear-gradient(100deg, #fffaf0 0%, #fbeec4 16%, #f6d57a 38%, #f2be2c 58%, #a9cf9f 84%, #86b97b 100%);
+  --grad-bordeaux: linear-gradient(100deg, #5e1825 0%, #74202f 45%, #8f3042 100%);
+  --grad-bordeaux-vertical: linear-gradient(180deg, #74202f 0%, #5a1824 55%, #3f1119 100%);
+  --grad-amarelo: linear-gradient(180deg, #f7d470 0%, #f2be2c 100%);
+  --grad-amarelo-hover: linear-gradient(180deg, #f2c74a 0%, #e3ac18 100%);
+  --grad-verde: linear-gradient(180deg, #a6cf9b 0%, #86b97b 100%);
+  --grad-verde-hover: linear-gradient(180deg, #93c387 0%, #72a866 100%);
 
   /* Papéis */
   --marca: var(--verde-escuro);
@@ -173,14 +185,14 @@ button:hover {
 
 .botao.principal,
 button.principal {
-  background: var(--realce);
+  background: var(--grad-amarelo);
   border-color: var(--realce-escuro);
   color: var(--texto);
 }
 
 .botao.principal:hover,
 button.principal:hover {
-  background: var(--realce-escuro);
+  background: var(--grad-amarelo-hover);
   border-color: #c99512;
   color: var(--texto);
 }

@@ -14,8 +14,6 @@
   width: auto;
 }
 
-.placa {
-  background: #fff;
-  border-radius: 6px;
-  padding: 4px 8px;
+.sobreEscuro img {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 85%)) drop-shadow(0 0 3px rgb(255 255 255 / 35%));
 }

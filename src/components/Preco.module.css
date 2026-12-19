@@ -1,4 +1,5 @@
 .preco {
+  position: relative;
   display: inline-block;
   color: var(--texto);
   line-height: 1;

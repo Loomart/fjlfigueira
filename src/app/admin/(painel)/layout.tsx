@@ -23,7 +23,7 @@ export default async function LayoutPainel({ children }: { children: React.React
     <div className={styles.painel}>
       <aside className={styles.lateral}>
         <Link href="/admin" className={styles.marca}>
-          <Marca placa />
+          <Marca />
           <span className={styles.marcaSub}>Gestão</span>
         </Link>
         <nav className={styles.menu} aria-label="Administração">

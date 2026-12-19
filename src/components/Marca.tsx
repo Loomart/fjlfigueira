@@ -3,11 +3,17 @@ import styles from "./Marca.module.css";
 
 /**
  * Logótipo da loja (public/logotipo.svg, completo, e public/logotipo-nome.svg,
- * só o nome). Num fundo escuro vai sobre uma placa clara para manter as cores.
+ * só o nome), sem fundo. Num fundo escuro leva um contorno claro suave para se ler bem.
  */
-export function Marca({ variante = "completo", placa = false }: { variante?: "completo" | "nome"; placa?: boolean }) {
+export function Marca({
+  variante = "completo",
+  sobreEscuro = false,
+}: {
+  variante?: "completo" | "nome";
+  sobreEscuro?: boolean;
+}) {
   return (
-    <span className={`${styles.marca} ${placa ? styles.placa : ""}`}>
+    <span className={`${styles.marca} ${sobreEscuro ? styles.sobreEscuro : ""}`}>
       {/* SVG estático: o componente Image do Next não traz vantagem aqui. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

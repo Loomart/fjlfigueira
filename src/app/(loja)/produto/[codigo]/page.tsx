@@ -10,7 +10,9 @@ import { ImagemArtigo } from "@/components/ImagemArtigo";
 import { Preco } from "@/components/Preco";
 import { precoComIvaCentimos } from "@/lib/precos";
 import { estadoStock, textoEstadoStock } from "@/lib/stock";
-import { adicionarAoCarrinho } from "../../carrinho/acoes";
+import { listarArtigos } from "@/lib/catalogo";
+import { CartaoArtigo } from "../../CartaoArtigo";
+import { adicionarAoCarrinho, comprarAgora } from "../../carrinho/acoes";
 import styles from "./produto.module.css";
 
 type Props = { params: Promise<{ codigo: string }> };
@@ -60,6 +62,17 @@ export default async function Produto({ params }: Props) {
   if (!artigo) notFound();
   const estado = estadoStock(Number(artigo.stock));
   const preco = precoComIvaCentimos(artigo.precoSemIvaCentimos, artigo.taxaIva);
+  const slugRelacionados = artigo.categoriaSlug ?? artigo.categoriaPaiSlug;
+  const relacionados = slugRelacionados
+    ? (
+        await listarArtigos(obterDb(), {
+          categoria: slugRelacionados,
+          ordenacao: "disponibilidade",
+          porPagina: 12,
+          excluirCodigo: artigo.codigo,
+        })
+      ).artigos
+    : [];
 
   return (
     <main className={styles.pagina}>
@@ -148,9 +161,18 @@ export default async function Produto({ params }: Props) {
           ) : null}
           <form action={adicionarAoCarrinho.bind(null, artigo.codigo)} className={styles.adicionar}>
             <label htmlFor="quantidade">Quantidade:</label>
-            <input id="quantidade" name="quantidade" type="number" min={1} max={999} defaultValue={1} />
+            <select id="quantidade" name="quantidade" defaultValue="1">
+              {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
             <button type="submit" className={`principal ${styles.botaoComprar}`}>
               Adicionar ao carrinho
+            </button>
+            <button type="submit" formAction={comprarAgora.bind(null, artigo.codigo)} className={styles.botaoAgora}>
+              Comprar agora
             </button>
           </form>
           <dl className={styles.detalhes}>
@@ -163,6 +185,19 @@ export default async function Produto({ params }: Props) {
           </dl>
         </aside>
       </div>
+
+      {relacionados.length > 0 ? (
+        <section className={styles.relacionados} aria-labelledby="titulo-relacionados">
+          <h2 id="titulo-relacionados">Artigos relacionados</h2>
+          <ul>
+            {relacionados.map((a) => (
+              <li key={a.codigo}>
+                <CartaoArtigo artigo={a} compacto />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </main>
   );
 }

@@ -11,11 +11,11 @@
 
 /* ---------- Cabeçalho ---------- */
 .topo {
-  color: #fff;
+  color: var(--escuro);
 }
 
 .barraPrincipal {
-  background: var(--escuro);
+  background: var(--grad-cabecalho);
   display: flex;
   align-items: center;
   gap: 6px 10px;
@@ -32,7 +32,7 @@
 .ligacaoMarca:hover,
 .zona:hover,
 .carrinho:hover {
-  border-color: #fff;
+  border-color: var(--bordeaux);
 }
 
 .zona {
@@ -42,14 +42,14 @@
   padding: 6px 8px;
   border: 1px solid transparent;
   border-radius: 4px;
-  color: #fff;
+  color: var(--escuro);
   text-decoration: none;
   flex: none;
   line-height: 1.15;
 }
 
 .zona:hover {
-  color: #fff;
+  color: var(--escuro);
 }
 
 .zona span {
@@ -58,7 +58,7 @@
 
 .zona small {
   font-size: 0.75rem;
-  color: rgb(255 255 255 / 72%);
+  color: #5a4f45;
 }
 
 .zona strong {
@@ -76,7 +76,7 @@
 }
 
 .pesquisa:focus-within {
-  box-shadow: 0 0 0 3px var(--realce);
+  box-shadow: 0 0 0 3px var(--bordeaux);
 }
 
 .pesquisaCategoria {
@@ -111,14 +111,15 @@
   width: 52px;
   border: 0;
   border-radius: 0;
-  background: var(--realce);
-  color: var(--texto);
+  background: var(--grad-bordeaux);
+  color: #fff;
   box-shadow: none;
   padding: 0;
 }
 
 .pesquisa button:hover {
-  background: var(--realce-escuro);
+  background: var(--bordeaux-escuro);
+  color: #fff;
 }
 
 .carrinho {
@@ -128,13 +129,13 @@
   padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 4px;
-  color: #fff;
+  color: var(--escuro);
   text-decoration: none;
   flex: none;
 }
 
 .carrinho:hover {
-  color: #fff;
+  color: var(--escuro);
 }
 
 .carrinho strong {
@@ -154,12 +155,14 @@
   transform: translateX(-20%);
   font-size: 0.85rem;
   font-weight: 800;
-  color: var(--realce);
+  color: var(--bordeaux);
 }
 
 /* Barra de categorias */
 .barraCategorias {
-  background: var(--escuro-2);
+  background: var(--grad-bordeaux);
+  border-bottom: 3px solid transparent;
+  border-image: var(--grad-logotipo) 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -208,8 +211,8 @@
 /* ---------- Rodapé ---------- */
 .rodape {
   margin-top: 40px;
-  background: #3a3335;
-  color: #ddd;
+  background: var(--grad-bordeaux-vertical);
+  color: rgb(255 255 255 / 82%);
   font-size: 0.86rem;
 }
 
@@ -217,14 +220,14 @@
   display: block;
   text-align: center;
   padding: 14px;
-  background: #4d4547;
+  background: #8a3445;
   color: #fff;
   text-decoration: none;
   font-size: 0.82rem;
 }
 
 .voltarTopo:hover {
-  background: #575052;
+  background: #974052;
   color: #fff;
 }
 
@@ -252,7 +255,7 @@
 }
 
 .rodape a {
-  color: #ddd;
+  color: rgb(255 255 255 / 82%);
   text-decoration: none;
 }
 
@@ -278,8 +281,9 @@
   align-items: center;
   gap: 12px;
   padding: 24px 16px 28px;
-  border-top: 1px solid rgb(255 255 255 / 12%);
-  background: var(--escuro);
+  border-top: 4px solid transparent;
+  border-image: var(--grad-logotipo) 1;
+  background: #3a0f17;
   font-size: 0.78rem;
   color: rgb(255 255 255 / 60%);
   text-align: center;

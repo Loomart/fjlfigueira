@@ -92,10 +92,38 @@ function termo(q: string): string {
 }
 
 /** Artigos visíveis no site, filtrados por categoria (inclui as subcategorias) e pesquisa, por páginas. */
-export async function listarArtigos(
-  db: Db,
-  opcoes: { categoria?: string; ordenacao: Ordenacao; q?: string; pagina?: number },
-) {
+/** Faixas de preço (com IVA, em cêntimos) para os filtros do catálogo. */
+export const FAIXAS_PRECO = [
+  { id: "ate5", texto: "Até 5 €", min: 0, max: 500 },
+  { id: "5a20", texto: "5 € a 20 €", min: 500, max: 2000 },
+  { id: "20a100", texto: "20 € a 100 €", min: 2000, max: 10000 },
+  { id: "100a500", texto: "100 € a 500 €", min: 10000, max: 50000 },
+  { id: "mais500", texto: "Mais de 500 €", min: 50000, max: null },
+] as const;
+
+export type FaixaPreco = (typeof FAIXAS_PRECO)[number]["id"];
+
+export function lerFaixaPreco(valor: string | undefined): FaixaPreco | undefined {
+  return FAIXAS_PRECO.find((f) => f.id === valor)?.id;
+}
+
+/** Preço com IVA calculado na base de dados, com o mesmo arredondamento de precoComIvaCentimos. */
+const precoComIvaSql = sql<number>`round(${artigos.precoSemIvaCentimos} * (100 + ${artigos.taxaIva}) / 100.0)`;
+
+export type OpcoesCatalogo = {
+  categoria?: string;
+  ordenacao: Ordenacao;
+  q?: string;
+  pagina?: number;
+  porPagina?: number;
+  preco?: FaixaPreco;
+  emStock?: boolean;
+  marca?: string;
+  excluirCodigo?: string;
+};
+
+/** Condições comuns (categoria e pesquisa). Devolve null se a categoria não existir. */
+async function condicoesBase(db: Db, opcoes: OpcoesCatalogo): Promise<SQL[] | null> {
   const condicoes: SQL[] = [eq(artigos.visivelOnline, true), eq(artigos.ativo, true)];
 
   if (opcoes.categoria) {
@@ -104,7 +132,7 @@ export async function listarArtigos(
       .from(categorias)
       .where(eq(categorias.slug, opcoes.categoria))
       .limit(1);
-    if (!principal) return { artigos: [], total: 0 };
+    if (!principal) return null;
     const filhas = await db
       .select({ id: categorias.id })
       .from(categorias)
@@ -125,7 +153,24 @@ export async function listarArtigos(
       condicoes.push(or(ilike(artigos.nome, t), ilike(artigos.marca, t), ilike(artigos.codigo, t), ilike(artigos.descricao, t))!);
     }
   }
+  if (opcoes.excluirCodigo) condicoes.push(sql`${artigos.codigo} <> ${opcoes.excluirCodigo}`);
+  return condicoes;
+}
 
+export async function listarArtigos(db: Db, opcoes: OpcoesCatalogo) {
+  const base = await condicoesBase(db, opcoes);
+  if (!base) return { artigos: [], total: 0 };
+  const condicoes = [...base];
+
+  const faixa = FAIXAS_PRECO.find((f) => f.id === opcoes.preco);
+  if (faixa) {
+    condicoes.push(sql`${precoComIvaSql} >= ${faixa.min}`);
+    if (faixa.max !== null) condicoes.push(sql`${precoComIvaSql} < ${faixa.max}`);
+  }
+  if (opcoes.emStock) condicoes.push(sql`${artigos.stock} > 0`);
+  if (opcoes.marca) condicoes.push(eq(artigos.marca, opcoes.marca));
+
+  const porPagina = opcoes.porPagina ?? ARTIGOS_POR_PAGINA;
   const pagina = Math.max(1, opcoes.pagina ?? 1);
   const onde = and(...condicoes);
   const [lista, [{ total }]] = await Promise.all([
@@ -144,9 +189,22 @@ export async function listarArtigos(
       .leftJoin(categorias, eq(artigos.categoriaId, categorias.id))
       .where(onde)
       .orderBy(...ordem(opcoes.ordenacao))
-      .limit(ARTIGOS_POR_PAGINA)
-      .offset((pagina - 1) * ARTIGOS_POR_PAGINA),
+      .limit(porPagina)
+      .offset((pagina - 1) * porPagina),
     db.select({ total: sql<number>`count(*)::int` }).from(artigos).where(onde),
   ]);
   return { artigos: lista, total };
+}
+
+/** Marcas dos artigos da categoria ou pesquisa atual, com quantos artigos têm (para os filtros). */
+export async function listarMarcas(db: Db, opcoes: OpcoesCatalogo) {
+  const base = await condicoesBase(db, opcoes);
+  if (!base) return [];
+  return db
+    .select({ marca: sql<string>`${artigos.marca}`, n: sql<number>`count(*)::int` })
+    .from(artigos)
+    .where(and(...base, sql`${artigos.marca} is not null and ${artigos.marca} <> ''`))
+    .groupBy(artigos.marca)
+    .orderBy(asc(artigos.marca))
+    .limit(30);
 }

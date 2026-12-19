@@ -7,7 +7,7 @@
 
 /* ---------- Barra lateral ---------- */
 .lateral {
-  background: var(--escuro);
+  background: var(--grad-bordeaux-vertical);
   color: rgb(255 255 255 / 72%);
   display: flex;
   flex-direction: column;
@@ -22,9 +22,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  padding: 20px 18px;
+  padding: 16px 18px;
   text-decoration: none;
-  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  background: var(--grad-cabecalho);
 }
 
 .marcaSub {
@@ -34,8 +34,8 @@
   align-self: stretch;
   text-align: center;
   text-transform: uppercase;
-  color: #3b2a00;
-  background: var(--realce);
+  color: #fff;
+  background: var(--bordeaux);
   padding: 2px 7px;
   border-radius: 4px;
 }
