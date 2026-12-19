@@ -1,0 +1,14 @@
+Código,Estado,Tipo,Descrição,Preço,Unidade,IVA,Isenção de IVA,Código de Barras,Observações,Controlo de Existências,Categoria de Inventário,Existências,Custo Unitário,Estabelecimento,Data de Criação,Criado Por,Data de Estado,Estado Alterado Por
+ESF-AZ,Ativo,P,ESFEROGRÁFICA AZUL,0.41,UN,NOR,,,,Sim,M,120.0,0.18,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+ESF-PT,Ativo,P,ESFEROGRÁFICA PRETA,0.41,UN,NOR,,,,Sim,M,0.0,0.18,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+RESMA-A4,Ativo,P,RESMA PAPEL A4 80G 500 FOLHAS,4.07,RES,NOR,,,,Sim,M,35.0,2.5,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+CAD-A4,Ativo,P,CADERNO A4 PAUTADO 80 FOLHAS,2.03,UN,NOR,,,,Sim,M,3.0,1.0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+RATO-USB,Ativo,P,RATO ÓTICO USB,8.13,UN,NOR,,,,Sim,M,12.0,4.0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+TONER-01,Ativo,P,TONER COMPATÍVEL MODELO 01,36.85,UN,NOR,,,,Sim,M,2.0,15.0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+CAD-ESC,Ativo,P,CADEIRA ESCRITÓRIO COSTAS ALTAS,189.43,UN,NOR,,,,Sim,M,4.0,90.0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+SEC-160,Ativo,P,SECRETÁRIA 1600X800 CINZENTO,243.09,UN,NOR,,,,Sim,M,1.0,110.0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+COLCHAO-90,Ativo,P,COLCHÃO 190X90,150.94,UN,RED,,,,Sim,M,2.0,80.0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+ENCAD,Ativo,S,ENCADERNAÇÃO,1.24,UN,NOR,,,,Não,,0.0,0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+ALUG-01,Ativo,P,ALUGUER DE EQUIPAMENTO (DIA),25.0,UN,NOR,,,,Não,,0.0,0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+ANTIGO-01,Inativo,P,PASTA DE ARQUIVO DESCONTINUADA,1.5,UN,NOR,,,,Sim,M,0.0,0.5,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
+SEM-PRECO,Ativo,P,AMOSTRA SEM PREÇO,0.0,UN,NOR,,,,Sim,M,0.0,0,,2026-01-01 10:00:00,utilizador@exemplo.pt,2026-01-01 10:00:00,utilizador@exemplo.pt
