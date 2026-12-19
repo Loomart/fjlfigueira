@@ -27,10 +27,11 @@
   /* Gradientes das cores do logótipo */
   --grad-logotipo: linear-gradient(100deg, #f2be2c 0%, #f6d57a 48%, #a9cf9f 78%, #86b97b 100%);
   /* Começa quase branco do lado do logótipo, para o amarelo e o verde do logótipo se lerem bem. */
-  --grad-cabecalho: linear-gradient(100deg, #fffaf0 0%, #fbeec4 16%, #f6d57a 38%, #f2be2c 58%, #a9cf9f 84%, #86b97b 100%);
+  --grad-cabecalho: linear-gradient(100deg, #fffdf8 0%, #fdf7e6 30%, #faefcf 55%, #eef5e8 80%, #e2efdc 100%);
+  --padrao-geometrico: url("/padrao-geometrico.svg");
   --grad-bordeaux: linear-gradient(100deg, #5e1825 0%, #74202f 45%, #8f3042 100%);
   /* Faixas suaves (fundos grandes): amarelo e verde muito claros. */
-  --grad-suave: linear-gradient(100deg, #fdf3d3 0%, #fbf6e8 50%, #e6f1e2 100%);
+  --grad-suave: linear-gradient(100deg, #fef8e6 0%, #fcf8ee 50%, #ecf4e8 100%);
   --grad-antracite: linear-gradient(180deg, #3a3335 0%, #2c2528 100%);
   --grad-amarelo: linear-gradient(180deg, #f7d470 0%, #f2be2c 100%);
   --grad-amarelo-hover: linear-gradient(180deg, #f2c74a 0%, #e3ac18 100%);
@@ -69,7 +70,13 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family: var(--letra, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    var(--letra, system-ui),
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -456,8 +463,9 @@ fieldset.caixa > legend {
   text-align: center;
   font-size: 0.82rem;
   font-weight: 500;
-  background: var(--realce);
-  color: #3b2a00;
+  background: #fbeec4;
+  color: #4a3a0a;
+  border-bottom: 1px solid #f2dc9a;
 }
 
 .caixa-demo {

@@ -7,8 +7,11 @@
 
 /* ---------- Barra lateral ---------- */
 .lateral {
-  background: var(--grad-antracite);
-  color: rgb(255 255 255 / 72%);
+  background:
+    var(--padrao-geometrico) right bottom / auto 140px no-repeat,
+    linear-gradient(180deg, #fffdf8, #f8f2e2 55%, #edf4e9);
+  color: #4a4244;
+  border-right: 1px solid var(--linha);
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -56,7 +59,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 38%);
+  color: #8f8688;
 }
 
 .menu ul {
@@ -73,34 +76,36 @@
   gap: 11px;
   padding: 8px 10px;
   border-radius: var(--raio-pequeno);
-  color: rgb(255 255 255 / 72%);
+  color: #3f3739;
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
 }
 
 .menu a svg {
-  color: rgb(255 255 255 / 45%);
+  color: #8f8688;
   flex: none;
 }
 
 .menu a:hover {
-  background: rgb(255 255 255 / 6%);
-  color: #fff;
+  background: rgb(0 0 0 / 5%);
+  color: var(--escuro);
 }
 
 .menu a[aria-current="page"] {
-  background: rgb(255 255 255 / 10%);
-  color: #fff;
-  box-shadow: inset 3px 0 0 var(--realce);
+  background: #fff;
+  color: var(--escuro);
+  box-shadow:
+    inset 3px 0 0 var(--realce),
+    0 1px 3px rgb(0 0 0 / 8%);
 }
 
 .menu a[aria-current="page"] svg {
-  color: var(--realce);
+  color: var(--realce-escuro);
 }
 
 .fundoLateral {
-  border-top: 1px solid rgb(255 255 255 / 8%);
+  border-top: 1px solid rgb(0 0 0 / 8%);
   padding: 12px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -113,14 +118,14 @@
   gap: 10px;
   padding: 8px 10px;
   border-radius: var(--raio-pequeno);
-  color: rgb(255 255 255 / 72%);
+  color: #3f3739;
   text-decoration: none;
   font-size: 0.88rem;
 }
 
 .verLoja:hover {
-  background: rgb(255 255 255 / 6%);
-  color: #fff;
+  background: rgb(0 0 0 / 5%);
+  color: var(--escuro);
 }
 
 .utilizador {
@@ -147,7 +152,7 @@
   flex: 1;
   min-width: 0;
   font-size: 0.85rem;
-  color: #fff;
+  color: var(--escuro);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -158,12 +163,12 @@
   background: transparent;
   border: 0;
   box-shadow: none;
-  color: rgb(255 255 255 / 55%);
+  color: var(--discreto);
 }
 
 .sair:hover {
-  background: rgb(255 255 255 / 8%);
-  color: #fff;
+  background: rgb(0 0 0 / 6%);
+  color: var(--escuro);
 }
 
 /* ---------- Conteúdo ---------- */

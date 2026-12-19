@@ -1,6 +1,10 @@
 /* ---------- Faixa da página inicial ---------- */
 .faixa {
-  background: linear-gradient(180deg, transparent 55%, var(--fundo-suave) 100%), var(--grad-suave);
+  background:
+    linear-gradient(180deg, transparent 55%, var(--fundo-suave) 100%),
+    linear-gradient(90deg, #fef8e6 30%, rgb(254 248 230 / 0%) 70%),
+    var(--padrao-geometrico) right top / auto 100% no-repeat,
+    var(--grad-suave);
   padding: 36px 20px 120px;
 }
 
@@ -575,6 +579,7 @@
 
   .faixa {
     padding-bottom: 100px;
+    background: linear-gradient(180deg, transparent 55%, var(--fundo-suave) 100%), var(--grad-suave);
   }
 
   .grelha {

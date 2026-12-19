@@ -15,7 +15,10 @@
 }
 
 .barraPrincipal {
-  background: var(--grad-cabecalho);
+  background:
+    linear-gradient(90deg, #fffdf8 18%, rgb(255 253 248 / 0%) 55%),
+    var(--padrao-geometrico) right center / auto 100% no-repeat,
+    var(--grad-cabecalho);
   display: flex;
   align-items: center;
   gap: 6px 10px;
@@ -217,24 +220,27 @@
 /* ---------- Rodapé ---------- */
 .rodape {
   margin-top: 40px;
-  background: var(--grad-antracite);
-  color: rgb(255 255 255 / 82%);
+  background:
+    var(--padrao-geometrico) right bottom / auto 180px no-repeat,
+    linear-gradient(180deg, #fbf6e8, #f1f1e4 60%, #e6f0e1);
+  color: #4a4244;
   font-size: 0.86rem;
+  border-top: 1px solid var(--linha);
 }
 
 .voltarTopo {
   display: block;
   text-align: center;
   padding: 14px;
-  background: #4a4244;
-  color: #fff;
+  background: rgb(255 255 255 / 55%);
+  color: var(--escuro);
   text-decoration: none;
   font-size: 0.82rem;
 }
 
 .voltarTopo:hover {
-  background: #554d4f;
-  color: #fff;
+  background: rgb(255 255 255 / 85%);
+  color: var(--escuro);
 }
 
 .rodapeColunas {
@@ -247,7 +253,7 @@
 }
 
 .rodape h2 {
-  color: #fff;
+  color: var(--escuro);
   font-size: 1rem;
   margin: 0 0 12px;
 }
@@ -261,12 +267,12 @@
 }
 
 .rodape a {
-  color: rgb(255 255 255 / 82%);
+  color: #4a4244;
   text-decoration: none;
 }
 
 .rodape a:hover {
-  color: #fff;
+  color: var(--marca);
   text-decoration: underline;
 }
 
@@ -289,15 +295,19 @@
   padding: 24px 16px 28px;
   border-top: 4px solid transparent;
   border-image: var(--grad-logotipo) 1;
-  background: #231d1f;
+  background: rgb(255 255 255 / 50%);
   font-size: 0.78rem;
-  color: rgb(255 255 255 / 60%);
+  color: var(--discreto);
   text-align: center;
 }
 
 @media (max-width: 900px) {
   .barraPrincipal {
     flex-wrap: wrap;
+    background:
+      linear-gradient(90deg, #fffdf8 35%, rgb(255 253 248 / 0%) 80%),
+      var(--padrao-geometrico) right top / auto 62px no-repeat,
+      var(--grad-cabecalho);
   }
 
   .ligacaoMarca {
