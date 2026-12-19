@@ -14,6 +14,7 @@ export type ArtigoCartao = {
   taxaIva: number;
   stock: string;
   categoria: string | null;
+  categoriaSlug?: string | null;
   foto: string | null;
 };
 
@@ -24,7 +25,7 @@ export function CartaoArtigo({ artigo: a, compacto = false }: { artigo: ArtigoCa
   return (
     <div className={`${styles.cartao} ${compacto ? styles.compacto : ""}`}>
       <Link href={href} className={styles.ligacaoImagem} tabIndex={-1} aria-hidden="true">
-        <ImagemArtigo ficheiro={a.foto} nome={a.nome} className={styles.imagem} />
+        <ImagemArtigo ficheiro={a.foto} nome={a.nome} categoria={a.categoriaSlug} className={styles.imagem} />
       </Link>
       <div className={styles.corpo}>
         <Link href={href} className={styles.nome}>

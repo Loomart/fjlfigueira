@@ -1,15 +1,44 @@
-import { Icone } from "./Icone";
+import { CORES_TOM, tomCategoria } from "@/lib/tons";
+import { Icone, iconeSubcategoria } from "./Icone";
 
-/** Foto do artigo, ou a imagem genérica enquanto não houver foto. */
+/**
+ * Foto do artigo, ou, enquanto não houver foto, uma imagem provisória com o
+ * ícone e a cor da categoria do artigo.
+ */
 export function ImagemArtigo({
   ficheiro,
   nome,
+  categoria,
   className,
 }: {
   ficheiro: string | null;
   nome: string;
+  /** Slug da categoria do artigo, para escolher o ícone e a cor da imagem provisória. */
+  categoria?: string | null;
   className?: string;
 }) {
+  if (!ficheiro && categoria) {
+    const tom = CORES_TOM[tomCategoria(categoria)];
+    return (
+      <div
+        className={className}
+        aria-hidden="true"
+        style={{
+          display: "grid",
+          placeItems: "center",
+          alignContent: "center",
+          gap: 8,
+          background: tom.fundo,
+          color: tom.cor,
+          fontSize: "0.72rem",
+          fontWeight: 500,
+        }}
+      >
+        <Icone nome={iconeSubcategoria(categoria)} tamanho={52} />
+        <span style={{ opacity: 0.75 }}>Imagem em breve</span>
+      </div>
+    );
+  }
   if (!ficheiro) {
     return (
       <div

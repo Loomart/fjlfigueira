@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { obterDb, urlBaseDeDados } from "@/db";
-import { Icone } from "@/components/Icone";
+import { Icone, iconeCategoria } from "@/components/Icone";
+import { CORES_TOM, tomCategoria } from "@/lib/tons";
 import { Marca } from "@/components/Marca";
 import { carrinhoAtual } from "@/lib/carrinho-servidor";
 import { listarCategoriasPrincipais } from "@/lib/catalogo";
@@ -74,7 +75,12 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
             </li>
             {principais.map((c) => (
               <li key={c.slug}>
-                <Link href={`/?categoria=${c.slug}`}>{c.nome}</Link>
+                <Link href={`/?categoria=${c.slug}`}>
+                  <span className={styles.iconeMenu} style={{ color: CORES_TOM[tomCategoria(c.slug)].cor }}>
+                    <Icone nome={iconeCategoria(c.slug)} tamanho={17} />
+                  </span>
+                  {c.nome}
+                </Link>
               </li>
             ))}
           </ul>

@@ -29,10 +29,31 @@
   color: var(--escuro);
 }
 
-.faixa p:last-child {
-  margin: 0;
-  max-width: 640px;
-  color: #4a4244;
+.vantagens {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.vantagens li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  background: rgb(255 255 255 / 75%);
+  border: 1px solid rgb(0 0 0 / 6%);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--escuro);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.vantagens svg {
+  color: var(--verde-escuro);
 }
 
 /* ---------- Blocos de categorias ---------- */

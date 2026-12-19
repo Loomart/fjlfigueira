@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { obterDb, urlBaseDeDados } from "@/db";
 import { Icone, iconeCategoria, iconeSubcategoria } from "@/components/Icone";
+import { tomCategoria, type Tom } from "@/lib/tons";
 import {
   ARTIGOS_POR_PAGINA,
   FAIXAS_PRECO,
@@ -17,7 +18,13 @@ import { CartaoArtigo } from "./CartaoArtigo";
 import styles from "./page.module.css";
 
 /** Cores dos blocos de categoria na página inicial, tiradas do logótipo. */
-const TONS = [styles.tomVerde, styles.tomAmarelo, styles.tomBordeaux, styles.tomFolha, styles.tomMel];
+const TONS: Record<Tom, string> = {
+  verde: styles.tomVerde,
+  amarelo: styles.tomAmarelo,
+  bordeaux: styles.tomBordeaux,
+  folha: styles.tomFolha,
+  mel: styles.tomMel,
+};
 
 /** Artigos por montra na página inicial. */
 const POR_MONTRA = 12;
@@ -323,15 +330,28 @@ function PaginaInicial({ montras }: { montras: Montra[] }) {
           <div>
             <p className={styles.faixaSobretitulo}>Informática · Escritório · Escola · Mobiliário</p>
             <h1>Tudo para o escritório e a escola, com os preços da loja</h1>
-            <p>Envio para todo o país ou levantamento grátis na loja. Pague com MB WAY, cartão ou Multibanco.</p>
+            <ul className={styles.vantagens}>
+              <li>
+                <Icone nome="camiao" tamanho={20} /> Envio para todo o país
+              </li>
+              <li>
+                <Icone nome="loja" tamanho={20} /> Levantamento grátis na loja
+              </li>
+              <li>
+                <Icone nome="telemovel" tamanho={20} /> MB WAY, cartão ou Multibanco
+              </li>
+              <li>
+                <Icone nome="recibo" tamanho={20} /> Fatura com NIF
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       <div className={styles.paginaInicio}>
         <ul className={styles.blocos} data-memoria-scroll>
-          {montras.map((c, i) => (
-            <li key={c.slug} className={`${styles.bloco} ${TONS[i % TONS.length]}`}>
+          {montras.map((c) => (
+            <li key={c.slug} className={`${styles.bloco} ${TONS[tomCategoria(c.slug)]}`}>
               <Link href={`/?categoria=${c.slug}`} className={styles.blocoTopo}>
                 <span className={styles.blocoSelo}>
                   <Icone nome={iconeCategoria(c.slug)} tamanho={22} />

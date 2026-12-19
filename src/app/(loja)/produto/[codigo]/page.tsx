@@ -93,7 +93,12 @@ export default async function Produto({ params }: Props) {
       </nav>
       <div className={styles.produto}>
         <div className={styles.galeria}>
-          <ImagemArtigo ficheiro={artigo.fotos[0]?.ficheiro ?? null} nome={artigo.nome} className={styles.principal} />
+          <ImagemArtigo
+            ficheiro={artigo.fotos[0]?.ficheiro ?? null}
+            nome={artigo.nome}
+            categoria={artigo.categoriaSlug ?? artigo.categoriaPaiSlug}
+            className={styles.principal}
+          />
           {artigo.fotos.length > 1 ? (
             <ul className={styles.miniaturas}>
               {artigo.fotos.slice(1).map((f) => (

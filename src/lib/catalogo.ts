@@ -183,6 +183,7 @@ export async function listarArtigos(db: Db, opcoes: OpcoesCatalogo) {
         taxaIva: artigos.taxaIva,
         stock: artigos.stock,
         categoria: categorias.nome,
+        categoriaSlug: categorias.slug,
         foto: fotoPrincipal,
       })
       .from(artigos)

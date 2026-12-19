@@ -202,6 +202,11 @@
   font-weight: 700;
 }
 
+.iconeMenu {
+  display: inline-grid;
+  place-items: center;
+}
+
 .avisoBarra {
   flex: none;
   font-weight: 600;
