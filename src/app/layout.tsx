@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { modoDemo } from "@/lib/demo";
 import { EMPRESA } from "@/lib/empresa";
+import { MemoriaScroll } from "@/components/MemoriaScroll";
 import "./globals.css";
 
 const letra = Inter({ subsets: ["latin"], display: "swap", variable: "--letra" });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </p>
         )}
         {children}
+        <MemoriaScroll />
       </body>
     </html>
   );

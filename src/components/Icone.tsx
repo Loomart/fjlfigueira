@@ -173,6 +173,108 @@ const CAMINHOS = {
       <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
     </>
   ),
+  // Subcategorias
+  rato: (
+    <>
+      <rect x="6" y="3" width="12" height="18" rx="6" />
+      <path d="M12 3v6M6 9h12" />
+    </>
+  ),
+  disco: (
+    <>
+      <rect x="3" y="7" width="18" height="10" rx="2" />
+      <path d="M7 12h4M16.5 12h.01" />
+    </>
+  ),
+  cabo: (
+    <>
+      <path d="M9 3v4M15 3v4M7 7h10v4a5 5 0 0 1-10 0Z" />
+      <path d="M12 16v5" />
+    </>
+  ),
+  portatil: (
+    <>
+      <rect x="4.5" y="4.5" width="15" height="10.5" rx="1.5" />
+      <path d="M2 19h20l-1.5-4h-17Z" />
+    </>
+  ),
+  tinteiro: <path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" />,
+  impressora: (
+    <>
+      <path d="M7 9V3h10v6" />
+      <rect x="3" y="9" width="18" height="8" rx="2" />
+      <path d="M7 14h10v7H7zM17.5 12h.01" />
+    </>
+  ),
+  teclado: (
+    <>
+      <rect x="2" y="6" width="20" height="12" rx="2" />
+      <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
+    </>
+  ),
+  wifi: (
+    <>
+      <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0" />
+      <path d="M12 19.5h.01" />
+    </>
+  ),
+  pasta: <path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />,
+  papel: (
+    <>
+      <path d="M6 2.5h8.5L19 7v14.5H6Z" />
+      <path d="M14 2.5V7h5M9 12h7M9 16h7" />
+    </>
+  ),
+  clipe: <path d="M16 7.5 9 14.5a2 2 0 0 0 3 3l7.5-7.5a4 4 0 0 0-6-6L6 11.5a6 6 0 0 0 8.5 8.5L20 14.5" />,
+  lapis: (
+    <>
+      <path d="m15 4 5 5L9 20H4v-5Z" />
+      <path d="m12.5 6.5 5 5" />
+    </>
+  ),
+  regua: (
+    <>
+      <path d="M3 21V3l18 18Z" />
+      <path d="M7 17v-4l4 4ZM3 8h2M3 12h2M3 16h2" />
+    </>
+  ),
+  mochila: (
+    <>
+      <path d="M5 10a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z" />
+      <path d="M9 5V3.5h6V5M8 14h8v4H8z" />
+    </>
+  ),
+  tesoura: (
+    <>
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="6" cy="18" r="3" />
+      <path d="M8.5 7.5 20 18M8.5 16.5 20 6" />
+    </>
+  ),
+  estante: (
+    <>
+      <rect x="4" y="3" width="16" height="18" rx="1" />
+      <path d="M4 9h16M4 15h16M8 6v0M7 12h3M13 18h3" />
+    </>
+  ),
+  mesa: (
+    <>
+      <path d="M2.5 8h19" />
+      <path d="M5 8v12M19 8v12M5 13h14" />
+    </>
+  ),
+  sofa: (
+    <>
+      <path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" />
+      <path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3ZM5 18v2M19 18v2" />
+    </>
+  ),
+  quadro: (
+    <>
+      <rect x="3" y="3.5" width="18" height="12.5" rx="1" />
+      <path d="M8 16l-2 5M16 16l2 5M7 8h6M7 11h9" />
+    </>
+  ),
 } as const;
 
 export type NomeIcone = keyof typeof CAMINHOS;
@@ -195,6 +297,41 @@ export function Icone({ nome, tamanho = 18, className }: { nome: NomeIcone; tama
       {CAMINHOS[nome]}
     </svg>
   );
+}
+
+/** Ícone próprio de cada subcategoria; cai no da categoria principal se não houver. */
+const ICONES_SUBCATEGORIA: [string, NomeIcone][] = [
+  ["acessorios", "rato"],
+  ["armazenamento", "disco"],
+  ["cabos", "cabo"],
+  ["computadores", "portatil"],
+  ["consumiveis", "tinteiro"],
+  ["impressoras", "impressora"],
+  ["monitores", "monitor"],
+  ["perifericos", "teclado"],
+  ["redes", "wifi"],
+  ["arquivo", "pasta"],
+  ["escrita-e-correcao", "caneta"],
+  ["papel", "papel"],
+  ["material-de-escritorio-secretaria", "clipe"],
+  ["cadernos", "livro"],
+  ["escrita-e-desenho", "lapis"],
+  ["geometria", "regua"],
+  ["mochilas", "mochila"],
+  ["trabalhos-manuais", "tesoura"],
+  ["armarios", "estante"],
+  ["cadeiras-e-cadeiroes", "cadeira"],
+  ["secretarias-e-mesas", "mesa"],
+  ["descanso", "sofa"],
+  ["arrumacao", "estante"],
+  ["mesas-e-cadeiras", "mesa"],
+  ["quadros", "quadro"],
+];
+
+export function iconeSubcategoria(slug: string): NomeIcone {
+  const t = slug.toLowerCase();
+  const encontrado = ICONES_SUBCATEGORIA.find(([parte]) => t.includes(parte));
+  return encontrado ? encontrado[1] : iconeCategoria(t);
 }
 
 /** Ícone para uma categoria principal, escolhido pelo nome. */

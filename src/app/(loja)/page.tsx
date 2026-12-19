@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { obterDb, urlBaseDeDados } from "@/db";
-import { Icone, iconeCategoria } from "@/components/Icone";
+import { Icone, iconeCategoria, iconeSubcategoria } from "@/components/Icone";
 import {
   ARTIGOS_POR_PAGINA,
   FAIXAS_PRECO,
@@ -15,6 +15,9 @@ import {
 import { primeiro, type Parametros } from "@/lib/formularios";
 import { CartaoArtigo } from "./CartaoArtigo";
 import styles from "./page.module.css";
+
+/** Cores dos blocos de categoria na página inicial, tiradas do logótipo. */
+const TONS = [styles.tomVerde, styles.tomAmarelo, styles.tomBordeaux, styles.tomFolha, styles.tomMel];
 
 /** Artigos por montra na página inicial. */
 const POR_MONTRA = 12;
@@ -326,24 +329,29 @@ function PaginaInicial({ montras }: { montras: Montra[] }) {
       </section>
 
       <div className={styles.paginaInicio}>
-        <ul className={styles.blocos}>
-          {montras.map((c) => (
-            <li key={c.slug} className={styles.bloco}>
-              <h2>{c.nome}</h2>
+        <ul className={styles.blocos} data-memoria-scroll>
+          {montras.map((c, i) => (
+            <li key={c.slug} className={`${styles.bloco} ${TONS[i % TONS.length]}`}>
+              <Link href={`/?categoria=${c.slug}`} className={styles.blocoTopo}>
+                <span className={styles.blocoSelo}>
+                  <Icone nome={iconeCategoria(c.slug)} tamanho={22} />
+                </span>
+                <h2>{c.nome}</h2>
+              </Link>
               <ul className={styles.blocoGrelha}>
                 {c.filhas.slice(0, 4).map((f) => (
                   <li key={f.slug}>
                     <Link href={`/?categoria=${f.slug}`}>
                       <span className={styles.blocoIcone}>
-                        <Icone nome={iconeCategoria(c.slug)} tamanho={30} />
+                        <Icone nome={iconeSubcategoria(f.slug)} tamanho={34} />
                       </span>
-                      <span>{f.nome}</span>
+                      <span className={styles.blocoNome}>{f.nome}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
               <Link href={`/?categoria=${c.slug}`} className={styles.verMais}>
-                Ver tudo em {c.nome}
+                Ver tudo em {c.nome} <Icone nome="seta" tamanho={14} />
               </Link>
             </li>
           ))}
@@ -357,7 +365,7 @@ function PaginaInicial({ montras }: { montras: Montra[] }) {
                 <h2 id={`montra-${c.slug}`}>Em destaque em {c.nome}</h2>
                 <Link href={`/?categoria=${c.slug}`}>Ver mais</Link>
               </div>
-              <ul className={styles.montraFila}>
+              <ul className={styles.montraFila} data-memoria-scroll>
                 {c.artigos.map((a) => (
                   <li key={a.codigo}>
                     <CartaoArtigo artigo={a} compacto />

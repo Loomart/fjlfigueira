@@ -189,7 +189,7 @@ export default async function Produto({ params }: Props) {
       {relacionados.length > 0 ? (
         <section className={styles.relacionados} aria-labelledby="titulo-relacionados">
           <h2 id="titulo-relacionados">Artigos relacionados</h2>
-          <ul>
+          <ul data-memoria-scroll>
             {relacionados.map((a) => (
               <li key={a.codigo}>
                 <CartaoArtigo artigo={a} compacto />
