@@ -32,7 +32,7 @@ export default async function Entrar({ searchParams }: { searchParams: Parametro
     <main className={styles.fundo}>
       <div className={styles.cartao}>
         <div className={styles.topo}>
-          <Marca compacta />
+          <Marca />
         </div>
         <h1>Entrar na gestão</h1>
         <p className="discreto">

@@ -10,7 +10,7 @@ import { codigoPostalValido } from "@/lib/portes";
 import { formatarEuros } from "@/lib/precos";
 import { finalizarCompra } from "./acoes";
 
-export const metadata: Metadata = { title: "Finalizar compra · Loja online" };
+export const metadata: Metadata = { title: "Finalizar compra" };
 
 export default async function Checkout({ searchParams }: { searchParams: Parametros }) {
   const parametros = await searchParams;

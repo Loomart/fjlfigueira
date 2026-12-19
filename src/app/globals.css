@@ -1,24 +1,33 @@
 /*
  * Sistema visual da loja e do painel.
- * Cores inspiradas no logótipo: bordeaux (marca), âmbar (realce) e neutros.
+ * Cores do logótipo (amarelo e verde) e da fachada da loja (antracite).
  * Tema claro único: mais previsível para fotos de produtos e para impressão.
  */
 :root {
   --fundo: #ffffff;
-  --fundo-suave: #f6f5f3;
+  --fundo-suave: #f1efed;
   --superficie: #ffffff;
   --texto: #1c1a1b;
-  --discreto: #6b6567;
-  --linha: #e7e3e0;
-  --linha-forte: #d5cfcb;
+  --discreto: #615a5c;
+  --linha: #e3dfdc;
+  --linha-forte: #cfc8c4;
 
-  --marca: #6b1f2f;
-  --marca-escura: #4e1521;
-  --marca-suave: #f6ecee;
-  --realce: #f0b429;
+  /* Cores do logótipo e da fachada */
+  --escuro: #2c2528;
+  --escuro-2: #423b3c;
+  --realce: #f2be2c;
+  --realce-escuro: #dca61a;
   --realce-suave: #fdf4dc;
+  --verde: #86b97b;
+  --verde-escuro: #2f6b3a;
+  --verde-suave: #edf5ea;
+  --bordeaux: #74202f;
 
-  --destaque: var(--marca);
+  /* Papéis */
+  --marca: var(--verde-escuro);
+  --marca-escura: #224f2a;
+  --marca-suave: var(--verde-suave);
+  --destaque: var(--verde-escuro);
   --sucesso: #2f6b3a;
   --sucesso-suave: #eaf3ec;
   --aviso: #9a5b00;
@@ -26,7 +35,7 @@
   --perigo: #b42318;
   --perigo-suave: #fdecea;
 
-  --raio: 10px;
+  --raio: 8px;
   --raio-pequeno: 6px;
   --sombra: 0 1px 2px rgb(28 26 27 / 6%), 0 1px 3px rgb(28 26 27 / 8%);
   --sombra-elevada: 0 4px 12px rgb(28 26 27 / 8%), 0 12px 32px rgb(28 26 27 / 8%);
@@ -93,7 +102,7 @@ code {
 }
 
 :focus-visible {
-  outline: 2px solid var(--realce);
+  outline: 2px solid var(--verde-escuro);
   outline-offset: 2px;
 }
 
@@ -164,16 +173,16 @@ button:hover {
 
 .botao.principal,
 button.principal {
-  background: var(--marca);
-  border-color: var(--marca);
-  color: #fff;
+  background: var(--realce);
+  border-color: var(--realce-escuro);
+  color: var(--texto);
 }
 
 .botao.principal:hover,
 button.principal:hover {
-  background: var(--marca-escura);
-  border-color: var(--marca-escura);
-  color: #fff;
+  background: var(--realce-escuro);
+  border-color: #c99512;
+  color: var(--texto);
 }
 
 button.perigo {
@@ -213,7 +222,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--marca);
-  box-shadow: 0 0 0 3px rgb(107 31 47 / 14%);
+  box-shadow: 0 0 0 3px rgb(47 107 58 / 16%);
 }
 
 input[type="checkbox"],
@@ -292,9 +301,9 @@ label:has(> input[type="radio"]):hover {
 }
 
 label:has(> input[type="radio"]:checked) {
-  border-color: var(--marca);
-  background: var(--marca-suave);
-  box-shadow: 0 0 0 1px var(--marca);
+  border-color: var(--realce-escuro);
+  background: var(--realce-suave);
+  box-shadow: 0 0 0 1px var(--realce-escuro);
 }
 
 fieldset {
@@ -418,7 +427,7 @@ fieldset.caixa > legend {
 
 .etiqueta.destaque {
   background: var(--marca-suave);
-  border-color: #e7cdd2;
+  border-color: #cfe3c9;
   color: var(--marca);
 }
 

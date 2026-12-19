@@ -8,7 +8,7 @@ import { formatarEuros } from "@/lib/precos";
 import { resolverCarrinho } from "@/lib/vendas";
 import { mudarQuantidade, remover } from "./acoes";
 
-export const metadata: Metadata = { title: "Carrinho · Loja online" };
+export const metadata: Metadata = { title: "Carrinho" };
 
 export default async function Carrinho({ searchParams }: { searchParams: Parametros }) {
   const parametros = await searchParams;

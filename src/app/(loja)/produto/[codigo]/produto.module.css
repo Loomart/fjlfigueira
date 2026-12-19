@@ -1,10 +1,17 @@
+.pagina {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  background: var(--superficie);
+}
+
 .migalhas {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  font-size: 0.85rem;
+  gap: 6px;
+  font-size: 0.82rem;
   color: var(--discreto);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .migalhas a {
@@ -13,202 +20,188 @@
 }
 
 .migalhas a:hover {
-  color: var(--marca);
+  color: #a0520a;
   text-decoration: underline;
 }
 
 .produto {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 270px;
+  gap: 32px;
   align-items: start;
 }
 
 .galeria {
   position: sticky;
-  top: 150px;
+  top: 16px;
 }
 
 .principal {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   width: 100%;
-  border-radius: var(--raio);
-  border: 1px solid var(--linha);
-  overflow: hidden;
 }
 
 .miniaturas {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, 84px);
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, 64px);
+  gap: 8px;
 }
 
 .miniaturas img {
   aspect-ratio: 1;
-  border-radius: var(--raio-pequeno);
-  border: 1px solid var(--linha);
-}
-
-.sobretitulo {
-  margin: 0 0 6px;
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--marca);
+  border-radius: 4px;
+  border: 1px solid var(--linha-forte);
 }
 
 .info h1 {
   margin: 0 0 6px;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.info > .discreto {
-  margin: 0 0 20px;
-  font-size: 0.88rem;
-}
-
-.compra {
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  padding: 22px;
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-}
-
-.preco {
-  font-size: 2rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+.referencia {
   margin: 0;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  color: var(--discreto);
+}
+
+.info hr {
+  border: 0;
+  border-top: 1px solid var(--linha);
+  margin: 12px 0;
 }
 
 .iva {
-  margin: 0 0 14px;
-  font-size: 0.82rem;
+  margin: 4px 0 0;
+  font-size: 0.8rem;
   color: var(--discreto);
-}
-
-.stock {
-  display: grid;
-  gap: 2px;
-  margin: 0 0 18px;
-  padding: 10px 14px;
-  border-radius: var(--raio-pequeno);
-  font-size: 0.88rem;
-}
-
-.stock span {
-  color: var(--discreto);
-}
-
-.stock_disponivel {
-  background: var(--sucesso-suave);
-  color: var(--sucesso);
-}
-
-.stock_poucas_unidades {
-  background: var(--aviso-suave);
-  color: var(--aviso);
-}
-
-.stock_sob_encomenda {
-  background: var(--fundo-suave);
-  color: var(--texto);
-}
-
-.adicionar {
-  display: flex;
-  gap: 10px;
-}
-
-.adicionar input {
-  width: 76px;
-  text-align: center;
-}
-
-.adicionar button {
-  flex: 1;
-  padding: 12px 18px;
-  font-size: 0.95rem;
-}
-
-.escondido {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.garantias {
-  list-style: none;
-  margin: 20px 0 0;
-  padding: 18px 0 0;
-  border-top: 1px solid var(--linha);
-  display: grid;
-  gap: 10px;
-  font-size: 0.88rem;
-  color: var(--discreto);
-}
-
-.garantias li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.garantias svg {
-  color: var(--marca);
-  flex: none;
-}
-
-.nota {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  margin: 16px 0 0;
-  padding: 10px 12px;
-  border-radius: var(--raio-pequeno);
-  background: var(--realce-suave);
-  font-size: 0.85rem;
-}
-
-.nota svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--aviso);
-}
-
-.aviso {
-  color: var(--aviso);
-}
-
-.descricao {
-  margin-top: 28px;
 }
 
 .descricao h2 {
   font-size: 1rem;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .descricao div {
   white-space: pre-line;
-  color: #3d383a;
+  font-size: 0.92rem;
 }
 
-@media (max-width: 760px) {
+.vantagens {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--marca);
+}
+
+.vantagens li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.vantagens svg {
+  color: var(--escuro-2);
+}
+
+/* Caixa de compra */
+.compra {
+  border: 1px solid var(--linha-forte);
+  border-radius: 8px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.stock {
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.stock_disponivel {
+  color: var(--sucesso);
+}
+
+.stock_poucas_unidades {
+  color: #b45309;
+}
+
+.stock_sob_encomenda {
+  color: var(--discreto);
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--discreto);
+}
+
+.adicionar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.adicionar input {
+  width: 72px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--fundo-suave);
+}
+
+.botaoComprar {
+  grid-column: 1 / -1;
+  border-radius: 999px;
+  padding: 10px 16px;
+  margin-top: 4px;
+}
+
+.detalhes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+}
+
+.detalhes dt {
+  color: var(--discreto);
+}
+
+.detalhes dd {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
   .produto {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) 260px;
   }
 
   .galeria {
+    grid-column: 1 / -1;
     position: static;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .produto {
+    grid-template-columns: 1fr;
+  }
+
+  .vantagens {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

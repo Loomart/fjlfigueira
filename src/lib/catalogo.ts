@@ -39,6 +39,21 @@ export async function listarCategoriasPrincipais(db: Db) {
     .orderBy(asc(categorias.ordem), asc(categorias.nome));
 }
 
+/** Categorias principais com as respetivas subcategorias (para a página inicial). */
+export async function listarArvoreCategorias(db: Db) {
+  const todas = await db
+    .select({ id: categorias.id, nome: categorias.nome, slug: categorias.slug, paiId: categorias.paiId })
+    .from(categorias)
+    .orderBy(asc(categorias.ordem), asc(categorias.nome));
+  return todas
+    .filter((c) => c.paiId === null)
+    .map((p) => ({
+      nome: p.nome,
+      slug: p.slug,
+      filhas: todas.filter((f) => f.paiId === p.id).map((f) => ({ nome: f.nome, slug: f.slug })),
+    }));
+}
+
 /** Categoria escolhida no catálogo, com a categoria-mãe e as subcategorias (para navegar). */
 export async function obterCategoria(db: Db, slug: string) {
   const [categoria] = await db

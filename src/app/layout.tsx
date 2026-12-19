@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { modoDemo } from "@/lib/demo";
+import { EMPRESA } from "@/lib/empresa";
 import "./globals.css";
 
 const letra = Inter({ subsets: ["latin"], display: "swap", variable: "--letra" });
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Loja online",
+    title: { default: `${EMPRESA.marca} · Informática, escritório e mobiliário`, template: `%s · ${EMPRESA.marca}` },
     description: "Informática, material escolar e de escritório, e mobiliário.",
     // A demonstração não deve aparecer nos motores de pesquisa.
     ...(modoDemo() ? { robots: { index: false, follow: false } } : {}),
