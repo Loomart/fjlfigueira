@@ -4,6 +4,7 @@ import { asc, inArray } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { fotos } from "@/db/schema";
 import { ImagemArtigo } from "@/components/ImagemArtigo";
+import { PassosCompra } from "@/components/PassosCompra";
 import { Preco } from "@/components/Preco";
 import { carrinhoAtual } from "@/lib/carrinho-servidor";
 import { primeiro, type Parametros } from "@/lib/formularios";
@@ -39,6 +40,7 @@ export default async function Carrinho({ searchParams }: { searchParams: Paramet
 
   return (
     <main className={styles.pagina}>
+      {itens.length > 0 ? <PassosCompra atual={1} /> : null}
       {ok ? (
         <div className={styles.confirmacao} role="status">
           <span className={styles.vistoGrande} aria-hidden="true">

@@ -214,27 +214,50 @@
   background: var(--superficie);
   padding: 16px 20px 18px;
   margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
 
 .montraCabecalho {
   display: flex;
-  align-items: baseline;
-  gap: 16px;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 12px;
 }
 
 .montraCabecalho h2 {
   margin: 0;
   font-size: 1.2rem;
+  flex: 1;
+}
+
+.montraSelo {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tom-selo);
+  color: #fff;
 }
 
 .montraCabecalho a {
-  font-size: 0.85rem;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  color: var(--tom);
+  font-size: 0.82rem;
+  font-weight: 600;
   text-decoration: none;
 }
 
 .montraCabecalho a:hover {
-  text-decoration: underline;
+  background: var(--tom-fundo);
 }
 
 .montraFila {

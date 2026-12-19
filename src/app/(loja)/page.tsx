@@ -380,10 +380,19 @@ function PaginaInicial({ montras }: { montras: Montra[] }) {
         {montras
           .filter((c) => c.artigos.length > 0)
           .map((c) => (
-            <section key={c.slug} className={styles.montra} aria-labelledby={`montra-${c.slug}`}>
+            <section
+              key={c.slug}
+              className={`${styles.montra} ${TONS[tomCategoria(c.slug)]}`}
+              aria-labelledby={`montra-${c.slug}`}
+            >
               <div className={styles.montraCabecalho}>
+                <span className={styles.montraSelo}>
+                  <Icone nome={iconeCategoria(c.slug)} tamanho={18} />
+                </span>
                 <h2 id={`montra-${c.slug}`}>Em destaque em {c.nome}</h2>
-                <Link href={`/?categoria=${c.slug}`}>Ver mais</Link>
+                <Link href={`/?categoria=${c.slug}`}>
+                  Ver mais <Icone nome="seta" tamanho={14} />
+                </Link>
               </div>
               <ul className={styles.montraFila} data-memoria-scroll>
                 {c.artigos.map((a) => (

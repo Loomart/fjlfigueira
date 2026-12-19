@@ -20,7 +20,7 @@
 }
 
 .migalhas a:hover {
-  color: #a0520a;
+  color: var(--marca);
   text-decoration: underline;
 }
 
@@ -39,6 +39,24 @@
 .principal {
   aspect-ratio: 1 / 1;
   width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chipCategoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 9px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chipCategoria:hover {
+  text-decoration: underline;
 }
 
 .miniaturas {
@@ -108,23 +126,60 @@
   gap: 6px;
 }
 
-.vantagens svg {
-  color: var(--escuro-2);
+.vantagemIcone {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #f2f8f0, #dcedd6);
+  color: var(--verde-escuro);
 }
 
 /* Caixa de compra */
 .compra {
   border: 1px solid var(--linha-forte);
-  border-radius: 8px;
+  border-top: 4px solid var(--realce);
+  border-radius: 10px;
   padding: 18px;
   display: grid;
   gap: 6px;
+  position: sticky;
+  top: 16px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 6%);
+}
+
+.seguro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--linha);
+  font-size: 0.75rem;
+  color: var(--discreto);
 }
 
 .stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin: 8px 0 0;
   font-size: 1.05rem;
   font-weight: 600;
+}
+
+.ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* Barra de compra fixa, só no telemóvel */
+.barraCompra {
+  display: none;
 }
 
 .stock_disponivel {
@@ -240,5 +295,41 @@
 
   .vantagens {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .compra {
+    position: static;
+  }
+
+  .principal {
+    aspect-ratio: 4 / 3;
+  }
+
+  .pagina {
+    padding-bottom: 88px;
+  }
+
+  .barraCompra {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / 96%);
+    border-top: 1px solid var(--linha-forte);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 8%);
+    backdrop-filter: blur(6px);
+  }
+
+  .barraCompra button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 600;
   }
 }

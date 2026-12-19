@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icone } from "@/components/Icone";
+import { Icone, iconeSubcategoria } from "@/components/Icone";
+import { CORES_TOM, tomCategoria } from "@/lib/tons";
 import { notFound } from "next/navigation";
 import { and, asc, eq } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
@@ -63,6 +64,7 @@ export default async function Produto({ params }: Props) {
   const estado = estadoStock(Number(artigo.stock));
   const preco = precoComIvaCentimos(artigo.precoSemIvaCentimos, artigo.taxaIva);
   const slugRelacionados = artigo.categoriaSlug ?? artigo.categoriaPaiSlug;
+  const tom = CORES_TOM[tomCategoria(slugRelacionados)];
   const relacionados = slugRelacionados
     ? (
         await listarArtigos(obterDb(), {
@@ -113,6 +115,16 @@ export default async function Produto({ params }: Props) {
         </div>
 
         <div className={styles.info}>
+          {artigo.categoria && slugRelacionados ? (
+            <Link
+              href={`/?categoria=${slugRelacionados}`}
+              className={styles.chipCategoria}
+              style={{ color: tom.cor, background: tom.fundo }}
+            >
+              <Icone nome={iconeSubcategoria(slugRelacionados)} tamanho={15} />
+              {artigo.categoria}
+            </Link>
+          ) : null}
           <h1>{artigo.nome}</h1>
           <p className={styles.referencia}>
             {artigo.marca ? (
@@ -134,19 +146,27 @@ export default async function Produto({ params }: Props) {
           ) : null}
           <ul className={styles.vantagens}>
             <li>
-              <Icone nome="camiao" tamanho={22} />
+              <span className={styles.vantagemIcone}>
+                <Icone nome="camiao" tamanho={20} />
+              </span>
               <span>Envio para todo o país</span>
             </li>
             <li>
-              <Icone nome="loja" tamanho={22} />
+              <span className={styles.vantagemIcone}>
+                <Icone nome="loja" tamanho={20} />
+              </span>
               <span>Levantamento grátis na loja</span>
             </li>
             <li>
-              <Icone nome="telemovel" tamanho={22} />
+              <span className={styles.vantagemIcone}>
+                <Icone nome="telemovel" tamanho={20} />
+              </span>
               <span>MB WAY, cartão ou Multibanco</span>
             </li>
             <li>
-              <Icone nome="recibo" tamanho={22} />
+              <span className={styles.vantagemIcone}>
+                <Icone nome="recibo" tamanho={20} />
+              </span>
               <span>Fatura com NIF</span>
             </li>
           </ul>
@@ -155,7 +175,10 @@ export default async function Produto({ params }: Props) {
         <aside className={styles.compra} aria-label="Comprar">
           <Preco centimos={preco} />
           <p className={styles.iva}>IVA incluído</p>
-          <p className={`${styles.stock} ${styles[`stock_${estado}`]}`}>{textoEstadoStock[estado]}</p>
+          <p className={`${styles.stock} ${styles[`stock_${estado}`]}`}>
+            <span className={styles.ponto} aria-hidden="true" />
+            {textoEstadoStock[estado]}
+          </p>
           {estado === "sob_encomenda" ? (
             <p className={styles.nota}>Encomendamos ao fornecedor e avisamos quando chegar.</p>
           ) : null}
@@ -188,6 +211,9 @@ export default async function Produto({ params }: Props) {
             <dt>Pagamento</dt>
             <dd>Seguro</dd>
           </dl>
+          <p className={styles.seguro}>
+            <Icone nome="cadeado" tamanho={14} /> Pagamento seguro com MB WAY, cartão ou Multibanco
+          </p>
         </aside>
       </div>
 
@@ -203,6 +229,12 @@ export default async function Produto({ params }: Props) {
           </ul>
         </section>
       ) : null}
+      <form action={adicionarAoCarrinho.bind(null, artigo.codigo)} className={styles.barraCompra}>
+        <Preco centimos={preco} />
+        <button type="submit" className="principal">
+          <Icone nome="carrinho" tamanho={18} /> Adicionar
+        </button>
+      </form>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { obterDb } from "@/db";
+import { PassosCompra } from "@/components/PassosCompra";
 import { encomendas, pagamentos } from "@/db/schema";
 import { pagamentosSimulados } from "@/lib/pagamentos";
 import { formatarEuros } from "@/lib/precos";
@@ -22,6 +23,7 @@ export default async function PagamentoSimulado({ params }: { params: Promise<{ 
   if (!p) notFound();
   return (
     <main className="contentor" style={{ maxWidth: 520 }}>
+      <PassosCompra atual={3} />
       <p className="mensagem">Modo de testes: nenhum dinheiro é cobrado.</p>
       <h1>Pagamento simulado</h1>
       <p>
