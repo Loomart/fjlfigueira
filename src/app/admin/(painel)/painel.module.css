@@ -338,3 +338,15 @@
     padding: 24px 16px 48px;
   }
 }
+
+/* O botão "Ver o guia" usa o estilo de .verLoja, que foi pensado para ligações. */
+button.verLoja {
+  width: 100%;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  justify-content: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  font-size: 0.88rem;
+}

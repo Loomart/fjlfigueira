@@ -217,6 +217,34 @@
   white-space: nowrap;
 }
 
+/* Com o botão "Como comprar", o aviso só cabe em ecrãs largos (a mesma informação está na página inicial). */
+@media (max-width: 1400px) {
+  .avisoBarra {
+    display: none;
+  }
+}
+
+/* Botão "Como comprar" (guia passo a passo) na barra das categorias. */
+.botaoGuia {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  background: var(--realce-suave);
+  color: var(--texto);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.botaoGuia:hover {
+  background: #fbe9b8;
+}
+
 /* ---------- Rodapé ---------- */
 .rodape {
   margin-top: 40px;
@@ -264,6 +292,22 @@
   padding: 0;
   display: grid;
   gap: 8px;
+}
+
+.ligacaoRodape {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: #4a4244;
+  text-align: left;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.ligacaoRodape:hover {
+  background: none;
+  text-decoration: underline;
 }
 
 .rodape a {

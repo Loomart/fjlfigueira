@@ -1,0 +1,138 @@
+/* Guia passo a passo: véu escuro, realce do elemento e cartão com a explicação. */
+.guia {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+/* Apanha os cliques para a página não mudar a meio do guia. */
+.veu {
+  position: absolute;
+  inset: 0;
+}
+
+.veuEscuro {
+  background: rgb(28 26 27 / 55%);
+}
+
+/* A sombra enorme escurece tudo à volta do elemento realçado. */
+.realce {
+  position: fixed;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 3px var(--realce),
+    0 0 0 9999px rgb(28 26 27 / 55%);
+  pointer-events: none;
+  transition:
+    top 0.25s ease,
+    left 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease;
+}
+
+.cartao {
+  position: fixed;
+  width: min(360px, calc(100vw - 24px));
+  background: var(--superficie);
+  color: var(--texto);
+  border-radius: 12px;
+  border-top: 4px solid var(--realce);
+  box-shadow: var(--sombra-elevada);
+  padding: 16px 18px 12px;
+  outline: none;
+  transition:
+    top 0.25s ease,
+    left 0.25s ease;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contagem {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--discreto);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fechar {
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0 4px;
+  color: var(--discreto);
+  box-shadow: none;
+}
+
+.fechar:hover {
+  color: var(--texto);
+  background: none;
+}
+
+.titulo {
+  margin: 6px 0 6px;
+  font-size: 1.15rem;
+}
+
+.texto {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.pontos {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.pontos span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--linha-forte);
+}
+
+.pontos .pontoAtual {
+  background: var(--realce-escuro);
+  width: 18px;
+  border-radius: 4px;
+}
+
+.navegacao {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.navegacao button {
+  padding: 8px 16px;
+}
+
+.nunca {
+  display: block;
+  margin: 10px auto 0;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  color: var(--discreto);
+  text-decoration: underline;
+  box-shadow: none;
+}
+
+.nunca:hover {
+  background: none;
+  color: var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .realce,
+  .cartao {
+    transition: none;
+  }
+}
