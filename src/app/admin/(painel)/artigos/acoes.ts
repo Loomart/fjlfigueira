@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { obterDb } from "@/db";
 import { artigos, fotos } from "@/db/schema";
 import { apagarImagem, guardarImagem } from "@/lib/armazenamento";
-import { exigirAdministrador, registar } from "@/lib/auth/sessao";
+import { exigirAcesso, registar } from "@/lib/auth/sessao";
 import { caixa, campo, mensagemDeErro, voltar } from "@/lib/formularios";
 import { paraCentimos } from "@/lib/precos";
 import { TAXAS_IVA } from "@/lib/rotulos";
@@ -41,7 +41,7 @@ function quantidade(dados: FormData, nome: string): number {
 }
 
 export async function guardarArtigo(id: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   const caminho = `/admin/artigos/${id}`;
   try {
     const valores = lerDadosArtigo(dados);
@@ -58,7 +58,7 @@ export async function guardarArtigo(id: number, dados: FormData) {
 }
 
 export async function criarArtigo(dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   let id = 0;
   try {
     const codigo = campo(dados, "codigo", 64).toUpperCase();
@@ -80,7 +80,7 @@ export async function criarArtigo(dados: FormData) {
 }
 
 export async function entradaStock(id: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   const caminho = `/admin/artigos/${id}`;
   try {
     const qtd = quantidade(dados, "quantidade");
@@ -97,7 +97,7 @@ export async function entradaStock(id: number, dados: FormData) {
 
 /** Acerto após contagem: indica-se o stock real e regista-se a diferença. */
 export async function acertoStock(id: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   const caminho = `/admin/artigos/${id}`;
   try {
     const contado = quantidade(dados, "contado");
@@ -120,7 +120,7 @@ export async function acertoStock(id: number, dados: FormData) {
 }
 
 export async function carregarFotos(id: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   const caminho = `/admin/artigos/${id}`;
   try {
     const ficheiros = dados.getAll("fotos").filter((f): f is File => f instanceof File && f.size > 0);
@@ -145,7 +145,7 @@ export async function carregarFotos(id: number, dados: FormData) {
 }
 
 export async function apagarFoto(artigoId: number, fotoId: number) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   const db = obterDb();
   const [foto] = await db
     .delete(fotos)
@@ -161,7 +161,7 @@ export async function apagarFoto(artigoId: number, fotoId: number) {
 
 /** Passa a foto para primeiro lugar (é a que aparece no catálogo). */
 export async function fotoPrincipal(artigoId: number, fotoId: number) {
-  await exigirAdministrador();
+  await exigirAcesso("catalogo");
   const db = obterDb();
   const lista = await db.select().from(fotos).where(eq(fotos.artigoId, artigoId)).orderBy(asc(fotos.ordem), asc(fotos.id));
   const nova = [lista.find((f) => f.id === fotoId), ...lista.filter((f) => f.id !== fotoId)].filter(Boolean);

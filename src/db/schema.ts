@@ -102,6 +102,9 @@ export const imagens = pgTable("imagens", {
 
 // ---------- Administração ----------
 
+/** Perfis de acesso à gestão (ver src/lib/auth/perfis.ts). */
+export const perfilUtilizador = pgEnum("perfil_utilizador", ["vendedor", "gestor", "administrador"]);
+
 export const utilizadores = pgTable("utilizadores", {
   id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
@@ -112,6 +115,8 @@ export const utilizadores = pgTable("utilizadores", {
   /** Último passo TOTP aceite, para o mesmo código não servir duas vezes. */
   ultimoPassoTotp: integer("ultimo_passo_totp").notNull().default(0),
   ativo: boolean("ativo").notNull().default(true),
+  /** As contas que já existiam ficam administradoras. */
+  perfil: perfilUtilizador("perfil").notNull().default("administrador"),
   criadoEm: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
 });
 

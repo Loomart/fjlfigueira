@@ -3,7 +3,10 @@ import { and, eq, isNotNull, isNull, lt, sql } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { artigos, encomendas } from "@/db/schema";
 import { Icone, type NomeIcone } from "@/components/Icone";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { Mensagem } from "@/components/Mensagem";
+import { temAcesso } from "@/lib/auth/perfis";
+import { exigirSessao } from "@/lib/auth/sessao";
+import type { Parametros } from "@/lib/formularios";
 import styles from "./painel.module.css";
 
 async function contar(condicao: ReturnType<typeof and>, tabela: "encomendas" | "artigos" = "encomendas") {
@@ -16,8 +19,9 @@ async function contar(condicao: ReturnType<typeof and>, tabela: "encomendas" | "
   return linha.n;
 }
 
-export default async function Inicio() {
-  await exigirAdministrador();
+export default async function Inicio({ searchParams }: { searchParams: Parametros }) {
+  const admin = await exigirSessao();
+  const catalogo = temAcesso(admin.perfil, "catalogo");
   const [porFaturar, porPreparar, orcamentos, aPagar, aEncomendar] = await Promise.all([
     contar(
       and(isNotNull(encomendas.pagaEm), isNull(encomendas.numeroFatura), sql`${encomendas.estado} <> 'cancelada'`),
@@ -28,7 +32,7 @@ export default async function Inicio() {
     contar(and(lt(artigos.stock, "0"), eq(artigos.ativo, true)), "artigos"),
   ]);
 
-  const cartoes: { href: string; n: number; titulo: string; texto: string; icone: NomeIcone; urgente?: boolean }[] = [
+  const todos: { href: string; n: number; titulo: string; texto: string; icone: NomeIcone; urgente?: boolean }[] = [
     {
       href: "/admin/por-faturar",
       n: porFaturar,
@@ -69,6 +73,8 @@ export default async function Inicio() {
       urgente: true,
     },
   ];
+  // O cartão dos artigos a encomendar leva à lista de artigos, que o vendedor não pode abrir.
+  const cartoes = todos.filter((c) => catalogo || !c.href.startsWith("/admin/artigos"));
   const pendentes = cartoes.filter((c) => c.urgente && c.n > 0).length;
 
   return (
@@ -83,14 +89,17 @@ export default async function Inicio() {
           </p>
         </div>
         <div className="em-linha">
-          <Link className="botao" href="/admin/artigos/novo">
-            Novo artigo
-          </Link>
+          {catalogo && (
+            <Link className="botao" href="/admin/artigos/novo">
+              Novo artigo
+            </Link>
+          )}
           <Link className="botao principal" href="/admin/balcao" data-guia="nova-venda">
             <Icone nome="caixaRegistadora" tamanho={18} /> Nova venda ao balcão
           </Link>
         </div>
       </header>
+      <Mensagem parametros={await searchParams} />
       <div className={styles.cartoes} data-guia="resumo">
         {cartoes.map((c) => (
           <Link key={c.href} href={c.href} className={c.urgente && c.n > 0 ? styles.cartaoAtencao : undefined}>

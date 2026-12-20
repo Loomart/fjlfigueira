@@ -22,6 +22,13 @@
       "when": 1797719396649,
       "tag": "0002_fotos_na_base_de_dados",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797766981279,
+      "tag": "0003_perfis_utilizadores",
+      "breakpoints": true
     }
   ]
 }

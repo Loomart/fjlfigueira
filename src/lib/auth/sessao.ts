@@ -1,10 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
-import { and, eq, gt, gte, lt, sql } from "drizzle-orm";
+import { and, eq, gt, gte, lt, ne, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { obterDb } from "@/db";
 import { registoAlteracoes, sessoes, tentativasEntrada, utilizadores } from "@/db/schema";
 import { verificarPalavraPasse } from "./palavra-passe";
+import { temAcesso, type Area, type Perfil } from "./perfis";
 import { verificarCodigo } from "./totp";
 
 const COOKIE = "sessao_admin";
@@ -20,6 +21,7 @@ export interface Administrador {
   id: number;
   nome: string;
   email: string;
+  perfil: Perfil;
 }
 
 /** Utilizador da sessão atual, ou null. */
@@ -28,7 +30,7 @@ export async function administradorAtual(): Promise<Administrador | null> {
   if (!token) return null;
   const db = obterDb();
   const [linha] = await db
-    .select({ id: utilizadores.id, nome: utilizadores.nome, email: utilizadores.email })
+    .select({ id: utilizadores.id, nome: utilizadores.nome, email: utilizadores.email, perfil: utilizadores.perfil })
     .from(sessoes)
     .innerJoin(utilizadores, eq(sessoes.utilizadorId, utilizadores.id))
     .where(and(eq(sessoes.id, hashToken(token)), gt(sessoes.expiraEm, new Date()), eq(utilizadores.ativo, true)))
@@ -37,13 +39,25 @@ export async function administradorAtual(): Promise<Administrador | null> {
 }
 
 /**
- * Exige uma sessão de administração válida. Usar no início de todas as
- * páginas e ações do painel: as ações do servidor podem ser chamadas
- * diretamente, por isso a verificação tem de estar em cada uma.
+ * Exige uma sessão válida na gestão, com qualquer perfil. Para as páginas e
+ * ações de uma secção, usar exigirAcesso, que também verifica o perfil.
  */
-export async function exigirAdministrador(): Promise<Administrador> {
+export async function exigirSessao(): Promise<Administrador> {
   const admin = await administradorAtual();
   if (!admin) redirect("/admin/entrar");
+  return admin;
+}
+
+/**
+ * Exige uma sessão válida com acesso à área indicada. Usar no início de
+ * todas as páginas e ações do painel: as ações do servidor podem ser chamadas
+ * diretamente, por isso a verificação tem de estar em cada uma.
+ */
+export async function exigirAcesso(area: Area): Promise<Administrador> {
+  const admin = await exigirSessao();
+  if (!temAcesso(admin.perfil, area)) {
+    redirect(`/admin?erro=${encodeURIComponent("O seu perfil não tem acesso a essa parte da gestão.")}`);
+  }
   return admin;
 }
 
@@ -111,6 +125,14 @@ export async function sair(): Promise<void> {
     await obterDb().delete(sessoes).where(eq(sessoes.id, hashToken(token)));
   }
   jar.delete(COOKIE);
+}
+
+/** Termina as outras sessões da pessoa (noutros computadores), mantendo a atual. */
+export async function terminarOutrasSessoes(utilizadorId: number): Promise<void> {
+  const token = (await cookies()).get(COOKIE)?.value ?? "";
+  await obterDb()
+    .delete(sessoes)
+    .where(and(eq(sessoes.utilizadorId, utilizadorId), ne(sessoes.id, hashToken(token))));
 }
 
 /** Regista uma alteração feita no painel (quem, o quê, quando). */

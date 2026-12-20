@@ -6,7 +6,7 @@ import { artigos, fotos, movimentosStock } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
 import { opcoesCategorias } from "@/lib/admin";
 import { TAMANHO_MAXIMO_MB } from "@/lib/armazenamento";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { formatarEuros, precoComIvaCentimos } from "@/lib/precos";
 import { formatarData, formatarQuantidade, TIPOS_MOVIMENTO } from "@/lib/rotulos";
@@ -20,7 +20,7 @@ export default async function EditarArtigo({
   params: Promise<{ id: string }>;
   searchParams: Parametros;
 }) {
-  await exigirAdministrador();
+  await exigirAcesso("catalogo");
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
   const parametros = await searchParams;

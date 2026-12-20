@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icone, type NomeIcone } from "@/components/Icone";
+import { podeVerCaminho, type Perfil } from "@/lib/auth/perfis";
 import styles from "./painel.module.css";
 
 const GRUPOS: { titulo: string; ligacoes: [string, string, NomeIcone][] }[] = [
@@ -25,17 +26,22 @@ const GRUPOS: { titulo: string; ligacoes: [string, string, NomeIcone][] }[] = [
   },
   {
     titulo: "Sistema",
-    ligacoes: [["/admin/registo", "Registo", "lista"]],
+    ligacoes: [
+      ["/admin/utilizadores", "Utilizadores", "pessoas"],
+      ["/admin/registo", "Registo", "lista"],
+    ],
   },
 ];
 
-/** Menu lateral do painel, com a página atual assinalada. */
-export function MenuPainel() {
+/** Menu lateral do painel, com a página atual assinalada. Só mostra o que o perfil pode abrir. */
+export function MenuPainel({ perfil }: { perfil: Perfil }) {
   const caminho = usePathname();
   const ativo = (href: string) => (href === "/admin" ? caminho === "/admin" : caminho.startsWith(href));
   return (
     <>
-      {GRUPOS.map((g) => (
+      {GRUPOS.map((g) => ({ ...g, ligacoes: g.ligacoes.filter(([href]) => podeVerCaminho(perfil, href)) }))
+        .filter((g) => g.ligacoes.length > 0)
+        .map((g) => (
         <div key={g.titulo} className={styles.grupo}>
           <p className={styles.grupoTitulo}>{g.titulo}</p>
           <ul>

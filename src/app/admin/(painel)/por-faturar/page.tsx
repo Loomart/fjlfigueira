@@ -4,13 +4,13 @@ import { obterDb } from "@/db";
 import { encomendas, linhasEncomenda } from "@/db/schema";
 import { DetalheVenda } from "@/components/DetalheVenda";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { formatarData } from "@/lib/rotulos";
 import { acaoMarcarFaturada } from "../encomendas/acoes";
 
 export default async function PorFaturar({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   const parametros = await searchParams;
   const db = obterDb();
   const vendas = await db

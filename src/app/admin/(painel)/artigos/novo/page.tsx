@@ -1,13 +1,13 @@
 import { obterDb } from "@/db";
 import { Mensagem } from "@/components/Mensagem";
 import { opcoesCategorias } from "@/lib/admin";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { criarArtigo } from "../acoes";
 import { FormularioArtigo } from "../FormularioArtigo";
 
 export default async function NovoArtigo({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("catalogo");
   const parametros = await searchParams;
   const categorias = await opcoesCategorias(obterDb());
   return (
