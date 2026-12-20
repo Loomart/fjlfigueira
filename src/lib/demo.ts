@@ -11,3 +11,11 @@ export function modoDemo(): boolean {
 
 /** Conta de administração criada na demonstração (dados genéricos). */
 export const EMAIL_ADMIN_DEMO = "admin@exemplo.pt";
+
+/** Conta de vendedor da demonstração, para mostrar o que um perfil baixo vê. */
+export const EMAIL_VENDEDOR_DEMO = "vendedor@exemplo.pt";
+
+/** Contas criadas pela demonstração: não se podem alterar no painel, para a demonstração não ficar sem acesso. */
+export function eContaDemo(email: string): boolean {
+  return modoDemo() && (email === EMAIL_ADMIN_DEMO || email === EMAIL_VENDEDOR_DEMO);
+}

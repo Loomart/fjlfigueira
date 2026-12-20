@@ -4,13 +4,13 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { encomendas } from "@/db/schema";
 import { obterDb } from "@/db";
-import { exigirAdministrador, registar } from "@/lib/auth/sessao";
+import { exigirAcesso, registar } from "@/lib/auth/sessao";
 import { campo, mensagemDeErro, voltar } from "@/lib/formularios";
 import { paraCentimos } from "@/lib/precos";
 import { cancelar, definirPortes, marcarFaturada, mudarEstado } from "@/lib/vendas";
 
 async function executar(caminho: string, acao: string, detalhe: string, ok: string, fn: () => Promise<unknown>) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("vendas");
   try {
     await fn();
     await registar(admin, acao, detalhe);

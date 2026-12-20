@@ -7,6 +7,9 @@
  * A palavra-passe é pedida pela variável ADMIN_PALAVRA_PASSE (para não ficar
  * no histórico da linha de comandos). No fim mostra o segredo e o endereço
  * otpauth:// para adicionar na app de autenticação do telemóvel.
+ *
+ * Serve para criar a primeira conta. As seguintes (vendedores, gestores)
+ * criam-se no painel, em Utilizadores.
  */
 import { eq } from "drizzle-orm";
 import { obterDb } from "@/db";
@@ -36,6 +39,7 @@ async function main() {
     segredoTotp: segredo,
     ultimoPassoTotp: 0,
     ativo: true,
+    perfil: "administrador" as const,
   };
   const [existente] = await db.select({ id: utilizadores.id }).from(utilizadores).where(eq(utilizadores.email, valores.email));
   if (existente) {

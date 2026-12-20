@@ -5,7 +5,7 @@ import { obterDb } from "@/db";
 import { encomendas, linhasEncomenda, pagamentos } from "@/db/schema";
 import { DetalheVenda } from "@/components/DetalheVenda";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { formatarEuros } from "@/lib/precos";
 import { ESTADOS_ENCOMENDA, formatarData, METODOS_PAGAMENTO } from "@/lib/rotulos";
@@ -24,7 +24,7 @@ export default async function Encomenda({
   params: Promise<{ id: string }>;
   searchParams: Parametros;
 }) {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
   const parametros = await searchParams;

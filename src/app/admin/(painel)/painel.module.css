@@ -228,9 +228,23 @@
 .utilizadorNome {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   font-size: 0.85rem;
   color: var(--lat-ativo-texto);
+  text-decoration: none;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.utilizadorNome:hover {
+  text-decoration: underline;
+}
+
+.utilizadorPerfil {
+  font-size: 0.72rem;
+  opacity: 0.7;
   overflow: hidden;
   text-overflow: ellipsis;
 }

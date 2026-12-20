@@ -3,7 +3,7 @@ import { and, asc, eq, ilike, lt, or, sql, type SQL } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { artigos, categorias, fotos } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import { primeiro, type Parametros } from "@/lib/formularios";
 import { formatarEuros, precoComIvaCentimos } from "@/lib/precos";
 import { formatarQuantidade } from "@/lib/rotulos";
@@ -19,7 +19,7 @@ const FILTROS = {
 } as const;
 
 export default async function ListaArtigos({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("catalogo");
   const parametros = await searchParams;
   const q = (primeiro(parametros.q) ?? "").trim();
   const filtro = (primeiro(parametros.filtro) ?? "todos") as keyof typeof FILTROS;

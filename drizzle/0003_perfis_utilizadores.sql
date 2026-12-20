@@ -1,0 +1,2 @@
+CREATE TYPE "public"."perfil_utilizador" AS ENUM('vendedor', 'gestor', 'administrador');--> statement-breakpoint
+ALTER TABLE "utilizadores" ADD COLUMN "perfil" "perfil_utilizador" DEFAULT 'administrador' NOT NULL;
