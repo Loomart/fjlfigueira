@@ -64,6 +64,8 @@ Para abrir ao público, retirar `LOJA_DEMO` e seguir a lista abaixo.
 - **Artigos e stock:** pesquisa, edição (nome, descrição, marca, categoria, preço sem IVA, IVA, código de barras, vender no site), artigos novos, entradas de mercadoria, acertos após contagem, histórico de movimentos e fotos.
 - **Categorias, Portes e Registo** de todas as alterações feitas no painel.
 
+**Guias passo a passo:** na primeira entrada no painel abre um guia que mostra cada secção, em linguagem simples; na loja, um guia curto (procurar, categorias, carrinho, pagar) abre na primeira visita à página inicial. Os dois têm "Ver mais tarde" (volta a abrir na próxima visita), "Não mostrar mais" e um botão para os rever quando se quiser ("Ver o guia" no menu do painel, "Como comprar" na loja). A escolha fica guardada no navegador. Os passos estão em `src/app/admin/(painel)/GuiaGestao.tsx` e `src/app/(loja)/GuiaLoja.tsx`; cada passo aponta para um elemento com o atributo `data-guia`.
+
 ## Antes de abrir ao público
 
 1. Base de dados PostgreSQL gerida na cloud e `npm run db:migrar`.

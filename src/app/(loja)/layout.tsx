@@ -3,6 +3,8 @@ import { obterDb, urlBaseDeDados } from "@/db";
 import { Icone, iconeCategoria } from "@/components/Icone";
 import { CORES_TOM, tomCategoria } from "@/lib/tons";
 import { Marca } from "@/components/Marca";
+import { BotaoAbrirGuia } from "@/components/guia/Guia";
+import { GuiaLoja } from "./GuiaLoja";
 import { carrinhoAtual } from "@/lib/carrinho-servidor";
 import { listarCategoriasPrincipais } from "@/lib/catalogo";
 import { EMPRESA } from "@/lib/empresa";
@@ -30,7 +32,7 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
             </span>
           </Link>
 
-          <form action="/" className={styles.pesquisa} role="search">
+          <form action="/" className={styles.pesquisa} role="search" data-guia="pesquisa">
             <select name="categoria" aria-label="Procurar em" className={styles.pesquisaCategoria} defaultValue="">
               <option value="">Todas</option>
               {principais.map((c) => (
@@ -57,7 +59,7 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
             </span>
           </Link>
 
-          <Link href="/carrinho" className={styles.carrinho}>
+          <Link href="/carrinho" className={styles.carrinho} data-guia="carrinho">
             <span className={styles.carrinhoIcone}>
               <Icone nome="carrinho" tamanho={30} />
               <span className={styles.contador}>{unidades}</span>
@@ -67,7 +69,7 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
         </div>
 
         <nav className={styles.barraCategorias} aria-label="Categorias">
-          <ul>
+          <ul data-guia="categorias">
             <li>
               <Link href="/?todos=1" className={styles.todas}>
                 <Icone nome="lista" tamanho={18} /> Todos os artigos
@@ -84,6 +86,7 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
               </li>
             ))}
           </ul>
+          <GuiaLoja classeBotao={styles.botaoGuia} />
           <span className={`${styles.avisoBarra} ${styles.soLargo}`}>
             Levantamento grátis na loja · Pague com MB WAY
           </span>
@@ -112,6 +115,9 @@ export default async function LayoutLoja({ children }: { children: React.ReactNo
             <ul>
               <li>
                 <Link href="/carrinho">O meu carrinho</Link>
+              </li>
+              <li>
+                <BotaoAbrirGuia id="loja" rotulo="Como comprar (guia)" className={styles.ligacaoRodape} />
               </li>
               <li>
                 <Link href="/info/envios-e-devolucoes">Envios e devoluções</Link>

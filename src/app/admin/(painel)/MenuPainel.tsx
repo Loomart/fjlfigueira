@@ -41,7 +41,11 @@ export function MenuPainel() {
           <ul>
             {g.ligacoes.map(([href, texto, icone]) => (
               <li key={href}>
-                <Link href={href} aria-current={ativo(href) ? "page" : undefined}>
+                <Link
+                  href={href}
+                  aria-current={ativo(href) ? "page" : undefined}
+                  data-guia={`menu-${href.split("/")[2] ?? "inicio"}`}
+                >
                   <Icone nome={icone} tamanho={18} />
                   {texto}
                 </Link>

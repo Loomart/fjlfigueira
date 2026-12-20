@@ -86,12 +86,12 @@ export default async function Inicio() {
           <Link className="botao" href="/admin/artigos/novo">
             Novo artigo
           </Link>
-          <Link className="botao principal" href="/admin/balcao">
+          <Link className="botao principal" href="/admin/balcao" data-guia="nova-venda">
             <Icone nome="caixaRegistadora" tamanho={18} /> Nova venda ao balcão
           </Link>
         </div>
       </header>
-      <div className={styles.cartoes}>
+      <div className={styles.cartoes} data-guia="resumo">
         {cartoes.map((c) => (
           <Link key={c.href} href={c.href} className={c.urgente && c.n > 0 ? styles.cartaoAtencao : undefined}>
             <span className={styles.cartaoTopo}>

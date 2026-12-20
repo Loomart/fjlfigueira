@@ -3,6 +3,7 @@ import { Icone } from "@/components/Icone";
 import { Marca } from "@/components/Marca";
 import { exigirAdministrador } from "@/lib/auth/sessao";
 import { acaoSair } from "./acoes";
+import { GuiaGestao } from "./GuiaGestao";
 import { MenuPainel } from "./MenuPainel";
 import styles from "./painel.module.css";
 
@@ -30,7 +31,8 @@ export default async function LayoutPainel({ children }: { children: React.React
           <MenuPainel />
         </nav>
         <div className={styles.fundoLateral}>
-          <Link href="/" className={styles.verLoja} target="_blank">
+          <GuiaGestao classeBotao={styles.verLoja} />
+          <Link href="/" className={styles.verLoja} target="_blank" data-guia="ver-loja">
             <Icone nome="externo" tamanho={16} /> Ver a loja
           </Link>
           <div className={styles.utilizador}>
@@ -38,7 +40,7 @@ export default async function LayoutPainel({ children }: { children: React.React
               {iniciais || <Icone nome="utilizador" tamanho={16} />}
             </span>
             <span className={styles.utilizadorNome}>{admin.nome}</span>
-            <form action={acaoSair}>
+            <form action={acaoSair} data-guia="sair">
               <button type="submit" className={styles.sair} title="Sair" aria-label="Sair">
                 <Icone nome="sair" tamanho={18} />
               </button>
