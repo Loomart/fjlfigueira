@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { Icone } from "@/components/Icone";
 import { Marca } from "@/components/Marca";
 import { exigirAdministrador } from "@/lib/auth/sessao";
 import { acaoSair } from "./acoes";
 import { GuiaGestao } from "./GuiaGestao";
 import { MenuPainel } from "./MenuPainel";
+import { SeletorTema } from "./SeletorTema";
+import { COOKIE_TEMA, lerTema } from "./tema";
 import styles from "./painel.module.css";
 
 /**
@@ -13,6 +16,7 @@ import styles from "./painel.module.css";
  */
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
   const admin = await exigirAdministrador();
+  const tema = lerTema((await cookies()).get(COOKIE_TEMA)?.value);
   const iniciais = admin.nome
     .replace(/[^\p{L}\s]/gu, "")
     .split(/\s+/)
@@ -21,7 +25,7 @@ export default async function LayoutPainel({ children }: { children: React.React
     .map((p) => p[0]?.toUpperCase())
     .join("");
   return (
-    <div className={styles.painel}>
+    <div className={styles.painel} data-tema={tema}>
       <aside className={styles.lateral}>
         <Link href="/admin" className={styles.marca}>
           <Marca />
@@ -31,6 +35,7 @@ export default async function LayoutPainel({ children }: { children: React.React
           <MenuPainel />
         </nav>
         <div className={styles.fundoLateral}>
+          <SeletorTema inicial={tema} />
           <GuiaGestao classeBotao={styles.verLoja} />
           <Link href="/" className={styles.verLoja} target="_blank" data-guia="ver-loja">
             <Icone nome="externo" tamanho={16} /> Ver a loja

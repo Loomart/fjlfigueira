@@ -68,6 +68,11 @@ const PASSOS: PassoGuia[] = [
     texto: "Abre a loja online como os clientes a veem, noutro separador.",
   },
   {
+    alvo: "tema",
+    titulo: "Aspeto da gestão",
+    texto: "Escolha o tema que lhe for mais confortável: claro, escuro ou pastel. A escolha fica guardada neste computador.",
+  },
+  {
     alvo: "gestao-botao",
     titulo: "Rever o guia",
     texto: "Sempre que quiser rever esta explicação, carregue aqui em «Ver o guia».",
