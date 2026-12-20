@@ -14,6 +14,7 @@ const GRUPOS: { titulo: string; ligacoes: [string, string, NomeIcone][] }[] = [
       ["/admin/balcao", "Balcão", "caixaRegistadora"],
       ["/admin/por-faturar", "Por faturar", "recibo"],
       ["/admin/encomendas", "Encomendas", "caixa"],
+      ["/admin/clientes", "Clientes", "utilizador"],
     ],
   },
   {

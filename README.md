@@ -63,6 +63,7 @@ Para abrir ao público, retirar `LOJA_DEMO` e seguir a lista abaixo.
 - **Balcão:** venda presencial com leitor de código de barras (o leitor escreve o código e carrega Enter). Também aceita o código do artigo ou parte do nome. Fecha a venda com numerário, multibanco (terminal) ou MB WAY e desconta o stock.
 - **Por faturar:** todas as vendas pagas (site e balcão) sem fatura, com código, quantidade, preço sem IVA e taxa de IVA de cada linha, para passar a fatura-recibo no programa de faturação. Depois escreve-se o número da fatura. O mesmo número não pode ser usado duas vezes.
 - **Encomendas:** estado, orçamento de portes, pronta para levantar, enviada (com número de seguimento), entregue, cancelar (repõe o stock), notas internas. O cliente recebe email a cada passo.
+- **Clientes:** uma ficha por cliente (nome, email, telefone, NIF, morada, notas internas), criada sozinha na primeira compra no site (ligada pelo email) ou numa venda ao balcão com NIF. Na ficha corrige-se a morada ou os contactos e, de uma vez, as encomendas do site que ainda não foram enviadas; também se pode corrigir diretamente na página da encomenda. Uma compra nova no site só preenche campos vazios da ficha, para não desfazer correções feitas na loja. Os portes não são recalculados quando a morada muda. Apagar a ficha não apaga as encomendas.
 - **Artigos e stock:** pesquisa, edição (nome, descrição, marca, categoria, preço sem IVA, IVA, código de barras, vender no site), artigos novos, entradas de mercadoria, acertos após contagem, histórico de movimentos e fotos.
 - **Categorias, Portes e Registo** de todas as alterações feitas no painel.
 
@@ -126,5 +127,5 @@ drizzle/                     migrações da base de dados
 
 ## Para mais tarde
 
-- Contas de cliente (histórico de encomendas). Por agora a compra é sempre sem conta e o cliente acompanha pela página da encomenda.
+- Contas de cliente com entrada no site (histórico de encomendas). Por agora a compra é sempre sem conta e o cliente acompanha pela página da encomenda; a loja já guarda e corrige os dados de cada cliente na gestão (*Clientes*).
 - Serviço de impressão online com levantamento na loja (fase 2).

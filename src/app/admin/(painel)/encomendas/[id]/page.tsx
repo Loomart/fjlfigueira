@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { desc, eq } from "drizzle-orm";
 import { obterDb } from "@/db";
-import { encomendas, linhasEncomenda, pagamentos } from "@/db/schema";
+import { clientes, encomendas, linhasEncomenda, pagamentos } from "@/db/schema";
 import { DetalheVenda } from "@/components/DetalheVenda";
 import { Mensagem } from "@/components/Mensagem";
 import { exigirAcesso } from "@/lib/auth/sessao";
+import { porEnviar } from "@/lib/clientes";
 import type { Parametros } from "@/lib/formularios";
 import { formatarEuros } from "@/lib/precos";
 import { ESTADOS_ENCOMENDA, formatarData, METODOS_PAGAMENTO } from "@/lib/rotulos";
@@ -16,6 +17,8 @@ import {
   acaoMarcarFaturada,
   acaoMudarEstado,
 } from "../acoes";
+import { acaoCorrigirEncomenda } from "../../clientes/acoes";
+import { CamposCliente } from "../../clientes/CamposCliente";
 
 export default async function Encomenda({
   params,
@@ -31,10 +34,14 @@ export default async function Encomenda({
   const db = obterDb();
   const [e] = await db.select().from(encomendas).where(eq(encomendas.id, id));
   if (!e) notFound();
-  const [linhas, listaPagamentos] = await Promise.all([
+  const [linhas, listaPagamentos, [ficha]] = await Promise.all([
     db.select().from(linhasEncomenda).where(eq(linhasEncomenda.encomendaId, id)),
     db.select().from(pagamentos).where(eq(pagamentos.encomendaId, id)).orderBy(desc(pagamentos.id)),
+    e.clienteId
+      ? db.select({ id: clientes.id, nome: clientes.nome }).from(clientes).where(eq(clientes.id, e.clienteId))
+      : Promise.resolve([]),
   ]);
+  const corrigivel = e.canal === "online" && porEnviar(e.estado);
   const paga = e.pagaEm !== null && e.estado !== "cancelada";
 
   return (
@@ -61,7 +68,44 @@ export default async function Encomenda({
         ) : null}
         {e.notasCliente ? <p>Notas do cliente: {e.notasCliente}</p> : null}
         {e.numeroSeguimento ? <p>Seguimento: {e.numeroSeguimento}</p> : null}
+        {ficha ? (
+          <p>
+            Ficha do cliente: <Link href={`/admin/clientes/${ficha.id}`}>{ficha.nome}</Link>
+          </p>
+        ) : null}
       </section>
+
+      {corrigivel ? (
+        <section className="caixa">
+          <details>
+            <summary>
+              <strong>Corrigir contactos ou morada</strong>{" "}
+              <span className="discreto">(por exemplo, se o cliente se enganou e nos avisou)</span>
+            </summary>
+            <form action={acaoCorrigirEncomenda.bind(null, id)} className="formulario" style={{ marginTop: 12 }}>
+              <CamposCliente valores={e} emailObrigatorio />
+              {e.modoEntrega === "levantamento" ? (
+                <p className="discreto" style={{ margin: 0 }}>
+                  Esta encomenda é para levantar na loja: a morada fica só na ficha do cliente.
+                </p>
+              ) : null}
+              {e.numeroFatura ? (
+                <p className="discreto" style={{ margin: 0 }}>
+                  A venda já tem fatura: o nome e o NIF desta encomenda não mudam.
+                </p>
+              ) : null}
+              <label className="linha">
+                <input type="checkbox" name="atualizarFicha" defaultChecked /> Atualizar também a ficha do cliente
+              </label>
+              <div>
+                <button type="submit" className="principal">
+                  Guardar correção
+                </button>
+              </div>
+            </form>
+          </details>
+        </section>
+      ) : null}
 
       {e.estado === "aguarda_orcamento" ? (
         <section className="caixa">
