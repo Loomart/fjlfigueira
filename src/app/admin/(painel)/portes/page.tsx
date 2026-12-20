@@ -2,7 +2,7 @@ import { asc } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { zonasPortes } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { escreverEscaloes, type Escalao } from "@/lib/portes";
 import { apagarZona, guardarZona } from "./acoes";
@@ -70,7 +70,7 @@ function FormularioZona({ zona }: { zona: Zona }) {
 }
 
 export default async function Portes({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("catalogo");
   const parametros = await searchParams;
   const zonas = await obterDb().select().from(zonasPortes).orderBy(asc(zonasPortes.modo), asc(zonasPortes.nome));
   return (

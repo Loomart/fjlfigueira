@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { acaoCriarCliente } from "../acoes";
 import { CamposCliente } from "../CamposCliente";
 
 export default async function NovoCliente({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("clientes");
   return (
     <>
       <p>

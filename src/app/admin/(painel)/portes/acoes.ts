@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { obterDb } from "@/db";
 import { zonasPortes } from "@/db/schema";
-import { exigirAdministrador, registar } from "@/lib/auth/sessao";
+import { exigirAcesso, registar } from "@/lib/auth/sessao";
 import { caixa, campo, mensagemDeErro, voltar } from "@/lib/formularios";
 import { lerEscaloes, lerIntervalos } from "@/lib/portes";
 import { paraCentimos } from "@/lib/precos";
@@ -32,7 +32,7 @@ function lerZona(dados: FormData) {
 }
 
 export async function guardarZona(id: number | null, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   try {
     const valores = lerZona(dados);
     const db = obterDb();
@@ -47,7 +47,7 @@ export async function guardarZona(id: number | null, dados: FormData) {
 }
 
 export async function apagarZona(id: number) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   await obterDb().delete(zonasPortes).where(eq(zonasPortes.id, id));
   await registar(admin, "zona de portes apagada", String(id));
   voltar(CAMINHO, { ok: "Zona apagada." });

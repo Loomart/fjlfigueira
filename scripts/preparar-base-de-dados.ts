@@ -4,8 +4,9 @@
  * 2. em modo demonstração (LOJA_DEMO=1), e só se a loja ainda não tiver artigos,
  *    carrega os artigos fictícios de dados-exemplo/, as zonas de portes e marca
  *    as categorias de mobiliário com orçamento de portes;
- * 3. em modo demonstração, cria (ou atualiza) a conta admin@exemplo.pt com a
- *    palavra-passe de ADMIN_PALAVRA_PASSE.
+ * 3. em modo demonstração, cria (ou atualiza) as contas admin@exemplo.pt
+ *    (administrador) e vendedor@exemplo.pt (vendedor) com a palavra-passe de
+ *    ADMIN_PALAVRA_PASSE.
  *
  * Uso: npm run db:preparar
  */
@@ -18,7 +19,7 @@ import * as schema from "@/db/schema";
 import { urlBaseDeDados } from "@/db";
 import { criarHash, palavraPasseValida } from "@/lib/auth/palavra-passe";
 import { gerarSegredo } from "@/lib/auth/totp";
-import { EMAIL_ADMIN_DEMO, modoDemo } from "@/lib/demo";
+import { EMAIL_ADMIN_DEMO, EMAIL_VENDEDOR_DEMO, modoDemo } from "@/lib/demo";
 import { lerCuradoria } from "@/lib/importacao/curadoria";
 import { lerExportacao } from "@/lib/importacao/facturama";
 import { importarArtigos } from "@/lib/importacao/importar";
@@ -101,23 +102,31 @@ async function contaDemonstracao(db: Db) {
     process.exit(1);
   }
   const hashPalavraPasse = await criarHash(palavraPasse);
-  const [existente] = await db
-    .select({ id: schema.utilizadores.id })
-    .from(schema.utilizadores)
-    .where(eq(schema.utilizadores.email, EMAIL_ADMIN_DEMO));
-  if (existente) {
-    await db.update(schema.utilizadores).set({ hashPalavraPasse, ativo: true }).where(eq(schema.utilizadores.id, existente.id));
-  } else {
-    await db.insert(schema.utilizadores).values({
-      email: EMAIL_ADMIN_DEMO,
-      nome: "Administrador (demonstração)",
-      hashPalavraPasse,
-      segredoTotp: gerarSegredo(),
-      ultimoPassoTotp: 0,
-      ativo: true,
-    });
+  const contas = [
+    { email: EMAIL_ADMIN_DEMO, nome: "Administrador (demonstração)", perfil: "administrador" as const },
+    { email: EMAIL_VENDEDOR_DEMO, nome: "Vendedor (demonstração)", perfil: "vendedor" as const },
+  ];
+  for (const conta of contas) {
+    const [existente] = await db
+      .select({ id: schema.utilizadores.id })
+      .from(schema.utilizadores)
+      .where(eq(schema.utilizadores.email, conta.email));
+    if (existente) {
+      await db
+        .update(schema.utilizadores)
+        .set({ hashPalavraPasse, ativo: true, perfil: conta.perfil })
+        .where(eq(schema.utilizadores.id, existente.id));
+    } else {
+      await db.insert(schema.utilizadores).values({
+        ...conta,
+        hashPalavraPasse,
+        segredoTotp: gerarSegredo(),
+        ultimoPassoTotp: 0,
+        ativo: true,
+      });
+    }
   }
-  console.log(`Demonstração: conta do painel ${EMAIL_ADMIN_DEMO} pronta.`);
+  console.log(`Demonstração: contas do painel ${contas.map((c) => c.email).join(" e ")} prontas.`);
 }
 
 main().catch((erro) => {

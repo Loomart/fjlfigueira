@@ -4,7 +4,7 @@ import { and, eq, ilike, or, sql } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { obterDb } from "@/db";
 import { artigos } from "@/db/schema";
-import { exigirAdministrador, registar } from "@/lib/auth/sessao";
+import { exigirAcesso, registar } from "@/lib/auth/sessao";
 import { adicionar, alterarQuantidade, escreverCarrinho, lerCarrinho, type LinhaCarrinho } from "@/lib/carrinho";
 import { campo, inteiro, mensagemDeErro, voltar } from "@/lib/formularios";
 import { formatarEuros } from "@/lib/precos";
@@ -29,7 +29,7 @@ async function gravar(linhas: LinhaCarrinho[]) {
 
 /** Leitura do código de barras (ou código do artigo, ou parte do nome). */
 export async function adicionarAoBalcao(dados: FormData) {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   const termo = campo(dados, "codigo", 100);
   const quantidade = Math.max(1, inteiro(dados, "quantidade") ?? 1);
   if (!termo) voltar(CAMINHO, {});
@@ -57,25 +57,25 @@ export async function adicionarAoBalcao(dados: FormData) {
 }
 
 export async function adicionarCodigo(codigo: string) {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   await gravar(adicionar(await lerVendaAtual(), codigo, 1));
   voltar(CAMINHO, {});
 }
 
 export async function mudarQuantidadeBalcao(codigo: string, dados: FormData) {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   await gravar(alterarQuantidade(await lerVendaAtual(), codigo, inteiro(dados, "quantidade") ?? 0));
   voltar(CAMINHO, {});
 }
 
 export async function limparBalcao() {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   (await cookies()).delete({ name: COOKIE, path: "/admin" });
   voltar(CAMINHO, {});
 }
 
 export async function finalizarVenda(dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("vendas");
   const metodo = campo(dados, "metodo") as "numerario" | "tpa" | "mbway";
   let resumo = "";
   try {

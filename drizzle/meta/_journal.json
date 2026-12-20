@@ -26,8 +26,15 @@
     {
       "idx": 3,
       "version": "7",
-      "when": 1797767112148,
-      "tag": "0003_clientes",
+      "when": 1797766981279,
+      "tag": "0003_perfis_utilizadores",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797767768916,
+      "tag": "0004_clientes",
       "breakpoints": true
     }
   ]

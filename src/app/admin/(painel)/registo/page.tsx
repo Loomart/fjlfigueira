@@ -1,11 +1,11 @@
 import { desc, eq } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { registoAlteracoes, utilizadores } from "@/db/schema";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import { formatarData } from "@/lib/rotulos";
 
 export default async function Registo() {
-  await exigirAdministrador();
+  await exigirAcesso("registo");
   const linhas = await obterDb()
     .select({
       id: registoAlteracoes.id,

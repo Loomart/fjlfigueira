@@ -2,12 +2,12 @@ import { asc, sql } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { artigos, categorias } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import type { Parametros } from "@/lib/formularios";
 import { apagarCategoria, criarCategoria, guardarCategoria } from "./acoes";
 
 export default async function Categorias({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("catalogo");
   const parametros = await searchParams;
   const lista = await obterDb()
     .select({

@@ -4,14 +4,14 @@ import { eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { obterDb } from "@/db";
 import { artigos, categorias } from "@/db/schema";
-import { exigirAdministrador, registar } from "@/lib/auth/sessao";
+import { exigirAcesso, registar } from "@/lib/auth/sessao";
 import { caixa, campo, inteiro, mensagemDeErro, voltar } from "@/lib/formularios";
 import { criarSlug } from "@/lib/texto";
 
 const CAMINHO = "/admin/categorias";
 
 export async function guardarCategoria(id: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   try {
     const nome = campo(dados, "nome", 100);
     if (!nome) throw new Error("O nome é obrigatório.");
@@ -28,7 +28,7 @@ export async function guardarCategoria(id: number, dados: FormData) {
 }
 
 export async function criarCategoria(dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   try {
     const nome = campo(dados, "nome", 100);
     if (!nome) throw new Error("O nome é obrigatório.");
@@ -52,7 +52,7 @@ export async function criarCategoria(dados: FormData) {
 }
 
 export async function apagarCategoria(id: number) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("catalogo");
   try {
     const db = obterDb();
     const [{ n }] = await db

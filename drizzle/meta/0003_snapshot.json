@@ -1,5 +1,5 @@
 {
-  "id": "3c634c5a-9c62-4113-9786-3b8aec76e6de",
+  "id": "2eb77985-1025-42fc-bec1-877589d36083",
   "prevId": "fd3d3a04-4fb6-4b2f-8764-7da5993a8caf",
   "version": "7",
   "dialect": "postgresql",
@@ -220,95 +220,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.clientes": {
-      "name": "clientes",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "nome": {
-          "name": "nome",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "email": {
-          "name": "email",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "telefone": {
-          "name": "telefone",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "nif": {
-          "name": "nif",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "morada": {
-          "name": "morada",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "codigo_postal": {
-          "name": "codigo_postal",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "localidade": {
-          "name": "localidade",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "notas": {
-          "name": "notas",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "criado_em": {
-          "name": "criado_em",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "atualizado_em": {
-          "name": "atualizado_em",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "clientes_email_unique": {
-          "name": "clientes_email_unique",
-          "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.encomendas": {
       "name": "encomendas",
       "schema": "",
@@ -344,12 +255,6 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
-        },
-        "cliente_id": {
-          "name": "cliente_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false
         },
         "nome": {
           "name": "nome",
@@ -478,19 +383,6 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "encomendas_cliente_id_clientes_id_fk": {
-          "name": "encomendas_cliente_id_clientes_id_fk",
-          "tableFrom": "encomendas",
-          "tableTo": "clientes",
-          "columnsFrom": [
-            "cliente_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        },
         "encomendas_criado_por_utilizadores_id_fk": {
           "name": "encomendas_criado_por_utilizadores_id_fk",
           "tableFrom": "encomendas",
@@ -1076,6 +968,14 @@
           "notNull": true,
           "default": true
         },
+        "perfil": {
+          "name": "perfil",
+          "type": "perfil_utilizador",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'administrador'"
+        },
         "criado_em": {
           "name": "criado_em",
           "type": "timestamp with time zone",
@@ -1215,6 +1115,15 @@
         "levantamento",
         "local",
         "transportadora"
+      ]
+    },
+    "public.perfil_utilizador": {
+      "name": "perfil_utilizador",
+      "schema": "public",
+      "values": [
+        "vendedor",
+        "gestor",
+        "administrador"
       ]
     },
     "public.tipo_movimento": {

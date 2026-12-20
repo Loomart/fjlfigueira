@@ -3,7 +3,7 @@ import { and, asc, eq, ilike } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { artigos } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import { primeiro, type Parametros } from "@/lib/formularios";
 import { formatarEuros, precoComIvaCentimos } from "@/lib/precos";
 import { formatarQuantidade } from "@/lib/rotulos";
@@ -18,7 +18,7 @@ import {
 } from "./acoes";
 
 export default async function Balcao({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   const parametros = await searchParams;
   const procura = primeiro(parametros.procura);
   const db = obterDb();

@@ -2,14 +2,14 @@ import Link from "next/link";
 import { and, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { encomendas } from "@/db/schema";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import { primeiro, type Parametros } from "@/lib/formularios";
 import { formatarEuros } from "@/lib/precos";
 import { ESTADOS_ENCOMENDA, formatarData } from "@/lib/rotulos";
 import { totalEncomenda } from "@/lib/vendas";
 
 export default async function Encomendas({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("vendas");
   const parametros = await searchParams;
   const estado = primeiro(parametros.estado) ?? "";
   const canal = primeiro(parametros.canal) ?? "";

@@ -4,7 +4,7 @@ import { desc, eq } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { clientes, encomendas } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import { porEnviar } from "@/lib/clientes";
 import type { Parametros } from "@/lib/formularios";
 import { formatarEuros } from "@/lib/precos";
@@ -20,7 +20,7 @@ export default async function FichaCliente({
   params: Promise<{ id: string }>;
   searchParams: Parametros;
 }) {
-  await exigirAdministrador();
+  await exigirAcesso("clientes");
   const id = Number((await params).id);
   if (!Number.isInteger(id)) notFound();
   const db = obterDb();

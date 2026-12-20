@@ -14,3 +14,13 @@ describe("palavras-passe", () => {
     expect(palavraPasseValida("suficientemente-longa")).toBeNull();
   });
 });
+
+describe("palavra-passe provisória", () => {
+  it("é longa o suficiente e muda de cada vez", async () => {
+    const { gerarPalavraPasseProvisoria } = await import("./contas");
+    const a = gerarPalavraPasseProvisoria();
+    expect(a).toMatch(/^[a-z2-9]{4}(-[a-z2-9]{4}){3}$/);
+    expect(palavraPasseValida(a)).toBeNull();
+    expect(gerarPalavraPasseProvisoria()).not.toBe(a);
+  });
+});

@@ -36,14 +36,14 @@ Para ver a loja a funcionar com dados fictícios, sem pagamentos reais. Tudo nos
 4. No projeto, separador *Storage* → *Create Database* → **Neon** (Postgres) → plano gratuito → ligar ao projeto. Isto cria a variável `DATABASE_URL`.
 5. Separador *Deployments* → no último, *⋯* → *Redeploy*.
 
-Em cada publicação, `npm run db:preparar` aplica as migrações. Em modo demonstração, se a loja ainda não tiver artigos, carrega os artigos de `dados-exemplo/demo-*.csv`, duas zonas de portes de exemplo e marca as categorias de mobiliário com orçamento de portes, e cria a conta do painel `admin@exemplo.pt`.
+Em cada publicação, `npm run db:preparar` aplica as migrações. Em modo demonstração, se a loja ainda não tiver artigos, carrega os artigos de `dados-exemplo/demo-*.csv`, duas zonas de portes de exemplo e marca as categorias de mobiliário com orçamento de portes, e cria as contas do painel `admin@exemplo.pt` (administrador) e `vendedor@exemplo.pt` (vendedor), as duas com a palavra-passe `ADMIN_PALAVRA_PASSE`.
 
 No modo demonstração (`LOJA_DEMO=1`):
 
 - todas as páginas mostram um aviso de que a loja é fictícia, e os motores de pesquisa não a indexam;
 - os pagamentos usam o prestador simulado (confirma-se o pagamento à mão, nada é cobrado);
 - sem `SMTP_URL`, os emails não são enviados, só ficam no registo do Vercel (*Logs*);
-- a página de entrada do painel (`/admin`) já traz o email e o código de dois passos da conta de demonstração: só é preciso a palavra-passe;
+- a página de entrada do painel (`/admin`) já traz o email e o código de dois passos das contas de demonstração (administrador e vendedor): só é preciso a palavra-passe. Estas duas contas não podem ser alteradas no painel;
 - no Vercel as fotos ficam na base de dados (até 4 MB cada).
 
 Para abrir ao público, retirar `LOJA_DEMO` e seguir a lista abaixo.
@@ -56,7 +56,9 @@ Para abrir ao público, retirar `LOJA_DEMO` e seguir a lista abaixo.
 
 **Portes:** levantamento na loja grátis; entrega local nos códigos postais configurados; transportadora no Continente por escalões de valor; mobiliário (categorias marcadas com *orçamento de portes*) e Açores/Madeira pedem orçamento: o responsável indica os portes no painel e o cliente recebe o valor por email para pagar.
 
-**Painel (`/admin`, só administradores com dois passos):**
+**Painel (`/admin`, contas da equipa com dois passos):**
+
+- **Utilizadores e perfis:** cada pessoa tem a sua conta, com um de três perfis (`src/lib/auth/perfis.ts`): *vendedor* (só vendas: balcão, por faturar, encomendas e clientes), *gestor da loja* (vendas, clientes, artigos, categorias, portes e registo) e *administrador* (tudo, incluindo Utilizadores). O menu e o guia só mostram o que o perfil pode abrir, e cada página e ação do servidor verifica o perfil com `exigirAcesso(área)`. Em *Utilizadores*, um administrador cria contas (a palavra-passe provisória e o código QR da app de autenticação aparecem uma única vez), muda o perfil, desativa contas (a pessoa sai logo) e repõe o acesso de quem perdeu a palavra-passe ou o telemóvel. Fica sempre pelo menos um administrador ativo e ninguém se tira a si próprio o acesso. Em *A minha conta* (carregar no nome, no menu) cada pessoa muda a sua palavra-passe. A primeira conta cria-se com `npm run admin:criar`.
 
 - **Balcão:** venda presencial com leitor de código de barras (o leitor escreve o código e carrega Enter). Também aceita o código do artigo ou parte do nome. Fecha a venda com numerário, multibanco (terminal) ou MB WAY e desconta o stock.
 - **Por faturar:** todas as vendas pagas (site e balcão) sem fatura, com código, quantidade, preço sem IVA e taxa de IVA de cada linha, para passar a fatura-recibo no programa de faturação. Depois escreve-se o número da fatura. O mesmo número não pode ser usado duas vezes.
@@ -104,7 +106,7 @@ npm run importar -- <exportacao.csv> [--curadoria <curadoria.csv>]
 | `npm run db:migrar` | Aplica as migrações |
 | `npm run db:preparar` | Aplica as migrações e, em modo demonstração, carrega os dados de exemplo (corre ao publicar) |
 | `npm run importar` | Carga inicial de artigos |
-| `npm run admin:criar` | Cria ou repõe uma conta de administração |
+| `npm run admin:criar` | Cria ou repõe uma conta de administrador (a primeira; as outras criam-se no painel) |
 
 ## Estrutura
 

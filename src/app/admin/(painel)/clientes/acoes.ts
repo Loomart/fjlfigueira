@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { obterDb } from "@/db";
-import { exigirAdministrador, registar } from "@/lib/auth/sessao";
+import { exigirAcesso, registar } from "@/lib/auth/sessao";
 import { apagarFicha, corrigirEncomenda, criarFicha, guardarFicha, type DadosFicha } from "@/lib/clientes";
 import { caixa, campo, mensagemDeErro, voltar } from "@/lib/formularios";
 
@@ -20,7 +20,7 @@ function lerFicha(dados: FormData): DadosFicha {
 }
 
 export async function acaoCriarCliente(dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("clientes");
   let id = 0;
   try {
     const ficha = lerFicha(dados);
@@ -33,7 +33,7 @@ export async function acaoCriarCliente(dados: FormData) {
 }
 
 export async function acaoGuardarCliente(id: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("clientes");
   const caminho = `/admin/clientes/${id}`;
   let mensagem = "Ficha guardada.";
   try {
@@ -52,7 +52,7 @@ export async function acaoGuardarCliente(id: number, dados: FormData) {
 }
 
 export async function acaoApagarCliente(id: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("clientes");
   if (!caixa(dados, "confirmo")) {
     voltar(`/admin/clientes/${id}`, { erro: "Marque a confirmação para apagar a ficha." });
   }
@@ -64,7 +64,7 @@ export async function acaoApagarCliente(id: number, dados: FormData) {
 
 /** Corrige contactos e morada de uma encomenda do site que ainda não saiu da loja. */
 export async function acaoCorrigirEncomenda(encomendaId: number, dados: FormData) {
-  const admin = await exigirAdministrador();
+  const admin = await exigirAcesso("clientes");
   const caminho = `/admin/encomendas/${encomendaId}`;
   let mensagem = "Dados da encomenda corrigidos.";
   try {

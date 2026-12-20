@@ -3,13 +3,13 @@ import { desc, ilike, or, sql } from "drizzle-orm";
 import { obterDb } from "@/db";
 import { clientes } from "@/db/schema";
 import { Mensagem } from "@/components/Mensagem";
-import { exigirAdministrador } from "@/lib/auth/sessao";
+import { exigirAcesso } from "@/lib/auth/sessao";
 import { resumoCompras } from "@/lib/clientes";
 import { primeiro, type Parametros } from "@/lib/formularios";
 import { formatarData } from "@/lib/rotulos";
 
 export default async function Clientes({ searchParams }: { searchParams: Parametros }) {
-  await exigirAdministrador();
+  await exigirAcesso("clientes");
   const parametros = await searchParams;
   const q = (primeiro(parametros.q) ?? "").trim();
   const termo = `%${q.replace(/[%_]/g, "")}%`;

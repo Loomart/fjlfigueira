@@ -1,11 +1,11 @@
-import { eq } from "drizzle-orm";
+import { inArray } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { Mensagem } from "@/components/Mensagem";
 import { obterDb } from "@/db";
 import { utilizadores } from "@/db/schema";
 import { administradorAtual } from "@/lib/auth/sessao";
 import { codigoParaPasso, passoAtual } from "@/lib/auth/totp";
-import { EMAIL_ADMIN_DEMO, modoDemo } from "@/lib/demo";
+import { EMAIL_ADMIN_DEMO, EMAIL_VENDEDOR_DEMO, modoDemo } from "@/lib/demo";
 import type { Parametros } from "@/lib/formularios";
 import Link from "next/link";
 import { Icone } from "@/components/Icone";
@@ -13,21 +13,23 @@ import { Marca } from "@/components/Marca";
 import { acaoEntrar } from "./acoes";
 import styles from "./entrar.module.css";
 
-/** Na demonstração, mostra o código de dois passos da conta genérica (sem app de autenticação). */
-async function codigoDemo(): Promise<string | null> {
+/** Na demonstração, mostra os códigos de dois passos das contas genéricas (sem app de autenticação). */
+async function codigosDemo(): Promise<Map<string, string> | null> {
   if (!modoDemo()) return null;
-  const [admin] = await obterDb()
-    .select({ segredo: utilizadores.segredoTotp })
+  const contas = await obterDb()
+    .select({ email: utilizadores.email, segredo: utilizadores.segredoTotp })
     .from(utilizadores)
-    .where(eq(utilizadores.email, EMAIL_ADMIN_DEMO))
-    .limit(1);
-  return admin ? codigoParaPasso(admin.segredo, passoAtual()) : null;
+    .where(inArray(utilizadores.email, [EMAIL_ADMIN_DEMO, EMAIL_VENDEDOR_DEMO]));
+  if (contas.length === 0) return null;
+  return new Map(contas.map((c) => [c.email, codigoParaPasso(c.segredo, passoAtual())]));
 }
 
 export default async function Entrar({ searchParams }: { searchParams: Parametros }) {
   if (await administradorAtual()) redirect("/admin");
   const parametros = await searchParams;
-  const codigo = await codigoDemo();
+  const codigos = await codigosDemo();
+  const codigo = codigos?.get(EMAIL_ADMIN_DEMO) ?? null;
+  const codigoVendedor = codigos?.get(EMAIL_VENDEDOR_DEMO) ?? null;
   return (
     <main className={styles.fundo}>
       <div className={styles.cartao}>
@@ -43,6 +45,13 @@ export default async function Entrar({ searchParams }: { searchParams: Parametro
           <div className="caixa-demo">
             <strong>Demonstração.</strong> Email <code>{EMAIL_ADMIN_DEMO}</code>, a palavra-passe definida ao publicar e
             o código <strong>{codigo}</strong> (muda a cada 30 segundos: se falhar, recarregue a página).
+            {codigoVendedor && (
+              <>
+                {" "}
+                Para ver a gestão como um vendedor (só vendas), use <code>{EMAIL_VENDEDOR_DEMO}</code>, a mesma
+                palavra-passe e o código <strong>{codigoVendedor}</strong>.
+              </>
+            )}
           </div>
         )}
         <form action={acaoEntrar} className="formulario">
