@@ -163,6 +163,28 @@ export const zonasPortes = pgTable("zonas_portes", {
   ativa: boolean("ativa").notNull().default(true),
 });
 
+// ---------- Clientes ----------
+
+/**
+ * Ficha de cliente. Não é uma conta para entrar no site: guarda os dados de
+ * contacto e a morada, para a loja os poder corrigir e reutilizar. As compras
+ * no site ligam-se à ficha pelo email; as do balcão, pelo NIF.
+ */
+export const clientes = pgTable("clientes", {
+  id: serial("id").primaryKey(),
+  nome: text("nome").notNull(),
+  /** Sempre em minúsculas. Único quando existe. */
+  email: text("email").unique(),
+  telefone: text("telefone"),
+  nif: text("nif"),
+  morada: text("morada"),
+  codigoPostal: text("codigo_postal"),
+  localidade: text("localidade"),
+  notas: text("notas"),
+  criadoEm: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
+  atualizadoEm: timestamp("atualizado_em", { withTimezone: true }).notNull().defaultNow(),
+});
+
 // ---------- Vendas (online e balcão) ----------
 
 export const canalVenda = pgEnum("canal_venda", ["online", "balcao"]);
@@ -192,6 +214,8 @@ export const encomendas = pgTable("encomendas", {
   estado: estadoEncomenda("estado").notNull(),
   /** Token secreto para o cliente ver a encomenda sem conta. */
   tokenAcesso: text("token_acesso").notNull().unique(),
+  /** Ficha do cliente. Os dados abaixo são os desta encomenda (a ficha pode mudar depois). */
+  clienteId: integer("cliente_id").references(() => clientes.id, { onDelete: "set null" }),
   nome: text("nome"),
   email: text("email"),
   telefone: text("telefone"),

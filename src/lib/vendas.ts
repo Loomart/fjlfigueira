@@ -4,6 +4,7 @@ import type { Db } from "@/db";
 import { artigos, categorias, encomendas, linhasEncomenda, movimentosStock, pagamentos } from "@/db/schema";
 import type { Administrador } from "./auth/sessao";
 import type { LinhaCarrinho } from "./carrinho";
+import { fichaParaCompraOnline, fichaParaVendaBalcao } from "./clientes";
 import { enviarEmail } from "./email";
 import { prestadorAtual, type MetodoOnline } from "./pagamentos";
 import type { Confirmacao, InstrucoesPagamento } from "./pagamentos/tipos";
@@ -151,11 +152,15 @@ export async function criarEncomendaOnline(
 ): Promise<Encomenda> {
   if (itens.length === 0) throw new Error("O carrinho está vazio.");
   const subtotal = itens.reduce((s, i) => s + i.totalCentimos, 0);
-  const encomenda = await db.transaction((tx) =>
+  const encomenda = await db.transaction(async (tx) =>
     criarEncomendaBase(
       tx,
       {
         canal: "online",
+        clienteId: await fichaParaCompraOnline(tx, {
+          ...cliente,
+          morada: entrega.modo === "levantamento" ? "" : cliente.morada,
+        }),
         estado: entrega.portesCentimos === null ? "aguarda_orcamento" : "aguarda_pagamento",
         nome: cliente.nome,
         email: cliente.email,
@@ -297,6 +302,7 @@ export async function criarVendaBalcao(
       {
         canal: "balcao",
         estado: "entregue",
+        clienteId: await fichaParaVendaBalcao(tx, dados.nif, dados.nome),
         nome: dados.nome || null,
         nif: dados.nif || null,
         modoEntrega: "levantamento",

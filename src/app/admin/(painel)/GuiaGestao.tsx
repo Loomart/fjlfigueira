@@ -42,6 +42,12 @@ const PASSOS: PassoGuia[] = [
       "As compras feitas na loja online. Aqui indica os portes quando o cliente pede orçamento, marca a encomenda como pronta para levantar ou como enviada, e vê o que já foi entregue. O cliente recebe um email a cada passo.",
   },
   {
+    alvo: "menu-clientes",
+    titulo: "Clientes",
+    texto:
+      "A ficha de cada cliente, criada sozinha quando compra no site (ou ao balcão com NIF). Se um cliente se enganou na morada e lhe telefona, corrija aqui: a correção passa também para as encomendas que ainda não foram enviadas.",
+  },
+  {
     alvo: "menu-artigos",
     titulo: "Artigos e stock",
     texto:
