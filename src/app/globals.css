@@ -1,7 +1,8 @@
 /*
  * Sistema visual da loja e do painel.
  * Cores do logótipo (amarelo e verde) e da fachada da loja (antracite).
- * Tema claro único: mais previsível para fotos de produtos e para impressão.
+ * A loja usa só o tema claro; a área de gestão tem também os temas escuro e pastel
+ * (variáveis redefinidas em admin/(painel)/painel.module.css).
  */
 :root {
   --fundo: #ffffff;
@@ -196,14 +197,15 @@ button:hover {
 button.principal {
   background: var(--grad-amarelo);
   border-color: var(--realce-escuro);
-  color: var(--texto);
+  /* Texto sempre escuro: o fundo amarelo é igual em todos os temas. */
+  color: var(--escuro);
 }
 
 .botao.principal:hover,
 button.principal:hover {
   background: var(--grad-amarelo-hover);
   border-color: #c99512;
-  color: var(--texto);
+  color: var(--escuro);
 }
 
 button.perigo {
@@ -382,7 +384,7 @@ fieldset.caixa > legend {
 }
 
 .tabela tbody tr:hover td {
-  background: #fbfaf9;
+  background: var(--fundo-linha, #fbfaf9);
 }
 
 .tabela tr:last-child td,
