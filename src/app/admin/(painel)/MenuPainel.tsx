@@ -1,0 +1,55 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Icone, type NomeIcone } from "@/components/Icone";
+import styles from "./painel.module.css";
+
+const GRUPOS: { titulo: string; ligacoes: [string, string, NomeIcone][] }[] = [
+  {
+    titulo: "Vendas",
+    ligacoes: [
+      ["/admin", "Início", "grelha"],
+      ["/admin/balcao", "Balcão", "caixaRegistadora"],
+      ["/admin/por-faturar", "Por faturar", "recibo"],
+      ["/admin/encomendas", "Encomendas", "caixa"],
+    ],
+  },
+  {
+    titulo: "Catálogo",
+    ligacoes: [
+      ["/admin/artigos", "Artigos e stock", "etiqueta"],
+      ["/admin/categorias", "Categorias", "camadas"],
+      ["/admin/portes", "Portes", "camiao"],
+    ],
+  },
+  {
+    titulo: "Sistema",
+    ligacoes: [["/admin/registo", "Registo", "lista"]],
+  },
+];
+
+/** Menu lateral do painel, com a página atual assinalada. */
+export function MenuPainel() {
+  const caminho = usePathname();
+  const ativo = (href: string) => (href === "/admin" ? caminho === "/admin" : caminho.startsWith(href));
+  return (
+    <>
+      {GRUPOS.map((g) => (
+        <div key={g.titulo} className={styles.grupo}>
+          <p className={styles.grupoTitulo}>{g.titulo}</p>
+          <ul>
+            {g.ligacoes.map(([href, texto, icone]) => (
+              <li key={href}>
+                <Link href={href} aria-current={ativo(href) ? "page" : undefined}>
+                  <Icone nome={icone} tamanho={18} />
+                  {texto}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
+}

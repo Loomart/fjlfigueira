@@ -1,54 +1,335 @@
-.topo {
-  border-bottom: 1px solid var(--linha);
-}
-
-.topoInterior {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 12px 16px;
+.loja {
+  min-height: 100vh;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  background: var(--fundo-suave);
 }
 
-.marca {
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--texto);
+.corpo {
+  flex: 1;
+}
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  color: var(--escuro);
+}
+
+.barraPrincipal {
+  background:
+    linear-gradient(90deg, #fffdf8 18%, rgb(255 253 248 / 0%) 55%),
+    var(--padrao-geometrico) right center / auto 100% no-repeat,
+    var(--grad-cabecalho);
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 16px;
+}
+
+.ligacaoMarca {
+  flex: none;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.ligacaoMarca:hover,
+.zona:hover,
+.carrinho:hover {
+  border-color: var(--escuro);
+}
+
+.zona {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--escuro);
   text-decoration: none;
+  flex: none;
+  line-height: 1.15;
+}
+
+.zona:hover {
+  color: var(--escuro);
+}
+
+.zona span {
+  display: grid;
+}
+
+.zona small {
+  font-size: 0.75rem;
+  color: #5a4f45;
+}
+
+.zona strong {
+  font-size: 0.88rem;
 }
 
 .pesquisa {
-  display: flex;
-  gap: 6px;
   flex: 1;
-  max-width: 480px;
+  display: flex;
+  min-width: 0;
+  height: 42px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pesquisa:focus-within {
+  box-shadow: 0 0 0 3px var(--verde-escuro);
+}
+
+.pesquisaCategoria {
+  flex: none;
+  max-width: 150px;
+  border: 0;
+  border-right: 1px solid var(--linha-forte);
+  border-radius: 0;
+  background: #e9e6e3;
+  color: var(--texto);
+  font-size: 0.8rem;
+  padding: 0 8px;
+  cursor: pointer;
 }
 
 .pesquisa input {
   flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0 12px;
+  font-size: 0.95rem;
+}
+
+.pesquisa input:focus,
+.pesquisaCategoria:focus {
+  box-shadow: none;
+}
+
+.pesquisa button {
+  flex: none;
+  width: 52px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(180deg, #3f7d49 0%, #2f6b3a 100%);
+  color: #fff;
+  box-shadow: none;
+  padding: 0;
+}
+
+.pesquisa button:hover {
+  background: #224f2a;
+  color: #fff;
 }
 
 .carrinho {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--escuro);
+  text-decoration: none;
+  flex: none;
+}
+
+.carrinho:hover {
+  color: var(--escuro);
+}
+
+.carrinho strong {
+  font-size: 0.88rem;
+  margin-bottom: 3px;
+}
+
+.carrinhoIcone {
+  position: relative;
+  display: inline-flex;
+}
+
+.contador {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-20%);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--bordeaux);
+}
+
+/* Barra de categorias */
+.barraCategorias {
+  background: #fff;
+  border-bottom: 3px solid transparent;
+  border-image: var(--grad-logotipo) 1;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 12px;
+  font-size: 0.88rem;
+}
+
+.barraCategorias ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.barraCategorias a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 9px;
+  color: var(--texto);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.barraCategorias a:hover {
+  border-color: var(--texto);
+  color: var(--texto);
+}
+
+.todas {
+  font-weight: 700;
+}
+
+.iconeMenu {
+  display: inline-grid;
+  place-items: center;
+}
+
+.avisoBarra {
+  flex: none;
   font-weight: 600;
+  color: var(--verde-escuro);
+  white-space: nowrap;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin-top: 40px;
+  background:
+    var(--padrao-geometrico) right bottom / auto 180px no-repeat,
+    linear-gradient(180deg, #fbf6e8, #f1f1e4 60%, #e6f0e1);
+  color: #4a4244;
+  font-size: 0.86rem;
+  border-top: 1px solid var(--linha);
+}
+
+.voltarTopo {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  background: rgb(255 255 255 / 55%);
+  color: var(--escuro);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.voltarTopo:hover {
+  background: rgb(255 255 255 / 85%);
+  color: var(--escuro);
+}
+
+.rodapeColunas {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding: 40px 20px;
+}
+
+.rodape h2 {
+  color: var(--escuro);
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+
+.rodape ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rodape a {
+  color: #4a4244;
   text-decoration: none;
 }
 
-.rodape {
-  border-top: 1px solid var(--linha);
-  color: var(--discreto);
-  font-size: 0.88rem;
-  margin-top: 48px;
+.rodape a:hover {
+  color: var(--marca);
+  text-decoration: underline;
 }
 
-.rodape nav {
+.contactos li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 8px;
+  align-items: flex-start;
 }
 
-.rodape p {
-  margin: 0;
+.contactos svg {
+  margin-top: 3px;
+  flex: none;
+}
+
+.rodapeFim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px 28px;
+  border-top: 4px solid transparent;
+  border-image: var(--grad-logotipo) 1;
+  background: rgb(255 255 255 / 50%);
+  font-size: 0.78rem;
+  color: var(--discreto);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .barraPrincipal {
+    flex-wrap: wrap;
+    background:
+      linear-gradient(90deg, #fffdf8 35%, rgb(255 253 248 / 0%) 80%),
+      var(--padrao-geometrico) right top / auto 62px no-repeat,
+      var(--grad-cabecalho);
+  }
+
+  .ligacaoMarca {
+    margin-right: auto;
+  }
+
+  .pesquisa {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .soLargo {
+    display: none !important;
+  }
+
+  .rodapeColunas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pesquisaCategoria {
+    display: none;
+  }
 }

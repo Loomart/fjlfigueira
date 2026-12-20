@@ -1,18 +1,10 @@
 import Link from "next/link";
+import { Icone } from "@/components/Icone";
+import { Marca } from "@/components/Marca";
 import { exigirAdministrador } from "@/lib/auth/sessao";
 import { acaoSair } from "./acoes";
+import { MenuPainel } from "./MenuPainel";
 import styles from "./painel.module.css";
-
-const LIGACOES = [
-  ["/admin", "Início"],
-  ["/admin/balcao", "Balcão"],
-  ["/admin/por-faturar", "Por faturar"],
-  ["/admin/encomendas", "Encomendas"],
-  ["/admin/artigos", "Artigos e stock"],
-  ["/admin/categorias", "Categorias"],
-  ["/admin/portes", "Portes"],
-  ["/admin/registo", "Registo"],
-] as const;
 
 /**
  * Painel de administração. Cada página e cada ação voltam a verificar a
@@ -20,26 +12,43 @@ const LIGACOES = [
  */
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
   const admin = await exigirAdministrador();
+  const iniciais = admin.nome
+    .replace(/[^\p{L}\s]/gu, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase())
+    .join("");
   return (
     <div className={styles.painel}>
-      <nav className={styles.menu} aria-label="Administração">
-        <p className={styles.titulo}>Administração</p>
-        <ul>
-          {LIGACOES.map(([href, texto]) => (
-            <li key={href}>
-              <Link href={href}>{texto}</Link>
-            </li>
-          ))}
-        </ul>
-        <p className={styles.utilizador}>{admin.nome}</p>
-        <form action={acaoSair}>
-          <button type="submit">Sair</button>
-        </form>
-        <p>
-          <Link href="/">Ver a loja</Link>
-        </p>
-      </nav>
-      <main className={styles.conteudo}>{children}</main>
+      <aside className={styles.lateral}>
+        <Link href="/admin" className={styles.marca}>
+          <Marca />
+          <span className={styles.marcaSub}>Gestão</span>
+        </Link>
+        <nav className={styles.menu} aria-label="Administração">
+          <MenuPainel />
+        </nav>
+        <div className={styles.fundoLateral}>
+          <Link href="/" className={styles.verLoja} target="_blank">
+            <Icone nome="externo" tamanho={16} /> Ver a loja
+          </Link>
+          <div className={styles.utilizador}>
+            <span className={styles.avatar} aria-hidden="true">
+              {iniciais || <Icone nome="utilizador" tamanho={16} />}
+            </span>
+            <span className={styles.utilizadorNome}>{admin.nome}</span>
+            <form action={acaoSair}>
+              <button type="submit" className={styles.sair} title="Sair" aria-label="Sair">
+                <Icone nome="sair" tamanho={18} />
+              </button>
+            </form>
+          </div>
+        </div>
+      </aside>
+      <main className={styles.conteudo}>
+        <div className={styles.conteudoInterior}>{children}</div>
+      </main>
     </div>
   );
 }

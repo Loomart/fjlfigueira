@@ -1,0 +1,83 @@
+.passos {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  counter-reset: none;
+}
+
+.passo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--discreto);
+}
+
+.passo:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  margin: 0 10px;
+  border-radius: 3px;
+  background: var(--linha-forte);
+}
+
+.passo:last-child {
+  flex: none;
+}
+
+.numero {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: var(--fundo-suave);
+  border: 2px solid var(--linha-forte);
+}
+
+.nome {
+  white-space: nowrap;
+}
+
+.atual {
+  color: var(--escuro);
+  font-weight: 700;
+}
+
+.atual .numero {
+  background: var(--grad-amarelo);
+  border-color: var(--realce-escuro);
+  color: var(--escuro);
+}
+
+.feito {
+  color: var(--verde-escuro);
+}
+
+.feito .numero {
+  background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+  color: #fff;
+}
+
+.feito::after {
+  background: linear-gradient(90deg, var(--verde-escuro), var(--verde)) !important;
+}
+
+@media (max-width: 560px) {
+  .nome {
+    display: none;
+  }
+
+  .atual .nome {
+    display: inline;
+  }
+}

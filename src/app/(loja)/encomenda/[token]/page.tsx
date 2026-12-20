@@ -13,7 +13,7 @@ import { totalEncomenda } from "@/lib/vendas";
 import { pagar } from "./acoes";
 
 export const metadata: Metadata = {
-  title: "A sua encomenda · Loja online",
+  title: "A sua encomenda",
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };

@@ -1,0 +1,59 @@
+.fundo {
+  min-height: calc(100vh - var(--altura-faixa, 0px));
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 40px 16px;
+  background:
+    radial-gradient(circle at 15% 10%, rgb(240 180 41 / 12%), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgb(107 31 47 / 10%), transparent 45%),
+    var(--fundo-suave);
+}
+
+.cartao {
+  width: min(420px, 100%);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: var(--sombra-elevada);
+}
+
+.topo {
+  margin-bottom: 24px;
+}
+
+.cartao h1 {
+  font-size: 1.35rem;
+  margin: 0 0 6px;
+}
+
+.cartao > p {
+  margin: 0 0 22px;
+  font-size: 0.9rem;
+}
+
+.cartao form {
+  max-width: none;
+}
+
+.entrar {
+  justify-self: stretch !important;
+  padding: 11px 16px;
+  margin-top: 4px;
+}
+
+.rodape {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.rodape a {
+  color: var(--discreto);
+  text-decoration: none;
+}
+
+.rodape a:hover {
+  color: var(--marca);
+}

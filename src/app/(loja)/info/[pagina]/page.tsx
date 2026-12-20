@@ -157,7 +157,7 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ pagina: string }> }): Promise<Metadata> {
   const p = PAGINAS[(await params).pagina];
-  return { title: p ? `${p.titulo} · Loja online` : "Página não encontrada" };
+  return { title: p ? `${p.titulo}` : "Página não encontrada" };
 }
 
 export default async function Informacao({ params }: { params: Promise<{ pagina: string }> }) {

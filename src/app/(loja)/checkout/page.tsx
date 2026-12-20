@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { obterDb } from "@/db";
 import { Mensagem } from "@/components/Mensagem";
+import { PassosCompra } from "@/components/PassosCompra";
 import { carrinhoAtual } from "@/lib/carrinho-servidor";
 import { carrinhoComEntregas } from "@/lib/entregas";
 import { primeiro, type Parametros } from "@/lib/formularios";
@@ -10,7 +11,7 @@ import { codigoPostalValido } from "@/lib/portes";
 import { formatarEuros } from "@/lib/precos";
 import { finalizarCompra } from "./acoes";
 
-export const metadata: Metadata = { title: "Finalizar compra · Loja online" };
+export const metadata: Metadata = { title: "Finalizar compra" };
 
 export default async function Checkout({ searchParams }: { searchParams: Parametros }) {
   const parametros = await searchParams;
@@ -24,6 +25,7 @@ export default async function Checkout({ searchParams }: { searchParams: Paramet
 
   return (
     <main className="contentor" style={{ maxWidth: 760 }}>
+      <PassosCompra atual={2} />
       <h1>Finalizar compra</h1>
       <Mensagem parametros={parametros} />
       <p>

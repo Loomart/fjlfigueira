@@ -1,0 +1,127 @@
+/* O cartão inteiro é clicável: a ligação do nome estende-se por cima de todo o cartão. */
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.cartao:hover {
+  border-color: var(--linha-forte);
+  box-shadow: var(--sombra-elevada);
+  transform: translateY(-2px);
+}
+
+.cartao:has(.nome:focus-visible) {
+  outline: 2px solid var(--verde-escuro);
+  outline-offset: 2px;
+}
+
+.nome::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.nome:focus-visible {
+  outline: none;
+}
+
+.ligacaoImagem {
+  display: block;
+  text-decoration: none;
+  background: #f7f6f5;
+  padding: 12px;
+}
+
+.imagem {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  flex: 1;
+}
+
+.nome {
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cartao:hover .nome {
+  color: #a0520a;
+}
+
+.categoria {
+  font-size: 0.75rem;
+  color: var(--discreto);
+  margin-bottom: 4px;
+}
+
+.iva {
+  font-size: 0.72rem;
+  color: var(--discreto);
+}
+
+.stock {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.stock_disponivel {
+  color: var(--sucesso);
+}
+
+.stock_poucas_unidades {
+  color: #b45309;
+}
+
+.stock_sob_encomenda {
+  color: var(--discreto);
+}
+
+.formCarrinho {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.botaoCarrinho {
+  width: 100%;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.compacto {
+  border-color: transparent;
+}
+
+.compacto .nome {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 0.85rem;
+}

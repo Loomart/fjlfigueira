@@ -1,55 +1,335 @@
+.pagina {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 20px 24px;
+  background: var(--superficie);
+}
+
 .migalhas {
-  font-size: 0.88rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--discreto);
   margin-bottom: 16px;
+}
+
+.migalhas a {
+  color: var(--discreto);
+  text-decoration: none;
+}
+
+.migalhas a:hover {
+  color: var(--marca);
+  text-decoration: underline;
 }
 
 .produto {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 270px;
   gap: 32px;
+  align-items: start;
+}
+
+.galeria {
+  position: sticky;
+  top: 16px;
 }
 
 .principal {
-  aspect-ratio: 4 / 3;
-  border-radius: 8px;
-  border: 1px solid var(--linha);
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chipCategoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 9px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.chipCategoria:hover {
+  text-decoration: underline;
 }
 
 .miniaturas {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, 80px);
+  grid-template-columns: repeat(auto-fill, 64px);
   gap: 8px;
 }
 
 .miniaturas img {
   aspect-ratio: 1;
   border-radius: 4px;
+  border: 1px solid var(--linha-forte);
 }
 
 .info h1 {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.preco {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin: 12px 0 0;
+.referencia {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--discreto);
 }
 
-.aviso {
-  color: var(--aviso);
+.info hr {
+  border: 0;
+  border-top: 1px solid var(--linha);
+  margin: 12px 0;
 }
 
-.descricao {
+.iva {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--discreto);
+}
+
+.descricao h2 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.descricao div {
   white-space: pre-line;
-  margin-top: 24px;
+  font-size: 0.92rem;
 }
 
-@media (max-width: 720px) {
+.vantagens {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--marca);
+}
+
+.vantagens li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+
+.vantagemIcone {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #f2f8f0, #dcedd6);
+  color: var(--verde-escuro);
+}
+
+/* Caixa de compra */
+.compra {
+  border: 1px solid var(--linha-forte);
+  border-top: 4px solid var(--realce);
+  border-radius: 10px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+  position: sticky;
+  top: 16px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 6%);
+}
+
+.seguro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--linha);
+  font-size: 0.75rem;
+  color: var(--discreto);
+}
+
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* Barra de compra fixa, só no telemóvel */
+.barraCompra {
+  display: none;
+}
+
+.stock_disponivel {
+  color: var(--sucesso);
+}
+
+.stock_poucas_unidades {
+  color: #b45309;
+}
+
+.stock_sob_encomenda {
+  color: var(--discreto);
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--discreto);
+}
+
+.adicionar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.adicionar select {
+  justify-self: start;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: var(--fundo-suave);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+
+.botaoComprar {
+  grid-column: 1 / -1;
+  border-radius: 999px;
+  padding: 10px 16px;
+  margin-top: 4px;
+}
+
+.botaoAgora {
+  grid-column: 1 / -1;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: var(--grad-verde);
+  border-color: #6fa263;
+  color: var(--texto);
+}
+
+.botaoAgora:hover {
+  background: var(--grad-verde-hover);
+  border-color: #5e9152;
+}
+
+.relacionados {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linha);
+}
+
+.relacionados h2 {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+.relacionados ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px 4px 14px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 170px;
+  gap: 14px;
+  overflow-x: auto;
+}
+
+.detalhes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+}
+
+.detalhes dt {
+  color: var(--discreto);
+}
+
+.detalhes dd {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .produto {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+
+  .galeria {
+    grid-column: 1 / -1;
+    position: static;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 640px) {
   .produto {
     grid-template-columns: 1fr;
+  }
+
+  .vantagens {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .compra {
+    position: static;
+  }
+
+  .principal {
+    aspect-ratio: 4 / 3;
+  }
+
+  .pagina {
+    padding-bottom: 88px;
+  }
+
+  .barraCompra {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / 96%);
+    border-top: 1px solid var(--linha-forte);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 8%);
+    backdrop-filter: blur(6px);
+  }
+
+  .barraCompra button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-weight: 600;
   }
 }

@@ -1,0 +1,19 @@
+.marca {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.completo {
+  height: 64px;
+  width: auto;
+}
+
+.nome {
+  height: 40px;
+  width: auto;
+}
+
+.sobreEscuro img {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 85%)) drop-shadow(0 0 3px rgb(255 255 255 / 35%));
+}

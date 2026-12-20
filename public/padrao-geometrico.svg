@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" preserveAspectRatio="xMaxYMid slice">
+  <!-- Padrão geométrico original da loja: planos e traços nas cores do logótipo, em tons suaves. -->
+  <g fill-opacity="1">
+    <polygon points="560,220 700,40 820,220" fill="#f2be2c" opacity="0.16"/>
+    <polygon points="760,0 930,0 860,150" fill="#86b97b" opacity="0.18"/>
+    <polygon points="900,220 1010,70 1120,220" fill="#74202f" opacity="0.06"/>
+    <polygon points="1060,0 1230,0 1150,120" fill="#f2be2c" opacity="0.2"/>
+    <polygon points="1180,220 1300,60 1360,220" fill="#86b97b" opacity="0.22"/>
+    <polygon points="1320,0 1480,0 1400,140" fill="#74202f" opacity="0.07"/>
+    <polygon points="1440,220 1560,90 1600,140 1600,220" fill="#f2be2c" opacity="0.2"/>
+    <circle cx="980" cy="40" r="46" fill="#86b97b" opacity="0.12"/>
+    <circle cx="1270" cy="170" r="38" fill="#f2be2c" opacity="0.18"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M520 200 L700 40 L860 200" stroke="#74202f" stroke-opacity="0.16" stroke-width="1.6"/>
+    <path d="M640 10 C760 120, 880 120, 1000 10" stroke="#86b97b" stroke-opacity="0.45" stroke-width="1.6"/>
+    <path d="M820 210 L1010 70 L1150 210" stroke="#dca61a" stroke-opacity="0.4" stroke-width="1.6"/>
+    <path d="M1040 10 L1150 120 L1260 10" stroke="#74202f" stroke-opacity="0.14" stroke-width="1.6"/>
+    <path d="M1120 215 C1220 100, 1330 100, 1430 215" stroke="#86b97b" stroke-opacity="0.5" stroke-width="1.6"/>
+    <path d="M1300 10 L1400 140 L1500 10" stroke="#dca61a" stroke-opacity="0.45" stroke-width="1.6"/>
+    <path d="M1420 215 L1560 90 L1600 130" stroke="#74202f" stroke-opacity="0.14" stroke-width="1.6"/>
+    <circle cx="980" cy="40" r="62" stroke="#dca61a" stroke-opacity="0.3" stroke-width="1.2"/>
+    <circle cx="1270" cy="170" r="54" stroke="#74202f" stroke-opacity="0.12" stroke-width="1.2"/>
+    <path d="M600 120 L1600 120" stroke="#86b97b" stroke-opacity="0.18" stroke-width="1"/>
+    <path d="M760 0 L900 220 M1060 0 L1200 220 M1360 0 L1500 220" stroke="#f2be2c" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+</svg>

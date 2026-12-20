@@ -1,45 +1,138 @@
+/*
+ * Sistema visual da loja e do painel.
+ * Cores do logótipo (amarelo e verde) e da fachada da loja (antracite).
+ * Tema claro único: mais previsível para fotos de produtos e para impressão.
+ */
 :root {
   --fundo: #ffffff;
-  --texto: #1d1d1f;
-  --discreto: #6b6b70;
-  --linha: #e4e4e7;
-  --destaque: #1f5fbf;
-  --aviso: #a15c00;
-}
+  --fundo-suave: #f1efed;
+  --superficie: #ffffff;
+  --texto: #1c1a1b;
+  --discreto: #615a5c;
+  --linha: #e3dfdc;
+  --linha-forte: #cfc8c4;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #111113;
-    --texto: #ededef;
-    --discreto: #a0a0a8;
-    --linha: #2c2c31;
-    --destaque: #6ea0ff;
-    --aviso: #f0b45a;
-  }
+  /* Cores do logótipo e da fachada */
+  --escuro: #2c2528;
+  --escuro-2: #423b3c;
+  --realce: #f2be2c;
+  --realce-escuro: #dca61a;
+  --realce-suave: #fdf4dc;
+  --verde: #86b97b;
+  --verde-escuro: #2f6b3a;
+  --verde-suave: #edf5ea;
+  --bordeaux: #74202f;
+  --bordeaux-escuro: #4f1520;
+
+  /* Gradientes das cores do logótipo */
+  --grad-logotipo: linear-gradient(100deg, #f2be2c 0%, #f6d57a 48%, #a9cf9f 78%, #86b97b 100%);
+  /* Começa quase branco do lado do logótipo, para o amarelo e o verde do logótipo se lerem bem. */
+  --grad-cabecalho: linear-gradient(100deg, #fffdf8 0%, #fdf7e6 30%, #faefcf 55%, #eef5e8 80%, #e2efdc 100%);
+  --padrao-geometrico: url("/padrao-geometrico.svg");
+  --grad-bordeaux: linear-gradient(100deg, #5e1825 0%, #74202f 45%, #8f3042 100%);
+  /* Faixas suaves (fundos grandes): amarelo e verde muito claros. */
+  --grad-suave: linear-gradient(100deg, #fef8e6 0%, #fcf8ee 50%, #ecf4e8 100%);
+  --grad-antracite: linear-gradient(180deg, #3a3335 0%, #2c2528 100%);
+  --grad-amarelo: linear-gradient(180deg, #f7d470 0%, #f2be2c 100%);
+  --grad-amarelo-hover: linear-gradient(180deg, #f2c74a 0%, #e3ac18 100%);
+  --grad-verde: linear-gradient(180deg, #a6cf9b 0%, #86b97b 100%);
+  --grad-verde-hover: linear-gradient(180deg, #93c387 0%, #72a866 100%);
+
+  /* Papéis */
+  --marca: var(--verde-escuro);
+  --marca-escura: #224f2a;
+  --marca-suave: var(--verde-suave);
+  --destaque: var(--verde-escuro);
+  --sucesso: #2f6b3a;
+  --sucesso-suave: #eaf3ec;
+  --aviso: #9a5b00;
+  --aviso-suave: #fdf1de;
+  --perigo: #b42318;
+  --perigo-suave: #fdecea;
+
+  --raio: 8px;
+  --raio-pequeno: 6px;
+  --sombra: 0 1px 2px rgb(28 26 27 / 6%), 0 1px 3px rgb(28 26 27 / 8%);
+  --sombra-elevada: 0 4px 12px rgb(28 26 27 / 8%), 0 12px 32px rgb(28 26 27 / 8%);
+
+  color-scheme: light;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
+  font-family:
+    var(--letra, system-ui),
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--texto);
+}
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 650;
 }
 
 a {
-  color: var(--destaque);
+  color: var(--marca);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--marca-escura);
+}
+
+code {
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--fundo-suave);
+  border: 1px solid var(--linha);
+}
+
+:focus-visible {
+  outline: 2px solid var(--verde-escuro);
+  outline-offset: 2px;
 }
 
 /* ---------- Componentes partilhados ---------- */
 
 .contentor {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 16px 64px;
+  padding: 32px 20px 72px;
 }
 
 .discreto {
@@ -47,142 +140,339 @@ a {
 }
 
 .mensagem {
-  padding: 10px 14px;
-  border-radius: 6px;
+  padding: 12px 16px;
+  border-radius: var(--raio-pequeno);
   border: 1px solid var(--linha);
-  margin: 0 0 16px;
+  border-left-width: 4px;
+  background: var(--fundo-suave);
+  margin: 0 0 20px;
 }
 
 .mensagem.ok {
-  border-color: #2e7d32;
-  color: #2e7d32;
+  border-color: var(--sucesso);
+  background: var(--sucesso-suave);
+  color: var(--sucesso);
 }
 
 .mensagem.erro {
-  border-color: #c62828;
-  color: #c62828;
+  border-color: var(--perigo);
+  background: var(--perigo-suave);
+  color: var(--perigo);
 }
 
+/* Botões */
 .botao,
 button {
   font: inherit;
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid var(--linha);
-  background: var(--fundo);
+  font-size: 0.92rem;
+  font-weight: 550;
+  line-height: 1.2;
+  padding: 9px 16px;
+  border-radius: var(--raio-pequeno);
+  border: 1px solid var(--linha-forte);
+  background: var(--superficie);
   color: var(--texto);
   cursor: pointer;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 1px 1px rgb(28 26 27 / 4%);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.botao:hover,
+button:hover {
+  background: var(--fundo-suave);
+  border-color: var(--discreto);
+  color: var(--texto);
 }
 
 .botao.principal,
 button.principal {
-  background: var(--destaque);
-  border-color: var(--destaque);
-  color: #fff;
+  background: var(--grad-amarelo);
+  border-color: var(--realce-escuro);
+  color: var(--texto);
+}
+
+.botao.principal:hover,
+button.principal:hover {
+  background: var(--grad-amarelo-hover);
+  border-color: #c99512;
+  color: var(--texto);
 }
 
 button.perigo {
-  border-color: #c62828;
-  color: #c62828;
+  border-color: #f0c4bf;
+  color: var(--perigo);
 }
 
+button.perigo:hover {
+  background: var(--perigo-suave);
+  border-color: var(--perigo);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Campos */
 input,
 select,
 textarea {
   font: inherit;
-  padding: 6px 8px;
-  border: 1px solid var(--linha);
-  border-radius: 6px;
-  background: var(--fundo);
+  font-size: 0.95rem;
+  padding: 8px 11px;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
   color: var(--texto);
   max-width: 100%;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--marca);
+  box-shadow: 0 0 0 3px rgb(47 107 58 / 16%);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--marca);
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+}
+
+input[type="checkbox"] {
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+
+.formulario label:has(> input[type="checkbox"]) {
+  display: block;
+  font-weight: 450;
+}
+
+input[type="file"] {
+  padding: 6px;
+  background: var(--fundo-suave);
+}
+
+::placeholder {
+  color: #a39c9e;
 }
 
 .formulario {
   display: grid;
-  gap: 12px;
+  gap: 16px;
   max-width: 560px;
 }
 
 .formulario label {
   display: grid;
-  gap: 4px;
-  font-size: 0.9rem;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 550;
 }
 
 .formulario label.linha {
   display: flex;
   gap: 8px;
   align-items: center;
+  font-weight: 450;
+}
+
+.formulario button[type="submit"] {
+  justify-self: start;
+}
+
+/* Opções de escolha (rádio e caixas de seleção) */
+.formulario label.em-linha,
+label:has(> input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 450;
+}
+
+label:has(> input[type="radio"]) {
+  padding: 9px 14px;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+label:has(> input[type="radio"]):hover {
+  border-color: var(--discreto);
+}
+
+label:has(> input[type="radio"]:checked) {
+  border-color: var(--realce-escuro);
+  background: var(--realce-suave);
+  box-shadow: 0 0 0 1px var(--realce-escuro);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+}
+
+legend {
+  font-weight: 650;
+  font-size: 0.88rem;
+  padding: 0 4px;
+}
+
+fieldset.caixa > legend {
+  font-size: 1rem;
+  padding: 0 6px;
+  margin-left: -6px;
 }
 
 .em-linha {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
 }
 
+/* Tabelas */
 .tabela {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
 }
 
 .tabela th,
 .tabela td {
   text-align: left;
-  padding: 8px 6px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--linha);
   vertical-align: top;
+}
+
+.tabela thead th {
+  background: var(--fundo-suave);
+  color: var(--discreto);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tabela tbody tr:hover td {
+  background: #fbfaf9;
+}
+
+.tabela tr:last-child td,
+.tabela tr:last-child th {
+  border-bottom: 0;
+}
+
+.tabela tfoot td,
+.tabela tfoot th {
+  background: var(--fundo-suave);
+  font-weight: 650;
+  border-top: 1px solid var(--linha);
 }
 
 .tabela .num {
   text-align: right;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .caixa {
+  background: var(--superficie);
   border: 1px solid var(--linha);
-  border-radius: 8px;
-  padding: 16px;
+  border-radius: var(--raio);
+  padding: 20px;
   margin-bottom: 16px;
+  box-shadow: var(--sombra);
 }
 
+.caixa .tabela {
+  border-radius: var(--raio-pequeno);
+}
+
+.caixa > :first-child {
+  margin-top: 0;
+}
+
+.caixa > :last-child {
+  margin-bottom: 0;
+}
+
+/* Etiquetas */
 .etiqueta {
-  display: inline-block;
-  font-size: 0.78rem;
-  padding: 1px 8px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 2px 9px;
   border-radius: 999px;
+  background: var(--fundo-suave);
+  color: var(--discreto);
   border: 1px solid var(--linha);
   white-space: nowrap;
+  vertical-align: middle;
 }
 
 .etiqueta.aviso {
-  border-color: var(--aviso);
+  background: var(--aviso-suave);
+  border-color: #f3d9ad;
   color: var(--aviso);
 }
 
 .etiqueta.destaque {
-  border-color: var(--destaque);
-  color: var(--destaque);
+  background: var(--marca-suave);
+  border-color: #cfe3c9;
+  color: var(--marca);
 }
 
 /* ---------- Modo demonstração ---------- */
+.com-faixa-demo {
+  --altura-faixa: 34px;
+}
+
 .faixa-demo {
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: 7px 16px;
   text-align: center;
-  font-size: 0.9rem;
-  background: var(--aviso);
-  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: #fbeec4;
+  color: #4a3a0a;
+  border-bottom: 1px solid #f2dc9a;
 }
 
 .caixa-demo {
-  border: 1px dashed var(--aviso);
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
+  border: 1px solid #f3d9ad;
+  background: var(--realce-suave);
+  border-radius: var(--raio-pequeno);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
 }
