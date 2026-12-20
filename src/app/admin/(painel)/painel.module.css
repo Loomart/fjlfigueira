@@ -13,6 +13,7 @@
   --lat-ativo-icone: var(--realce-escuro);
   --lat-linha: var(--linha);
   --lat-marca: #ffffff;
+  --lat-selo: #f4f2f0;
   --fundo-painel: #f6f5f3;
 
   display: grid;
@@ -28,6 +29,7 @@
   --lat-hover: rgb(0 0 0 / 5%);
   --lat-ativo: #ffffff;
   --lat-marca: var(--grad-cabecalho);
+  --lat-selo: rgb(255 255 255 / 70%);
   --fundo-painel: linear-gradient(160deg, #fdfaf1, #f7f5ec 50%, #f0f5ec);
   --fundo-suave: #f6f1e4;
   --linha: #e8e0cf;
@@ -43,7 +45,8 @@
   --lat-ativo-texto: #ffffff;
   --lat-ativo-icone: var(--realce);
   --lat-linha: #332d2f;
-  --lat-marca: var(--grad-cabecalho);
+  --lat-marca: linear-gradient(160deg, #2a2325, #1d191a);
+  --lat-selo: rgb(255 255 255 / 8%);
   --fundo-painel: #141112;
 
   --fundo: #1d191a;
@@ -93,6 +96,18 @@
   border-bottom: 1px solid var(--lat-linha);
 }
 
+.logoEscuro {
+  display: none !important;
+}
+
+.painel[data-tema="escuro"] .logoClaro {
+  display: none !important;
+}
+
+.painel[data-tema="escuro"] .logoEscuro {
+  display: inline-flex !important;
+}
+
 .marcaSub {
   font-size: 0.66rem;
   font-weight: 700;
@@ -100,8 +115,8 @@
   align-self: stretch;
   text-align: center;
   text-transform: uppercase;
-  color: var(--escuro);
-  background: rgb(255 255 255 / 70%);
+  color: var(--lat-ativo-texto);
+  background: var(--lat-selo, rgb(255 255 255 / 70%));
   padding: 2px 7px;
   border-radius: 4px;
 }

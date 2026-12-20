@@ -28,7 +28,8 @@ export default async function LayoutPainel({ children }: { children: React.React
     <div className={styles.painel} data-tema={tema}>
       <aside className={styles.lateral}>
         <Link href="/admin" className={styles.marca}>
-          <Marca />
+          <Marca className={styles.logoClaro} />
+          <Marca paraFundoEscuro className={styles.logoEscuro} />
           <span className={styles.marcaSub}>Gestão</span>
         </Link>
         <nav className={styles.menu} aria-label="Administração">
